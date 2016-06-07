@@ -93,3 +93,5 @@ We still need to resolve whether it's possibly to reliably power the Pi from the
 - Tube 5V pins: 31, 33, 35, 37, 39 
 
 For reference, here's the different GPIO pinouts of the different Pi Models:
+
+[[images/Raspberry-Pi-GPIO-pinouts.png]]
