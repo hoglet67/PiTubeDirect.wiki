@@ -14,6 +14,6 @@ The Tube Silencer is made by John Kortink, and can be purchased [here](http://ww
 
 This uses two 74LVC245A chips, which cost very little from Farnell.
 
-Wait for our Level Shifter Pi Hat PCB
+### Wait for our Level Shifter Pi Hat PCB
 
 [[images/PiHat-Level-Shifter-V1.jpg]]
