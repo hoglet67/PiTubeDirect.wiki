@@ -2,14 +2,16 @@
 
 The PiTubeDirect project is about implementing a range of historical Co Processors for the BBC Model B and BBC Master computers at the lowest possible cost using a Raspberry Pi.
 
-The lowest cost solution comprises:
+The minimal configuration comprises:
 - a 40 pin IDC cable
-- a pair of 74LVC245A's which shift the tube interface from 5V to 3.3V levels
+- a pair of 74LVC245A's level shifters which change the tube interface from 5V to 3.3V levels
 - a Raspberry Pi Zero
 - a micro SD card
 - a Pi-compatible serial cable (optional, for debugging)
 
 The Bill-of-Material for this is approximately ten pounds.
+
+For the larger footprint emulators, we recommend would using a Pi 3.
 
 ### Pictures
 
