@@ -63,7 +63,7 @@ Try the following:
 ```
 >PRINT ~PAGE,~HIMEM
        800      8000
->```
+```
 
 There are a couple of test programs pre-loaded into the memory of the 6502 Co Processor: SPHERE and CLOCKSP.
 
