@@ -1,6 +1,6 @@
 The following options should be added to config.txt on your SD Card:
 
-Pi One:
+**Pi One:**
 ```
 # Over clocking settings
 arm_freq=900
@@ -11,7 +11,7 @@ force_turbo=1
 disable_pvt=1
 ```
 
-Pi 3:
+**Pi 3:**
 ```
 # Over clocking settings
 arm_freq=1000
@@ -21,8 +21,7 @@ force_turbo=1
 # Disable adjusting the refresh rate of RAM every 500 ms
 disable_pvt=1
 ```
-
-Pi Zero:
+**Pi Zero:**
 ```
 # Over clocking settings
 arm_freq=1000
@@ -32,13 +31,12 @@ force_turbo=1
 # Disable adjusting the refresh rate of RAM every 500 ms
 disable_pvt=1
 ```
-
 The default co-processor can be defined by adding a copro=N parameter to cmdline.txt on your SD Card, where N is:
-0 for the 65tube based 65C02 Co Processor
-2 for the lib6502 based 65C02 Co Processor
-8 for the 80x86 Co Processor
-12 for the ARM2 Co Processor
-13 for the 32016 Co Processor
+- 0 for the 65tube based 65C02 Co Processor
+- 2 for the lib6502 based 65C02 Co Processor
+- 8 for the 80x86 Co Processor
+- 12 for the ARM2 Co Processor
+- 13 for the 32016 Co Processor
 
 The above numbering was chosen for consistency with the Matchbox Co Processor.
 
