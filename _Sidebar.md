@@ -16,7 +16,7 @@ Software
 
 Implementation Notes
 * [[6502 bus cycles and required timings]]
-* [[FIQ interrupt handler(s)]]
+* [[FIQ interrupt handler walkthrough]]
 * [[Observed FIQ latency on Pi Zero]]
 * [[Observed FIQ latency on Pi 3]]
 * [[Observed Read Data timing on Pi Zero]]
