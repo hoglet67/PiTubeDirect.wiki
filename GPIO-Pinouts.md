@@ -1,3 +1,5 @@
+### Acorn Tube Interface
+
 The Acorn Tube interface comprises the following 15 signals:
 - D[7:0]
 - A[2:0]
@@ -8,13 +10,21 @@ The Acorn Tube interface comprises the following 15 signals:
 
 Note, A[6:3] and nIRQ are left unconnected on virtually all Co Processors.
 
-Our goals when choosing a GPIO pinout were to:
+### Raspberry Pi GPIO Pinouts
+
+For reference, here's the different GPIO pinouts of the different Pi Models:
+[[images/Raspberry-Pi-GPIO-pinouts.png]]
+[Source] (http://raspi.tv/2014/rpi-gpio-quick-reference-updated-for-raspberry-pi-b)
+
+### Assigning a pinout
+
+Our goals when assigning a GPIO pinout were to:
 - support older Pi's with a 26-pin GPIO header
 - support newer Pi's with a 40-pin GPIO header
 - allow the same physical level shifter to be used for both
 - map the data bus onto consecutive GPIO pins (so formatting the data is more efficient)
 
-Here the resulting pinout, sorted by Raspberry Pi GPIO pin number:
+### Pinout, sorted by Raspberry Pi GPIO pin number
 
 | Name  | Tube Pin | Wire Colour | GPIO Pin | GPIO Pin Name                       |
 |-------|----------|-------------|----------|-------------------------------------|
@@ -50,7 +60,7 @@ Here the resulting pinout, sorted by Raspberry Pi GPIO pin number:
 |    A5 | Pin 38   |             |          | not connected                       |
 |    A6 | Pin 40   |             |          | not connected                       |
 
-And again, but sorted by Tube pin number:
+### Pinout, sorted by Tube pin number
 
 | Name  | Tube Pin | Wire Colour | GPIO Pin | GPIO Pin Name                       |
 |-------|----------|-------------|----------|-------------------------------------|
@@ -85,13 +95,13 @@ And again, but sorted by Tube pin number:
 |       |          |             | Pin 14   | GND                                 |
 |       |          |             | Pin 17   | 3V3                                 |
 |       |          |             | Pin 20   | GND                                 |
+
+### Power connections
+
+TODO: Expand this section
 
 Depending on the construction of these level shifter, it may be possible to use more GND pins:
 - Tube GND pins: 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29
 
 We still need to resolve whether it's possibly to reliably power the Pi from the Tube connector +5V supply
 - Tube 5V pins: 31, 33, 35, 37, 39 
-
-For reference, here's the different GPIO pinouts of the different Pi Models:
-
-[[images/Raspberry-Pi-GPIO-pinouts.png]]
