@@ -43,6 +43,7 @@ Here's the iconic Paint paint program from circa 1986 (30 years ago!):
 [[images/intro14.jpg]]
 Finally, the whole system, including an old Atari trackball converted to look like an AMX Mouse:
 [[images/intro15.jpg]]
+You can see the Pi has now a Pi 3, which helps with the larger/more complex emulators (more below).
 
 ### How it Works
 
