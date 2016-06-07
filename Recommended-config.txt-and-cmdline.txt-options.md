@@ -42,6 +42,8 @@ The above numbering was chosen for consistency with the Matchbox Co Processor.
 
 The co-processor can also be changed dynamically using `*FX 151,230,N`
 
+Next: [[Validation]]
+
 
 
 
