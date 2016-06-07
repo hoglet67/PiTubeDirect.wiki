@@ -17,11 +17,15 @@ TODO:
 
 ### How it Works
 
-The Raspberry Pi's GPIO connected is connected, via suitabl
+The Tube chip in an original BBC Co Processor is a custom ULA (Uncommitted Logic Array) that provides four bidirectional FIFOs, allows the BBC Micro (host) and the Co Processor (parasite) to reliably communicate by passing messages with full flow control.
 
-The Tube interface on the BBC micro is simply an extension of the 6502 bus, and operates at 2MHz. The nTUBE signal (indicating an access to one of eight tube registers) becomes active ~100ns into the 6502 bus signal. This generates an interrupt on the Pi, which then has only ~400ns (at most) to service the access.
+In PiTubeDirect, the functionality of the Tube chip is emulated in software on the Raspberry Pi, and the Tube host interface on the BBC micro is connected to the Raspberry Pi's GPIO header via a pair of 74LVC245A level shifter chips.
 
-Minimizing interrupt latency is crucial to reliable operation. We use several techniques here:
+The level shifters are necessary because the Tube interface uses 5V levels, where as the Raspberry Pi's GPIO signals uses 3.3V levels. Omitting the level shifters would likely damage the Raspberry Pi!
+
+The Tube host interface is simply an extension of the 6502 bus and operates at 2MHz. The nTUBE signal (indicating an access to one of eight host-side tube registers) becomes active ~100ns into the 6502 bus signal. This generates an interrupt on the Pi, which then has about ~400ns (at most) to service the access in real time.
+
+Clearly minimizing interrupt latency is crucial to reliable operation, and we use several techniques here:
 - dispense with an operating system - PiTubeDirect is a bare metal firmware image
 - use a FIQ interrupt (so registers don't have to be stacked)
 - carefully hand optimize the FIQ handler
@@ -30,9 +34,11 @@ Minimizing interrupt latency is crucial to reliable operation. We use several te
 
 Doing all this, it's possible to achieve the required performance.
 
-### Status
+For more information, see the [[FIQ interrupt handler walkthrough]]
 
-PiTubeDirect currently includes emulations of the following Beeb Co Processors:
+### Current Status
+
+The PiTubeDirect firmware currently includes emulations of the following Beeb Co Processors:
 - 65C102 (using 65tube - the fastest known native ARM 65C02 emulation)
 - 65C102 (using lib6502 - written in C)
 - 80x86 (using Fake86 - written in C)
@@ -41,19 +47,25 @@ PiTubeDirect currently includes emulations of the following Beeb Co Processors:
 
 There are plans to add a Z80 to this list.
 
-See [[Credits and Acknowledgements]] for who we have to thank for each of these emulations.
+See [[Credits and Acknowledgements]] for who we have to thank for each of these emulations, which all derive from the earlier PiTubeClientproject (more below).
 
 Several Pi Models are supported, but within the team we are concentrating on the two extremes:
-- at the low end, the £4.00 Pi Zero (BCM2835/ARM1176) which has a single ARM core that runs at upto 1.0GHz
-- at the high end, the £30.00 Pi 3 (BCM2837/ARM Cortex A53) which has four ARM cores running at upto 1.2GHz
+- the £4.00 Pi Zero (BCM2835/ARM1176) which has a single ARM core that runs at upto 1.0GHz
+- the £30.00 Pi 3 (BCM2837/ARM Cortex A53) which has four ARM cores running at upto 1.2GHz
 
-On the Pi Zero, the challenge is reducing interrupt latency, regardless of what the main emulator is doing, when they are operating on the same core. The typical interrupt latency we observe is 80ns. However, if the main emulator has a cache miss at exactly the same time as the host attempts to read a tube register, then this can increase to 300ns, which means the read data arrives rather late.
+### Pi Zero
+
+On the Pi Zero, the challenge is reducing interrupt latency, regardless of what the main emulator is doing, as they are both sharing on the same core. The typical interrupt latency we observe is 80ns. However, if the main emulator has a cache miss at exactly the same time as the host attempts to read a tube register, this can increase to 300ns, which means the read data arrives marginally late.
 
 We have focused on the 6502 emulation using 65tube, which has been reduced in size to ~9KB. In theory this should fit inside the 16KB L1 cache. But in practice we observe occasional late reads (on the scope). That said, Tube Elite does run reasonably reliably. To be honest, we are close to the edge here, and this is best viewed as an experiment that's still in process.
 
-On the Pi Three, we dedicate one of the cores to interrupt handling, and doing this results in a interrupt latecy that is very tightly controlled, and varies between 100ns and 120ns. This provides ample time to reliably service reads and writes, regardless how large the main emulator is, and what it is doing.
+### Pi 3
 
-For more information, see the [[FIQ interrupt handler walkthrough]]
+On the Pi 3, we dedicate one of the cores to interrupt handling, and doing this results in an interrupt latecy that is very tightly controlled, and varies between 100ns and 120ns. This provides ample time to reliably service reads and writes, regardless how large the main emulator is, and what it is doing.
+
+All of the emulators currently successfully boot on the Pi 3, and are more reliable than on the Pi Zero.
+
+That said, I think there is still work to do!
 
 ### Relationship to earlier projects
 
