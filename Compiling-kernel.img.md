@@ -7,6 +7,6 @@ Run the makefile:
 
 (The -B flag forces a clean build)
 
-There should be no errors or warnings, and a file called kernel.org should be been created.
+There should be no errors or warnings, and a file called kernel.org should have been created.
 
 Next: [[Deploying on a Pi]]
