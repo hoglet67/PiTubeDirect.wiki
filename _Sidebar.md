@@ -1,4 +1,4 @@
-[[Home]]
+[[Overview]]
 
 Hardware
 * [[Supported Pi Models]]
