@@ -25,7 +25,24 @@ The 65C02 Co Processor running the Tube Elite:
 [[images/intro5.jpg]]
 The ARM Co Processor running the CLOCKSP benchmark:
 [[images/intro6.jpg]]
+The more complex / desirable Beeb Co Processor is the 32016:
+[[images/intro7.jpg]]
+This run's an operating system called Panos:
+[[images/intro8.jpg]]
+And was aimed at the scientific market:
+[[images/intro9.jpg]]
 It's possible to dynamically switch between Co Processors using *FX 151,230,N (same mechanism the Matchbox Co Processor uses if you are familiar with that).
+[[images/intro10.jpg]]
+After hitting BREAK, the Pi has reconfigured itself as a 80x86:
+[[images/intro11.jpg]]
+This runs Digital Research DOSPlus 2.1:
+[[images/intro12.jpg]]
+Which in turn runs an early graphical windowing system called GEM:
+[[images/intro13.jpg]]
+Here's the iconic Paint paint program from circa 1986 (30 years ago!):
+[[images/intro14.jpg]]
+Finally, the whole system, including an old Atari trackball converted to look like an AMX Mouse:
+[[images/intro15.jpg]]
 
 ### How it Works
 
