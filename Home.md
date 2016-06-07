@@ -13,12 +13,20 @@ The Bill-of-Material for this is approximately ten pounds.
 
 ### Pictures
 
+The minimal setup, using a Pi Zero and a DIY two-chip level shifter:
 [[images/intro1.jpg]]
+A closer view of the level shifter:
 [[images/intro2.jpg]]
+A closer view of the Pi Zero:
 [[images/intro3.jpg]]
+The 65C02 Co Processor running the CLOCKSP benchmark:
 [[images/intro4.jpg]]
+The 65C02 Co Processor running the Tube Elite:
 [[images/intro5.jpg]]
+The ARM Co Processor running the CLOCKSP benchmark:
 [[images/intro6.jpg]]
+
+It's possible to dynamically switch between Co Processors using *FX 151,230,N (same mechanism the Matchbox Co Processor uses if you are familiar with that).
 
 ### How it Works
 
