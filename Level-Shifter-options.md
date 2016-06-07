@@ -16,4 +16,5 @@ This uses two 74LVC245A chips, which cost very little from Farnell.
 
 ### Wait for our Level Shifter Pi Hat PCB
 
-[[images/PiHat-Level-Shifter-V1.jpg]]
+[[images/PiHat-Level-Shifter-V1a.jpg]]
+[[images/PiHat-Level-Shifter-V1b.jpg]]
