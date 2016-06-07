@@ -1,12 +1,12 @@
 [[Home]]
 
-[[Hardware]]
+Hardware
 * [[Supported Pi Models]]
 * [[GPIO Pinouts]]
 * [[Level Shifter options]]
-* [[Development Diary (Ed's notes)]]
+* [[Development Diary]]
 
-[[Software]]
+Software
 * [[Build dependencies]]
 * [[Running cmake]]
 * [[Compiling kernel.img]]
@@ -15,7 +15,7 @@
 * [[Validation]]
 * [[Compilation flags]]
 
-[[Implementation Notes]]
+Implementation Notes
 * [[6502 bus cycles and required timings]]
 * [[FIQ interrupt handler(s)]]
 * [[Observed FIQ latency on Pi Zero]]
