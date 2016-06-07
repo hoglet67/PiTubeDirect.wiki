@@ -11,7 +11,7 @@ The minimal configuration comprises:
 
 The bill-of-materials for this is approximately ten pounds.
 
-For the larger footprint emulators, we recommend would using a Pi 3.
+For the larger footprint emulators, we would recommend using a Pi 3.
 
 ### Pictures
 
