@@ -1,5 +1,11 @@
 [[Home]]
 
+[[Credits and Acknowledgements]]
+
+[[Known Issues and Future work]]
+
+[[Development Diary]]
+
 Hardware
 * [[Supported Pi Models]]
 * [[GPIO Pinouts]]
@@ -25,8 +31,3 @@ Implementation Notes
 * [[Using multiple cores]]
 * [[65tube emulation]]
 
-[[Development Diary]]
-
-[[Known Issues and Future work]]
-
-[[Credits and Acknowledgements]]
