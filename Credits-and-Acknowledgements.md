@@ -48,9 +48,16 @@ Tube ULA emulation (from B-Em, Sarah/Tom Walker)
 
 ### Other
 
-Jonathan Harston, for providing all of the client ROMS and the CLOCKSP benchmark:
+Jonathan Harston, for providing all of the client ROMS and the CLOCKSP benchmark
 - http://mdfs.net/Software/Tube/
 - http://mdfs.net/Software/BBCBasic/Testing/
+
+Eelco Huininga for hosting disassemblies of various Acorn client ROMS:
+- http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/32016%202nd%20Processor/
+- http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/6502%202nd%20processor/
+- http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/65C102%20Master%20Turbo/
+- http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/6809%20disassembly/
+- http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/80186%202nd%20processor/
 
 Stardot forum members, for positive encouragement over the years!
 - http://www.stardot.org.uk/forums/index.php
