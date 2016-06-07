@@ -1,5 +1,5 @@
 **Known Issues:**
--- More than expected variation in interrupt latency on the Pi Zero, even after doing the cache locking
+- More than expected variation in interrupt latency on the Pi Zero, even after doing the cache locking
 
 **Hardware TODO:**
 - Test
