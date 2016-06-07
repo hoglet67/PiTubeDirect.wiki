@@ -1,5 +1,3 @@
-# Overview
-
 Welcome to the PiTubeDirect wiki!
 
 For further details, see the following chapters:
