@@ -10,12 +10,6 @@ The Acorn Tube interface comprises the following 15 signals:
 
 Note, A[6:3] and nIRQ are left unconnected on virtually all Co Processors.
 
-### Raspberry Pi GPIO Pinouts
-
-For reference, here's the different GPIO pinouts of the different Pi Models:
-[[images/Raspberry-Pi-GPIO-pinouts.png]]
-[Source] (http://raspi.tv/2014/rpi-gpio-quick-reference-updated-for-raspberry-pi-b)
-
 ### Assigning a pinout
 
 Our goals when assigning a GPIO pinout were to:
@@ -95,6 +89,12 @@ Our goals when assigning a GPIO pinout were to:
 |       |          |             | Pin 14   | GND                                 |
 |       |          |             | Pin 17   | 3V3                                 |
 |       |          |             | Pin 20   | GND                                 |
+
+### Raspberry Pi GPIO Pinouts
+
+For reference, here's the different GPIO pinouts of the different Pi Models:
+[[images/Raspberry-Pi-GPIO-pinouts.png]]
+[Source] (http://raspi.tv/2014/rpi-gpio-quick-reference-updated-for-raspberry-pi-b)
 
 ### Power connections
 
