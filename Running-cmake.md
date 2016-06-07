@@ -6,7 +6,7 @@ Go to the scripts directory:
 
 `cd src/scripts`
 
-Run **one** of the following command, depending on the model of Pi that you have:
+Run **one** of the following commands, depending on the model of Pi that you have:
 
 `bash ./configure_rpi.sh` (for the Pi Model B Rev 1.0)
 
