@@ -13,6 +13,17 @@ The bill-of-materials for this is approximately ten pounds.
 
 For the larger footprint emulators, we would recommend using a Pi 3.
 
+### Table of Contents
+  * [Overview](#overview)
+  * [Table of contents](#table-of-contents)
+  * [Pictures](#pictures)
+  * [How it Works](#how-it-works)
+  * [Current Status](#current-status)
+  * [Pi Zero](#pi-zero)
+  * [Pi 3](#pi-3)
+  * [Relationship to earlier projects](#relationship-to-earlier-projects)
+  * [Under-the-hood](#under-the-hood)
+
 ### Pictures
 
 Here's the minimal configuration, using a Pi Zero and a DIY two-chip level shifter:
