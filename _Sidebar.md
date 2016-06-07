@@ -4,7 +4,6 @@ Hardware
 * [[Supported Pi Models]]
 * [[GPIO Pinouts]]
 * [[Level Shifter options]]
-* [[Development Diary]]
 
 Software
 * [[Build dependencies]]
@@ -25,6 +24,8 @@ Implementation Notes
 * [[Locking FIQ handler into a cache way on]]
 * [[Using multiple cores]]
 * [[65tube emulation]]
+
+[[Development Diary]]
 
 [[Known Issues and Future work]]
 
