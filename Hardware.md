@@ -1,13 +1,12 @@
-# Supported Pi Model
+[[Supported Pi Models]]
 
-# GPIO Pinout
+[[GPIO Pinouts]]
 
-# Level Shifter options
+[[Level Shifter options]]
 
-## Tube Silencer and jumpers
+* [[Tube Silencer]]
+* [[Breadboard]]
+* [[Schematic and PCB]]
 
-## Breadboard and jumpers'
+[[Development Diary (Ed's notes)]]
 
-## Schematic and PCB (coming soon)
-
-# Development Diary (Ed's notes)?
