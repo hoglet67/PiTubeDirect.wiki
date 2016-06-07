@@ -23,15 +23,19 @@ TODO:
 ### OSX
 
 You will need git, cmake, and version 4.7 of gcc-arm-none-eabi. You already have git, although it might be an old version. For cmake, assuming you are using [MacPorts](https://www.macports.org/), install with
+
 `sudo port install cmake`
 
 You will need to download version 4.7 of gcc-arm-none-eabi from elsewhere, for example [launchpad.net](https://launchpad.net/gcc-arm-embedded/4.7). Let's assume you get this:
+
 `ls -l Downloads/gcc-arm-none-eabi-4_7-2014q2-20140408-mac.tar.bz2`
 
 Now unpack the tarfile:
+
 `sudo tar -C /opt/local/bin -xjf Downloads/gcc-arm-none-eabi-4_7-2014q2-20140408-mac.tar.bz2`
 
 Finally, you should adjust your PATH:
+
 `PATH=$PATH:/opt/local/bin/gcc-arm-none-eabi-4_7-2014q2/bin`
 
 Next: [[Compiling kernel.img]]
