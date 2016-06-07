@@ -1,4 +1,28 @@
 The following options should be added to config.txt on your SD Card:
+
+Pi One:
+```
+# Over clocking settings
+arm_freq=900
+core_freq=350
+force_turbo=1
+
+# Disable adjusting the refresh rate of RAM every 500 ms
+disable_pvt=1
+```
+
+Pi 3:
+```
+# Over clocking settings
+arm_freq=1000
+core_freq=400
+force_turbo=1
+
+# Disable adjusting the refresh rate of RAM every 500 ms
+disable_pvt=1
+```
+
+Pi Zero:
 ```
 # Over clocking settings
 arm_freq=1000
