@@ -16,5 +16,9 @@ This uses two 74LVC245A chips, which cost very little from Farnell.
 
 ### Wait for our Level Shifter Pi Hat PCB
 
+This is currently being designed on KiCAD v4.
+
+It is essentially the same as the breadboard design, with some optional components for signal conditioning, that hopefully will not need to be fitted.
+
 [[images/PiHat-Level-Shifter-V1a.jpg]]
 [[images/PiHat-Level-Shifter-V1b.jpg]]
