@@ -17,14 +17,17 @@ PiTubeClient (David Banks, Simon Ellwood)
 lib6502 (Ian Piumarta, Ed Spittles)
 - http://piumarta.com/software/lib6502/
 
+80x86 (from Fake86, Mike Chambers)
+- https://github.com/rubbermallet/fake86
+
 ARM2 (from MAME, by Bryan McPhail and Phil Stroffolino)
 - https://github.com/mamedev/mame/blob/master/src/devices/cpu/arm/arm.cpp
 
 32016 (from B-Em, Tom Walker, Simon Elwood, David Banks, Udo Möller)
 - https://github.com/fesh0r/b-em/blob/master/src/32016.c
 
-80x86 (from Fake86, Mike Chambers)
-- https://github.com/rubbermallet/fake86
+Tube ULA emulation (from B-Em, Tom Walker)
+- https://github.com/fesh0r/b-em/blob/master/src/tube.c
 
 ### Other
 
