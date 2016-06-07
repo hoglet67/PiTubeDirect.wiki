@@ -4,7 +4,7 @@ The PiTubeDirect project implements a range of historical Co Processors for the 
 
 The minimal configuration comprises:
 - a 40 pin IDC cable
-- a pair of 74LVC245A's level shifters which change the tube interface from 5V to 3.3V levels
+- a pair of 74LVC245A level shifters which change the tube interface from 5V to 3.3V levels
 - a Raspberry Pi Zero
 - a micro SD card
 - a Pi-compatible serial cable (optional, for debugging)
