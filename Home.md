@@ -11,17 +11,13 @@ The lowest cost solution comprises:
 
 The Bill-of-Material for this is approximately ten pounds.
 
-### Relationship to earlier projects
+### Pictures
 
-PiTubeDirect is closely related, but distinct from, two other Beeb Co Processor projects:
-- the Matchbox Co Processor (see [github](https://github.com/hoglet67/CoPro6502) and [stardot](http://stardot.org.uk/forums/viewtopic.php?f=3&t=9994)) implements multiple Co Processors using a Xilinx XC6SLX9 FPGA. More than 50 of these have been build and distributed through the stardot forums. The cost is about £50.
-- the PiTubeClient project (see [github](https://github.com/hoglet67/PiTubeClient) and [stardot](http://stardot.org.uk/forums/viewtopic.php?f=3&t=10421) is an extension to the Matchbox Co Processor that allows a range of Co Processors to be emulated in software on a Raspberry Pi.
+TODO:
 
-One of the designs in the Matchbox Co Processor is an "SPI Co Processor" containing an implementation of the Acorn Tube chip together with an SPI slave interface. A software emulation of a Co Processor, running on the Raspberry Pi, can use SPI to read/write the tube registers. The Raspberry Pi firmware to do all this is PiTubeClient.
+### How it Works
 
-PiTubeDirect is an evolution of PiTubeClient that avoids the need to use a Matchbox Co Processor. It does this emulating the Acorn Tube chip itself in software on the Raspberry Pi. This introduces some very hard real time constraints on the Raspberry Pi.
-
-# How it Works
+The Raspberry Pi's GPIO connected is connected, via suitabl
 
 The Tube interface on the BBC micro is simply an extension of the 6502 bus, and operates at 2MHz. The nTUBE signal (indicating an access to one of eight tube registers) becomes active ~100ns into the 6502 bus signal. This generates an interrupt on the Pi, which then has only ~400ns (at most) to service the access.
 
@@ -34,7 +30,7 @@ Minimizing interrupt latency is crucial to reliable operation. We use several te
 
 Doing all this, it's possible to achieve the required performance.
 
-# Status
+### Status
 
 PiTubeDirect currently includes emulations of the following Beeb Co Processors:
 - 65C102 (using 65tube - the fastest known native ARM 65C02 emulation)
@@ -58,3 +54,12 @@ We have focused on the 6502 emulation using 65tube, which has been reduced in si
 On the Pi Three, we dedicate one of the cores to interrupt handling, and doing this results in a interrupt latecy that is very tightly controlled, and varies between 100ns and 120ns. This provides ample time to reliably service reads and writes, regardless how large the main emulator is, and what it is doing.
 
 For more information, see the [[FIQ interrupt handler walkthrough]]
+
+### Relationship to earlier projects
+
+PiTubeDirect is closely related, but distinct from, two earlier Beeb Co Processor projects:
+- the Matchbox Co Processor (see [github](https://github.com/hoglet67/CoPro6502) and [stardot](http://stardot.org.uk/forums/viewtopic.php?f=3&t=9994)) implements multiple Co Processors using a Xilinx XC6SLX9 FPGA. More than 50 of these have been built and distributed through the stardot forums. The cost is about £50.
+- the PiTubeClient project (see [github](https://github.com/hoglet67/PiTubeClient) and [stardot](http://stardot.org.uk/forums/viewtopic.php?f=3&t=10421) is an extension to the Matchbox Co Processor that allows a range of Co Processors to be emulated in software on a Raspberry Pi.
+One of the designs in the Matchbox Co Processor is an "SPI Co Processor" containing an implementation of the Acorn Tube chip together with an SPI slave interface. A software emulation of a Co Processor, running on the Raspberry Pi, can use SPI to read/write the tube registers. The Raspberry Pi firmware to do all this is PiTubeClient.
+
+PiTubeDirect is an evolution of PiTubeClient that avoids the need to use a Matchbox Co Processor. It does this emulating the Acorn Tube chip itself in software on the Raspberry Pi. This introduces some very hard real time constraints on the Raspberry Pi.
