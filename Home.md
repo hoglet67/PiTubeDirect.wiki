@@ -13,7 +13,12 @@ The Bill-of-Material for this is approximately ten pounds.
 
 ### Pictures
 
-TODO:
+[[images/intro1.jpg]]
+[[images/intro2.jpg]]
+[[images/intro3.jpg]]
+[[images/intro4.jpg]]
+[[images/intro5.jpg]]
+[[images/intro6.jpg]]
 
 ### How it Works
 
