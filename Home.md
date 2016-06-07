@@ -25,7 +25,6 @@ The 65C02 Co Processor running the Tube Elite:
 [[images/intro5.jpg]]
 The ARM Co Processor running the CLOCKSP benchmark:
 [[images/intro6.jpg]]
-
 It's possible to dynamically switch between Co Processors using *FX 151,230,N (same mechanism the Matchbox Co Processor uses if you are familiar with that).
 
 ### How it Works
@@ -88,3 +87,180 @@ PiTubeDirect is closely related, but distinct from, two earlier Beeb Co Processo
 One of the designs in the Matchbox Co Processor is an "SPI Co Processor" containing an implementation of the Acorn Tube chip together with an SPI slave interface. A software emulation of a Co Processor, running on the Raspberry Pi, can use SPI to read/write the tube registers. The Raspberry Pi firmware to do all this is PiTubeClient.
 
 PiTubeDirect is an evolution of PiTubeClient that avoids the need to use a Matchbox Co Processor. It does this emulating the Acorn Tube chip itself in software on the Raspberry Pi. This introduces some very hard real time constraints on the Raspberry Pi.
+
+### Under the hood
+If you connect a serial cable to the Pi, you will get some diagnostic logging:
+```
+   FIRMWARE_VERSION : 572ca1d3 
+         BOARD_MODEL : 00000000 
+      BOARD_REVISION : 00a02082 
+   BOARD_MAC_ADDRESS : 5ceb27b8 17d73569 
+        BOARD_SERIAL : ce5c6935 00000000 
+           EMMC_FREQ :    250.000 MHz    250.000 MHz    250.000 MHz
+           UART_FREQ :     48.000 MHz   1000.000 MHz   1000.000 MHz
+            ARM_FREQ :   1000.000 MHz   1000.000 MHz   1000.000 MHz
+           CORE_FREQ :    400.000 MHz    400.000 MHz    400.000 MHz
+            V3D_FREQ :    300.000 MHz    300.000 MHz    300.000 MHz
+           H264_FREQ :    300.000 MHz    300.000 MHz    300.000 MHz
+            ISP_FREQ :    300.000 MHz    300.000 MHz    300.000 MHz
+          SDRAM_FREQ :    450.000 MHz    450.000 MHz    450.000 MHz
+          PIXEL_FREQ :      0.000 MHz  -1894.967 MHz  -1894.967 MHz
+            PWM_FREQ :      0.000 MHz    500.000 MHz    500.000 MHz
+           CORE TEMP :  52.08 °C
+        CORE VOLTAGE :   1.32 V
+     SDRAM_C VOLTAGE :   1.20 V
+     SDRAM_P VOLTAGE :   1.20 V
+     SDRAM_I VOLTAGE :   1.20 V
+            CMD_LINE : dma.dmachans=0x7f35 bcm2708_fb.fbwidth=656 bcm2708_fb.fbheight=416 bcm2709.boardrev=0xa02082 bcm2709.serial=0xce5c6935 smsc95xx.macaddr=B8:27:EB:5C:69:35 bcm2708_fb.fbswap=1 bcm2709.uart_clock=48000000 vc_mem.mem_base=0x3dc00000 vc_mem.mem_size=0x3f000000  dwc_otg.lpm_enable=0 console=ttyS0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline copro=0 fsck.repair=no rootwait
+               COPRO : 0
+0 0000000000 1100000000
+1 0000220000 0000220011
+2 0000000010 0000111110
+A0 = GPIO27 = mask 08000000
+A1 = GPIO02 = mask 00000004
+A2 = GPIO03 = mask 00000008
+enable_MMU_and_IDCaches
+cpsr    = 600001d3
+extctrl = 00000000 00000040
+ttbcr   = 00000000
+ttbr0   = 01fac04a
+sctrl   = 00c5183d
+ctype   = 84448004
+```
+On power up, after the MMU, I and D caches are enabled, a short benchmark is run on Core 0:
+```
+benchmarking core....
+             cycle counter = 4000192
+                 L1I_CACHE = 4000013
+          L1I_CACHE_REFILL = 2
+                 L1D_CACHE = 2
+          L1D_CACHE_REFILL = 0
+          L2D_CACHE_REFILL = 2
+              INST_RETIRED = 6000026
+benchmarking io toggling....
+             cycle counter = 63203584
+                 L1I_CACHE = 3000029
+          L1I_CACHE_REFILL = 4
+                 L1D_CACHE = 2000002
+          L1D_CACHE_REFILL = 1
+          L2D_CACHE_REFILL = 4
+              INST_RETIRED = 6000028
+benchmarking 1KB memory copy....
+             cycle counter = 3904
+                 L1I_CACHE = 446
+          L1I_CACHE_REFILL = 5
+                 L1D_CACHE = 520
+          L1D_CACHE_REFILL = 10
+          L2D_CACHE_REFILL = 31
+              INST_RETIRED = 824
+benchmarking 2KB memory copy....
+             cycle counter = 1920
+                 L1I_CACHE = 840
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 1032
+          L1D_CACHE_REFILL = 11
+          L2D_CACHE_REFILL = 19
+              INST_RETIRED = 1593
+benchmarking 4KB memory copy....
+             cycle counter = 4160
+                 L1I_CACHE = 1597
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 2056
+          L1D_CACHE_REFILL = 11
+          L2D_CACHE_REFILL = 35
+              INST_RETIRED = 3128
+benchmarking 8KB memory copy....
+             cycle counter = 8960
+                 L1I_CACHE = 3131
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 4104
+          L1D_CACHE_REFILL = 26
+          L2D_CACHE_REFILL = 69
+              INST_RETIRED = 6200
+benchmarking 16KB memory copy....
+             cycle counter = 15104
+                 L1I_CACHE = 6182
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 8200
+          L1D_CACHE_REFILL = 14
+          L2D_CACHE_REFILL = 132
+              INST_RETIRED = 12342
+benchmarking 32KB memory copy....
+             cycle counter = 37376
+                 L1I_CACHE = 12325
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 16392
+          L1D_CACHE_REFILL = 119
+          L2D_CACHE_REFILL = 260
+              INST_RETIRED = 24630
+benchmarking 64KB memory copy....
+             cycle counter = 99200
+                 L1I_CACHE = 24633
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 32776
+          L1D_CACHE_REFILL = 189
+          L2D_CACHE_REFILL = 512
+              INST_RETIRED = 49208
+benchmarking 128KB memory copy....
+             cycle counter = 224832
+                 L1I_CACHE = 49190
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 65544
+          L1D_CACHE_REFILL = 175
+          L2D_CACHE_REFILL = 1024
+              INST_RETIRED = 98358
+benchmarking 256KB memory copy....
+             cycle counter = 422272
+                 L1I_CACHE = 98343
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 131080
+          L1D_CACHE_REFILL = 264
+          L2D_CACHE_REFILL = 2048
+              INST_RETIRED = 196662
+benchmarking 512KB memory copy....
+             cycle counter = 875136
+                 L1I_CACHE = 196647
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 262152
+          L1D_CACHE_REFILL = 557
+          L2D_CACHE_REFILL = 4099
+              INST_RETIRED = 393270
+benchmarking 1024KB memory copy....
+             cycle counter = 1901376
+                 L1I_CACHE = 393256
+          L1I_CACHE_REFILL = 0
+                 L1D_CACHE = 524296
+          L1D_CACHE_REFILL = 268
+          L2D_CACHE_REFILL = 9069
+              INST_RETIRED = 786486
+```
+Then, if there are multiple core, these are started, and finally the emulator is started:
+```
+Raspberry Pi Direct 65C02 (65tube) Client
+main running on core 0
+starting core 1
+SPIN1
+starting core 2
+SPIN2
+starting core 3
+CORE3
+enable_MMU_and_IDCaches
+cpsr    = 600001d3
+extctrl = 00000000 00000040
+ttbcr   = 00000000
+ttbr0   = 01fac04a
+sctrl   = 00c5183d
+ctype   = 84448004
+emulator running on core 3
+```
+Each time the Co Processor is reset (by hitting BREAK on the Beeb), ARM performance stats can be logged:
+```
+             cycle counter = 244349525184
+                 L1I_CACHE = 3928583582
+          L1I_CACHE_REFILL = 79
+                 L1D_CACHE = 123315172
+          L1D_CACHE_REFILL = 26
+          L2D_CACHE_REFILL = 113
+              INST_RETIRED = 26060255
+tube reset - copro 0
+```
