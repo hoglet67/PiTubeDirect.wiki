@@ -2,18 +2,18 @@ The Acorn Tube interface uses 5V levels, where as the Raspberry Pi's GPIO header
 
 There are currently three options:
 
-1. Purchase a Tube Silencer and some Jumper Cables
+### Purchase a Tube Silencer and some Jumper Cables
 
 TODO: Add a picture
 
 The Tube Silencer is made by John Kortink, and can be purchased [here](http://www.zeridajh.org/hardware/tubesilencer/index.htm)
 
-2. Breadboard a Level Shifter
+### Breadboard a Level Shifter
 
 [[images/Breadboard-Level-Shifter-V1.jpg]]
 
 This uses two 74LVC245A chips, which cost very little from Farnell.
 
-3. Wait for our Level Shifter Pi Hat
+Wait for our Level Shifter Pi Hat PCB
 
 [[images/PiHat-Level-Shifter-V1.jpg]]
