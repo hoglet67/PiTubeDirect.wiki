@@ -9,15 +9,15 @@ The minimal configuration comprises:
 - a micro SD card
 - a Pi-compatible serial cable (optional, for debugging)
 
-The Bill-of-Material for this is approximately ten pounds.
+The bill-of-materials for this is approximately ten pounds.
 
 For the larger footprint emulators, we recommend would using a Pi 3.
 
 ### Pictures
 
-The minimal setup, using a Pi Zero and a DIY two-chip level shifter:
+Here's the minimal configuration, using a Pi Zero and a DIY two-chip level shifter:
 [[images/intro1.jpg]]
-A closer view of the level shifter:
+A closer view of the level shifter (a PCB design for this is in progress):
 [[images/intro2.jpg]]
 A closer view of the Pi Zero:
 [[images/intro3.jpg]]
