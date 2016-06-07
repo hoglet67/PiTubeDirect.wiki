@@ -1,13 +1,13 @@
-Insert the SD Card into the Raspberry Pi.
+Insert the SD Card into the Raspberry Pi  (that contains Raspbian Jesse Lite + your custom kernel.img/kernel7.img file).
 
-Connect a Pi-compatible USB/Serial cable (pin 6=GND, pin 8=Pi Tx).
+Connect a Pi-compatible USB/Serial cable (pin 6=GND, pin 8=Tx from the Pi).
 
 Start a terminal program, running at 115,200 baud:
 - e.g. on linux run: `gtkterm -s 115200 -p /dev/ttyUSB0`
 
-Without any connections to the Beeb, power up the Pi.
+Without any connections to the Beeb, power up the Raspberry Pi.
 
-The serial console start with:
+The serial console start should with:
 ```
    FIRMWARE_VERSION : 572ca1d3 
          BOARD_MODEL : 00000000 
@@ -49,11 +49,13 @@ and end with:
 ```
 tube reset - copro 0
 ```
+Some values may be slightly different, depending on your Pi Model.
+
 If not, then seek help via the stardot forums.
 
 Disconnect power, attach the Pi to the Beeb (via Level Shifters!).
 
-Apply power to the Pi, wait a couple of second, then apply power to the Beeb.
+Apply power to the Pi, wait a couple of seconds, then apply power to the Beeb.
 
 Hopefully you will see the familiar "Acorn Tube 6502 64K" banner.
 
