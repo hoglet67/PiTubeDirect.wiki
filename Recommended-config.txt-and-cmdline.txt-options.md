@@ -4,6 +4,7 @@ The following options should be added to config.txt on your SD Card:
 arm_freq=1000
 core_freq=400
 force_turbo=1
+
 # Disable adjusting the refresh rate of RAM every 500 ms
 disable_pvt=1
 ```
