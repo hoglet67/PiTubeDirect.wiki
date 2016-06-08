@@ -18,7 +18,85 @@ Next, create a skeleton implementation of this method:
 
 **src/copro-z80.c**
 ```
-TODO
+/*
+ * Z80 Co Pro Emulation
+ *
+ * (c) 2016 David Banks
+ */
+#include <stdio.h>
+#include <string.h>
+#include "tube-defs.h"
+#include "tube.h"
+#include "tube-ula.h"
+
+static void copro_z80_poweron_reset() {
+   // Wipe memory
+   // TODO: add something here
+}
+
+static void copro_z80_reset() {
+  // Log ARM performance counters
+  tube_log_performance_counters();
+
+  // Re-instate the Tube ROM on reset
+  // TODO: add something here
+
+  // Reset the processor
+  // TODO: add something here
+
+  // Do a tube reset
+  tube_reset();
+
+  // Reset ARM performance counters
+  tube_reset_performance_counters();
+}
+
+void copro_z80_emulator()
+{
+   static unsigned int last_rst = 0;
+
+   // Remember the current copro so we can exit if it changes
+   int last_copro = copro;
+
+   copro_z80_poweron_reset(); 
+   copro_z80_reset();
+  
+   while (1)
+   {
+      // Execute emulator for one instruction
+      // TODO: add something here
+
+      if (tube_mailbox & ATTN_MASK) {
+         unsigned int tube_mailbox_copy = tube_mailbox;
+         tube_mailbox &= ~(ATTN_MASK | OVERRUN_MASK);
+         unsigned int intr = tube_io_handler(tube_mailbox_copy);
+         unsigned int nmi = intr & 2;
+         unsigned int rst = intr & 4;
+         // Reset the processor on active edge of rst
+         if (rst && !last_rst) {
+            // Exit if the copro has changed
+            if (copro != last_copro) {
+               break;
+            }
+            copro_z80_reset();
+            // Wait for rst become inactive before continuing to execute
+            tube_wait_for_rst_release();
+         }
+         // NMI is edge sensitive, so only check after mailbox activity
+         if (nmi) {
+            // TODO: add something to call the emulator NMI function here
+         }
+         last_rst = rst;
+      }
+      // IRQ is level sensitive, so check between every instruction
+      if (tube_irq & 1) {
+         // TODO: check if the emulator IRQ is enabled
+         //if () {
+            // TODO: add something to call the emulator IRQ function here
+         //}
+      }
+   }
+}
 ```
 Now decide what co processor number(s) you want to assign to the new coprocessor. If possible, be consistent with the numbering used by the [Matchbox Co Processor](https://github.com/hoglet67/CoPro6502/wiki#dip-switch-settings). In the case of the Z80, numbers 4-7 will be used. Multiple numbers might be used, for example, to select different emulation speeds.
 
@@ -88,9 +166,24 @@ Edit the add_executable() section of the CMakeLists.txt file to include the new 
 
 **src/CMakeLists.txt**
 ```
-#    Z80
-     copro-z80.h
-     copro-z80.c
+# Z80
+    copro-z80.h
+    copro-z80.c
 ```
+At this point, everything should compile correctly without warnings:
+```
+dmb@quadhog:~/PiTubeDirect/src$ cd scripts/
+dmb@quadhog:~/PiTubeDirect/src/scripts$ make
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/PiTubeDirect/src/scripts
+Scanning dependencies of target tube-client
+[  2%] Building C object CMakeFiles/tube-client.dir/tube-client.c.obj
+[  5%] Building C object CMakeFiles/tube-client.dir/copro-z80.c.obj
+Linking C executable tube-client
+Convert the ELF output file to a binary image
+[100%] Built target tube-client
+```
+That's all the boiler-plate stuff done, now to implement the actual emulator. In all likely hood, you won't be writing this from scratch. In the case of the Z80, we'll try using [YAZE](yaze)
 
      
