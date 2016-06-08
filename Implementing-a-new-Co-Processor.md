@@ -238,26 +238,85 @@ For now, lets add definitions of these into simz80.c, just after the #includes:
 ```
 #include "mem_mmu.h"
 #include "simz80.h"
+/* Z80 registers */
+WORD af[2];			/* accumulator and flags (2 banks) */
+int af_sel;			/* bank select for af */
 
-/* two sets of accumulator / flags */
-WORD af[2];
-int af_sel;
+struct ddregs regs[2];		/* bc,de,hl */
+int regs_sel;			/* bank select for ddregs */
 
-/* two sets of 16-bit registers */
-struct ddregs {
-	WORD bc;
-	WORD de;
-	WORD hl;
-} regs[2];
-int regs_sel;
-
-WORD ir;
+WORD ir;			/* other Z80 registers */
 WORD ix;
 WORD iy;
 WORD sp;
 WORD pc;
 WORD IFF;
 ```
+After building this, we end up with just three undefined references:
+* ram
+* in
+* out
 
+The functions in and out come from here, and can be redefined by changing the macro definitions:
 
-     
+**src/yaze/simz80.h**
+```
+extern int in(unsigned int);
+extern void out(unsigned int, unsigned char);
+#define Input(port) in(port)
+#define Output(port, value) out(port,value)
+```
+So lets change these to point back to functions in our co-processor skeleton:
+
+**src/yaze/simz80.h**
+```
+extern int copro_z80_in(unsigned int);
+extern void copro_z80_out(unsigned int, unsigned char);
+#define Input(port) copro_z80_in(port)
+#define Output(port, value) copro_z80_out(port,value)
+```
+And add corresponding methods to copro-z80.c
+
+**src/copro-z80.c**
+```
+int copro_z80_in(unsigned int addr) {
+   return tube_parasite_read(addr & 7);
+}
+
+void copro_z80_out(unsigned int addr, unsigned char data) {
+   tube_parasite_write(addr & 7, data);
+}
+```
+As the tube is the only I/O device, we start by mapping all I/O address onto the tube.
+
+So now there is just ram to deal with, which is used via macros mem_mmu.h:
+
+**src/yaze/mem_mmu.h**
+```
+ /* ram access without MMU, like Version 1.05/1.06/1.10 */
+ #define RAM(a)		 ram[(a)&0xffff]
+ #define MRAM(xmmu,a)	 ram[(a)&0xffff]
+
+ #define RAM_pp(a)	 ram[(a++)&0xffff]
+ #define MRAM_pp(xmmu,a) ram[(a++)&0xffff]
+
+ #define RAM_mm(a)	 ram[(a--)&0xffff]
+ #define MRAM_mm(xmmu,a) ram[(a--)&0xffff]
+
+ #define mm_RAM(a)	 ram[(--a)&0xffff]
+ #define mm_MRAM(xmmu,a) ram[(--a)&0xffff]
+#endif
+
+/* Some important macros. They are the interface between an access from
+   the simz80-/yaze-Modules and the method of the memory access: */
+
+#define GetBYTE(a)	RAM(a)
+#define GetBYTE_pp(a)	RAM_pp(a)
+#define GetBYTE_mm(a)	RAM_mm(a)
+#define mm_GetBYTE(a)	mm_RAM(a)
+#define PutBYTE(a, v)	RAM(a) = v
+#define PutBYTE_pp(a,v)	RAM_pp(a) = v
+#define PutBYTE_mm(a,v)	RAM_mm(a) = v
+#define GetWORD(a)	(RAM(a) | (RAM((a)+1) << 8))
+```
+We could just define a 64KB byte array called RAM, but there is a complication. On the Z80 co processor, on RST or NMI, the ROM is overlaid onto the address map (at address 0). We somehow have to implement this behaviour.
