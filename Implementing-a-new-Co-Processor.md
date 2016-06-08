@@ -538,12 +538,10 @@ void copro_z80_emulator()
 }
 ```
 The last thing that needs to be done is to initialize the ROM contents to the Client ROM for the Z80 Co Processor, which can be found here:
-http://mdfs.net/Software/Tube/Z80/
-
-Specifically, this file:
 http://mdfs.net/Software/Tube/Z80/ClientZ80
 
-Convert this to C-Hex: `wget -O- http://mdfs.net/Software/Tube/Z80/ClientZ80  | xxd -i -c16'
+Dowload this, and convert this to hex that can be included in a C program:
+`wget -qO- http://mdfs.net/Software/Tube/Z80/ClientZ80  | xxd -i -c16'
 
-And add this into copro-z80.c
-<
+Add this into copro-z80.c as initialization data for the ROM.
+
