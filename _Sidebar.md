@@ -1,4 +1,13 @@
 [[Home]]
+  * [Overview](../Home#overview)
+  * [Table of contents](../Home#table-of-contents)
+  * [Pictures](../Home#pictures)
+  * [How it Works](../Home#how-it-works)
+  * [Current Status](../Home#current-status)
+  * [Pi Zero](../Home#pi-zero)
+  * [Pi 3](../Home#pi-3)
+  * [Relationship to earlier projects](../Home#relationship-to-earlier-projects)
+  * [Under-the-hood](../Home#under-the-hood)
 
 [[Credits and Acknowledgements]]
 
