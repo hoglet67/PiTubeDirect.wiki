@@ -21,6 +21,7 @@ Software
 * [[Compilation flags]]
 
 Implementation Notes
+* [[Implementing a new Co Processor]]
 * [[6502 bus cycles and required timings]]
 * [[FIQ interrupt handler walkthrough]]
 * [[Observed FIQ latency on Pi Zero]]
