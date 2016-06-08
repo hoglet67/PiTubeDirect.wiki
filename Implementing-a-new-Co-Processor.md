@@ -548,4 +548,25 @@ wget -qO- http://mdfs.net/Software/Tube/Z80/ClientZ80  | xxd -i -c16
 ```
 Add this into copro-z80.c as initialization data for the ROM.
 
+### Summary
 
+You can see the additions we have had to make here:
+https://github.com/hoglet67/PiTubeDirect/commit/a989b8c3a04c61ff0c566e5249b795a91b729a0d
+
+And the final version of copro-z80.c here:
+https://github.com/hoglet67/PiTubeDirect/blob/master/src/copro-z80.c
+
+So, does it actually work?
+
+Build, copy kernel.img onto the SD Card (renaming to kernel7.img for the Pi 2/3), then start it up.
+
+To switch to the Z80 Co Processor, type:
+```
+*FX 151,230,4
+```
+then hit break.
+
+Et voilà
+[[images/z80demo1.jpg]]
+[[images/z80demo2.jpg]]
+[[images/z80demo3.jpg]]
