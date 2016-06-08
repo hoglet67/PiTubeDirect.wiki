@@ -1,6 +1,6 @@
 ### Overview
 
-The PiTubeDirect project implements a range of historical Co Processors for the BBC Model B and BBC Master computers at the lowest possible cost using a Raspberry Pi.
+The PiTubeDirect project implements a range of historical Co Processors for the BBC Model B and BBC Master computers at the lowest possible cost by using a Raspberry Pi to emulate the copro, and connecting it (almost) directly to the Tube port of the host machine.
 
 The minimal configuration comprises:
 - a 40 pin IDC cable
