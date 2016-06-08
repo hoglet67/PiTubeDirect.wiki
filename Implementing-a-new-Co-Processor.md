@@ -277,20 +277,20 @@ So lets change these to point back to functions in our co-processor skeleton:
 
 **src/yaze/simz80.h**
 ```
-extern int copro_z80_in(unsigned int);
-extern void copro_z80_out(unsigned int, unsigned char);
-#define Input(port) copro_z80_in(port)
-#define Output(port, value) copro_z80_out(port,value)
+extern int copro_z80_read_io(unsigned int);
+extern void copro_z80_write_io(unsigned int, unsigned char);
+#define Input(port) copro_z80_read_io(port)
+#define Output(port, value) copro_z80_write_io(port,value)
 ```
 And add corresponding methods to copro-z80.c
 
 **src/copro-z80.c**
 ```
-int copro_z80_in(unsigned int addr) {
+int copro_z80_read_io(unsigned int addr) {
    return tube_parasite_read(addr & 7);
 }
 
-void copro_z80_out(unsigned int addr, unsigned char data) {
+void copro_z80_write_io(unsigned int addr, unsigned char data) {
    tube_parasite_write(addr & 7, data);
 }
 ```
@@ -302,23 +302,8 @@ So now there is just ram to deal with, which is used via macros mem_mmu.h:
 
 **src/yaze/mem_mmu.h**
 ```
- /* ram access without MMU, like Version 1.05/1.06/1.10 */
- #define RAM(a)		 ram[(a)&0xffff]
- #define MRAM(xmmu,a)	 ram[(a)&0xffff]
-
- #define RAM_pp(a)	 ram[(a++)&0xffff]
- #define MRAM_pp(xmmu,a) ram[(a++)&0xffff]
-
- #define RAM_mm(a)	 ram[(a--)&0xffff]
- #define MRAM_mm(xmmu,a) ram[(a--)&0xffff]
-
- #define mm_RAM(a)	 ram[(--a)&0xffff]
- #define mm_MRAM(xmmu,a) ram[(--a)&0xffff]
-#endif
-
 /* Some important macros. They are the interface between an access from
    the simz80-/yaze-Modules and the method of the memory access: */
-
 #define GetBYTE(a)	RAM(a)
 #define GetBYTE_pp(a)	RAM_pp(a)
 #define GetBYTE_mm(a)	RAM_mm(a)
@@ -329,3 +314,93 @@ So now there is just ram to deal with, which is used via macros mem_mmu.h:
 #define GetWORD(a)	(RAM(a) | (RAM((a)+1) << 8))
 ```
 We could just define a 64KB byte array called RAM, but there is a complication. On the Z80 co processor, on RST or NMI, the ROM is overlaid onto the address map (at address 0). We somehow have to implement this behaviour.
+
+This interface is unfortunately quite complex, but is seems the best tack is to try to remap the GetByte/PutByte  layer onto a couple of functions that can deal with the ROM Overlay. So here goes:
+
+**src/yaze/mem_mmu.h**
+```
+/* Some important macros. They are the interface between an access from
+   the simz80-/yaze-Modules and the method of the memory access: */
+#define GetBYTE(a)	    copro_z80_read_mem(a)
+#define GetBYTE_pp(a)	 copro_z80_read_mem( (a++) )
+#define GetBYTE_mm(a)	 copro_z80_read_mem( (a--) )
+#define mm_GetBYTE(a)	 copro_z80_read_mem( (--a) )
+#define PutBYTE(a, v)	 copro_z80_write_mem(a, v)
+#define PutBYTE_pp(a,v)	 copro_z80_write_mem( (a++) , v)
+#define PutBYTE_mm(a,v)	 copro_z80_write_mem( (a--) , v)
+#define mm_PutBYTE(a,v)	 copro_z80_write_mem( (--a) , v)
+#define GetWORD(a)	    (copro_z80_read_mem(a) | ( copro_z80_read_mem( (a) + 1) << 8) )
+#define PutWORD(a, v)    { copro_z80_write_mem( (a), (BYTE)(v & 0xFF) ); copro_z80_write_mem( ((a)+1), (v)>>8 ); }
+```
+Now, lets start implementing copro_z80_read_mem and copro_z80_write_mem in copro-z80.c:
+
+**/src/copro-z80.c**
+```
+int overlay_rom = 0;
+
+unsigned char copro_z80_ram[0x10000];
+
+unsigned char copro_z80_rom[0x10000];
+
+int copro_z80_read_mem(unsigned int addr) {
+   addr &= 0xffff;
+   if (addr >= 0x8000) {
+      overlay_rom = 0;
+   }
+   if (overlay_rom) {
+      return copro_z80_rom[addr];
+   } else {
+      return copro_z80_ram[addr];
+   }
+}
+
+void copro_z80_write_mem(unsigned int addr, unsigned char data) {
+   addr &= 0xffff;
+   copro_z80_ram[addr] = data;
+}
+```
+We just need to remember to set overlay_rom to 1 on reset, and when there is an NMI.
+
+After compiling this, there still a couple of undefine references to the old ram[] array.
+
+These come from:
+**src/yaze/simz80.c**
+```
+#define POP(x)	do {                    \
+        FASTREG y = RAM_pp(SP);         \
+        x = y + (RAM_pp(SP) << 8);      \
+} while (0)
+
+#define PUSH(x) do {                    \
+        mm_RAM(SP) = (x) >> 8;          \
+        mm_RAM(SP) = x;                 \
+} while (0)
+```
+and
+**src/yaze/simz80.c**
+```
+    switch(RAM_pp(PC)) {
+```
+so lets re-write these as:
+**src/yaze/simz80.c**
+```
+#define POP(x)	do {                    \
+        FASTREG y = GetBYTE_pp(SP);     \
+        x = y + (GetBYTE_pp(SP) << 8);  \
+} while (0)
+
+#define PUSH(x) do {                   \
+        mm_PutBYTE(SP, (x) >> 8);      \
+        mm_PutBYTE(SP, x);             \
+} while (0)
+```
+and
+**src/yaze/simz80.c**
+```
+    switch(GetBYTE_pp(PC)) {
+```
+And now all the undefined references are gone!
+
+### Complete emulator wrapper
+
+All that now needs to be done is to complete the emulator wrapper.
