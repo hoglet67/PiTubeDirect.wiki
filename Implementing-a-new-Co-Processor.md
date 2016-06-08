@@ -427,7 +427,7 @@ void simz80_reset() {
 
 void simz80_NMI()
 {
-	FASTREG SP = sp;
+   FASTREG SP = sp;
    PUSH(pc);
    pc = 0x0066;
    sp = SP;
@@ -435,7 +435,8 @@ void simz80_NMI()
 
 void simz80_IRQ()
 {
-	FASTREG SP = sp;
+   FASTREG SP = sp;
+   IFF &= ~1;
    PUSH(pc);
    pc = GetWORD(0xfffe);
    sp = SP;
@@ -523,6 +524,7 @@ void copro_z80_emulator()
          }
          // NMI is edge sensitive, so only check after mailbox activity
          if (nmi) {
+            overlay_rom = 1;
             simz80_NMI();
          }
          last_rst = rst;
@@ -541,7 +543,9 @@ The last thing that needs to be done is to initialize the ROM contents to the Cl
 http://mdfs.net/Software/Tube/Z80/ClientZ80
 
 Dowload this, and convert this to hex that can be included in a C program:
-`wget -qO- http://mdfs.net/Software/Tube/Z80/ClientZ80  | xxd -i -c16'
-
+```
+wget -qO- http://mdfs.net/Software/Tube/Z80/ClientZ80  | xxd -i -c16
+```
 Add this into copro-z80.c as initialization data for the ROM.
+
 
