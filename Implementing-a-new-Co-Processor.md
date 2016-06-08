@@ -401,6 +401,144 @@ and
 ```
 And now all the undefined references are gone!
 
+### Add any required support functions to the emulator
+
+There are a few functions we need relating to interrupt that are missing from simz80, so we'll add them:
+
+**src/yaze/copro-z80.h**
+```
+extern void simz80_reset();
+
+extern void simz80_NMI();
+
+extern void simz80_IRQ();
+
+extern int simz80_is_IRQ_enabled();
+
+extern FASTWORK simz80_execute(int n);
+```
+
+**src/yaze/copro-z80.c**
+```
+void simz80_reset() {
+   pc = 0x0000;
+   sp = 0x0000;
+}
+
+void simz80_NMI()
+{
+	FASTREG SP = sp;
+   PUSH(pc);
+   pc = 0x0066;
+   sp = SP;
+}
+
+void simz80_IRQ()
+{
+	FASTREG SP = sp;
+   PUSH(pc);
+   pc = GetWORD(0xfffe);
+   sp = SP;
+}
+
+int simz80_is_IRQ_enabled() {
+   return IFF & 1;
+}
+```
+The implementation of execute existed already, we just changed the name and signature slightly, so that the number of instructions to execute could be passed in.
+
 ### Complete emulator wrapper
 
 All that now needs to be done is to complete the emulator wrapper.
+
+Include the yaze header files:
+**src/yaze/copro-z80.c**
+```
+#include "yaze/mem_mmu.h"
+#include "yaze/simz80.h"
+
+```
+
+On a power-on reset we need to wipe memory:
+
+**src/yaze/copro-z80.c**
+```
+static void copro_z80_poweron_reset() {
+   // Wipe memory
+   memset(copro_z80_ram, 0, 0x10000);
+}
+```
+
+On a normal reset we need to overlay the ROM and reset the Z80:
+
+**src/yaze/copro-z80.c**
+```
+static void copro_z80_reset() {
+  // Log ARM performance counters
+  tube_log_performance_counters();
+  // Re-instate the Tube ROM on reset
+  overlay_rom = 1;
+  // Reset the processor
+  simz80_reset();
+  // Do a tube reset
+  tube_reset();
+  // Reset ARM performance counters
+  tube_reset_performance_counters();
+}
+```
+Then we are ready to implement the emulator wrapper function:
+
+**src/yaze/copro-z80.c**
+```
+void copro_z80_emulator()
+{
+   static unsigned int last_rst = 0;
+
+   // Remember the current copro so we can exit if it changes
+   int last_copro = copro;
+
+   copro_z80_poweron_reset(); 
+   copro_z80_reset();
+  
+   while (1)
+   {
+      // Execute emulator for one instruction
+      simz80_execute(1);
+
+      if (tube_mailbox & ATTN_MASK) {
+         unsigned int tube_mailbox_copy = tube_mailbox;
+         tube_mailbox &= ~(ATTN_MASK | OVERRUN_MASK);
+         unsigned int intr = tube_io_handler(tube_mailbox_copy);
+         unsigned int nmi = intr & 2;
+         unsigned int rst = intr & 4;
+         // Reset the processor on active edge of rst
+         if (rst && !last_rst) {
+            // Exit if the copro has changed
+            if (copro != last_copro) {
+               break;
+            }
+            copro_z80_reset();
+            // Wait for rst become inactive before continuing to execute
+            tube_wait_for_rst_release();
+         }
+         // NMI is edge sensitive, so only check after mailbox activity
+         if (nmi) {
+            simz80_NMI();
+         }
+         last_rst = rst;
+      }
+      // IRQ is level sensitive, so check between every instruction
+      if (tube_irq & 1) {
+         // check if the emulator IRQ is enabled
+         if (simz80_is_IRQ_enabled()) {
+            simz80_IRQ();
+         }
+      }
+   }
+}
+```
+The last thing that needs to be done is to initialize the ROM contents to the Client ROM for the Z80 Co Processor, which can be found here:
+http://mdfs.net/Software/Tube/Z80/
+
+Specifically, this file:
+http://mdfs.net/Software/Tube/Z80/ClientZ80
