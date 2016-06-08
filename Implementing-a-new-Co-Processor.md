@@ -340,23 +340,23 @@ int overlay_rom = 0;
 
 unsigned char copro_z80_ram[0x10000];
 
-unsigned char copro_z80_rom[0x10000];
+unsigned char copro_z80_rom[0x1000] = {
+   // TODO - add client ROM later
+};
 
 int copro_z80_read_mem(unsigned int addr) {
-   addr &= 0xffff;
    if (addr >= 0x8000) {
       overlay_rom = 0;
    }
    if (overlay_rom) {
-      return copro_z80_rom[addr];
+      return copro_z80_rom[addr & 0xfff];
    } else {
-      return copro_z80_ram[addr];
+      return copro_z80_ram[addr & 0xffff];
    }
 }
 
 void copro_z80_write_mem(unsigned int addr, unsigned char data) {
-   addr &= 0xffff;
-   copro_z80_ram[addr] = data;
+   copro_z80_ram[addr & 0xffff] = data;
 }
 ```
 We just need to remember to set overlay_rom to 1 on reset, and when there is an NMI.
@@ -542,3 +542,8 @@ http://mdfs.net/Software/Tube/Z80/
 
 Specifically, this file:
 http://mdfs.net/Software/Tube/Z80/ClientZ80
+
+Convert this to C-Hex: `wget -O- http://mdfs.net/Software/Tube/Z80/ClientZ80  | xxd -i -c16'
+
+And add this into copro-z80.c
+<
