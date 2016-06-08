@@ -2,6 +2,8 @@ This tutorial should guide you through adding a new Co Processor to PiTubeDirect
 
 It uses the task of adding a Z80 Co Processor as a concrete example.
 
+### Create the Co Processor Skeleton
+
 First, created a header file for the new Co Processor, with a single method, named copro_xxx_emulator()
 
 **src/copro-z80.h**
@@ -184,6 +186,9 @@ Linking C executable tube-client
 Convert the ELF output file to a binary image
 [100%] Built target tube-client
 ```
+
+### Add the processor emulation
+
 That's all the boiler-plate stuff done, now to implement the actual emulator. In all likely hood, you won't be writing this from scratch. In the case of the Z80, we'll try using [YAZE](https://github.com/tom-seddon/zx/tree/master/stuff/yaze-ag-2.30.3)
 
 Often, existing emulators are big/complex things that emulate complete systems, where as we just need the processor part. So try to be as minimal as possible, and start by pulling in just the processor:
@@ -253,9 +258,11 @@ WORD pc;
 WORD IFF;
 ```
 After building this, we end up with just three undefined references:
-* ram
-* in
-* out
+* in - a function called when the Z80 reads I/O space
+* out - a function called when the Z80 writes I/O space
+* ram - a byte array representing main memory
+
+### Map I/O reads/writes onto the tube parasite interface
 
 The functions in and out come from here, and can be redefined by changing the macro definitions:
 
@@ -288,6 +295,8 @@ void copro_z80_out(unsigned int addr, unsigned char data) {
 }
 ```
 As the tube is the only I/O device, we start by mapping all I/O address onto the tube.
+
+### Implement main memory
 
 So now there is just ram to deal with, which is used via macros mem_mmu.h:
 
