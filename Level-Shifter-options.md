@@ -6,7 +6,7 @@ There are currently three options:
 
 [[images/Tube-Silencer-with-Pi-Zero.jpg]]
 
-The Tube Silencer is made by John Kortink, and can be purchased [here](http://www.zeridajh.org/hardware/tubesilencer/index.htm). (Also shown is a USB connection, needed only for debugging during development.)
+The Tube Silencer is made by John Kortink, and can be purchased [here](http://www.zeridajh.org/hardware/tubesilencer/index.htm). (Also shown is a serial connection, needed only for debugging during development.)
 
 ### Breadboard a Level Shifter
 
