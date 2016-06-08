@@ -184,6 +184,80 @@ Linking C executable tube-client
 Convert the ELF output file to a binary image
 [100%] Built target tube-client
 ```
-That's all the boiler-plate stuff done, now to implement the actual emulator. In all likely hood, you won't be writing this from scratch. In the case of the Z80, we'll try using [YAZE](yaze)
+That's all the boiler-plate stuff done, now to implement the actual emulator. In all likely hood, you won't be writing this from scratch. In the case of the Z80, we'll try using [YAZE](https://github.com/tom-seddon/zx/tree/master/stuff/yaze-ag-2.30.3)
+
+Often, existing emulators are big/complex things that emulate complete systems, where as we just need the processor part. So try to be as minimal as possible, and start by pulling in just the processor:
+
+In the case of yaze, we start by adding just:
+src/yaze/mem_mmu.h
+src/yaze/simz80.h
+src/yaze/simz80.c
+
+And as before, add these new files to CMakeLists.txt:
+
+**src/CMakeLists.txt**
+```
+# Z80
+    copro-z80.h
+    copro-z80.c
+    src/yaze/mem_mmu.h
+    src/yaze/simz80.h
+    src/yaze/simz80.c
+```
+At that point we can try another Make.
+
+It compiles, but there are several undefined references.
+
+Looking at simz80.h, several things are declared as extern, i.e. elsewhere in yaze:
+
+**src/yaze/sinz80.h**
+```
+/* two sets of accumulator / flags */
+extern WORD af[2];
+extern int af_sel;
+
+/* two sets of 16-bit registers */
+extern struct ddregs {
+	WORD bc;
+	WORD de;
+	WORD hl;
+} regs[2];
+extern int regs_sel;
+
+extern WORD ir;
+extern WORD ix;
+extern WORD iy;
+extern WORD sp;
+extern WORD pc;
+extern WORD IFF;
+```
+
+For now, lets add definitions of these into simz80.c, just after the #includes:
+
+**src/yaze/simz80.c**
+```
+#include "mem_mmu.h"
+#include "simz80.h"
+
+/* two sets of accumulator / flags */
+WORD af[2];
+int af_sel;
+
+/* two sets of 16-bit registers */
+struct ddregs {
+	WORD bc;
+	WORD de;
+	WORD hl;
+} regs[2];
+int regs_sel;
+
+WORD ir;
+WORD ix;
+WORD iy;
+WORD sp;
+WORD pc;
+WORD IFF;
+```
+
 
      
