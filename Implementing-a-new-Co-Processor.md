@@ -84,3 +84,13 @@ static const func_ptr emulator_functions[] = {
    copro_null_emulator
 };
 ```
+Edit the add_executable() section of the CMakeLists.txt file to include the new files:
+
+**src/CMakeLists.txt**
+```
+#    Z80
+     copro-z80.h
+     copro-z80.c
+```
+
+     
