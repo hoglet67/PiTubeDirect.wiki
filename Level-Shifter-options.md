@@ -4,7 +4,7 @@ There are currently three options:
 
 ### Purchase a Tube Silencer and some Jumper Cables
 
-TODO: Add a picture
+[[images/Tube-Silencer-with-Pi-Zero.jpg]]
 
 The Tube Silencer is made by John Kortink, and can be purchased [here](http://www.zeridajh.org/hardware/tubesilencer/index.htm)
 
