@@ -570,3 +570,8 @@ Et voilà
 [[images/z80demo1.jpg]]
 [[images/z80demo2.jpg]]
 [[images/z80demo3.jpg]]
+
+### Footnote
+
+As always, some things don't quite got to plan. For some reason the language transfer hangs. To investigate, we'll need to log all tube transfers to an in-memory buffer, and dump this on the next reset. That should let us work out where things are going wrong. There's example of doing this here:
+https://github.com/hoglet67/PiTubeDirect/commit/0f398916cee2b94d7102c08037c3f336d09c877b
