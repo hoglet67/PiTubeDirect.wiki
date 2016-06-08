@@ -2,6 +2,17 @@ This tutorial should guide you through adding a new Co Processor to PiTubeDirect
 
 It uses the task of adding a Z80 Co Processor as a concrete example.
 
+### Table of Contents
+  * [Create the Co Processor Skeleton](#create-the-co-processor-skeleton)
+  * [Add the processor emulation]#(add-the-processor-emulation)
+  * []#()
+  * []#()
+  * []#()
+  * []#()
+  * []#()
+  * []#()
+
+
 ### Create the Co Processor Skeleton
 
 First, created a header file for the new Co Processor, with a single method, named copro_xxx_emulator()
