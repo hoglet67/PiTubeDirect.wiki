@@ -1,17 +1,20 @@
+### Introduction
+
 This tutorial should guide you through adding a new Co Processor to PiTubeDirect.
 
 It uses the task of adding a Z80 Co Processor as a concrete example.
 
 ### Table of Contents
+  * [Introduction](#introduction)
+  * [Table of Contents](#table-of-contents)
   * [Create the Co Processor Skeleton](#create-the-co-processor-skeleton)
-  * [Add the processor emulation]#(add-the-processor-emulation)
-  * []#()
-  * []#()
-  * []#()
-  * []#()
-  * []#()
-  * []#()
-
+  * [Add the processor emulation](#add-the-processor-emulation)
+  * [Map IO accesses onto the tube parasite interface](#map-IO-accesses-onto-the-tube-parasite-interface)
+  * [Implement main memory](#implement-main-memory)
+  * [Add any required support functions to the emulator](#add-any-required-support-functions-to-the-emulator)
+  * [Complete the emulator wrapper](#complete-the-emulator-wrapper)
+  * [Summary](#summary)
+  * [Epilogue](#epilogue)
 
 ### Create the Co Processor Skeleton
 
@@ -273,7 +276,7 @@ After building this, we end up with just three undefined references:
 * out - a function called when the Z80 writes I/O space
 * ram - a byte array representing main memory
 
-### Map I/O reads/writes onto the tube parasite interface
+### Map IO accesses onto the tube parasite interface
 
 The functions in and out come from here, and can be redefined by changing the macro definitions:
 
@@ -459,7 +462,7 @@ int simz80_is_IRQ_enabled() {
 ```
 The implementation of execute existed already, we just changed the name and signature slightly, so that the number of instructions to execute could be passed in.
 
-### Complete emulator wrapper
+### Complete the emulator wrapper
 
 All that now needs to be done is to complete the emulator wrapper.
 
@@ -582,7 +585,7 @@ Et voilà
 [[images/z80demo2.jpg]]
 [[images/z80demo3.jpg]]
 
-### Footnote
+### Epilogue
 
 As always, some things don't quite got to plan. For some reason the language transfer hangs. To investigate, we'll need to log all tube transfers to an in-memory buffer, and dump this on the next reset. That should let us work out where things are going wrong. There's example of doing this here:
 https://github.com/hoglet67/PiTubeDirect/commit/0f398916cee2b94d7102c08037c3f336d09c877b
