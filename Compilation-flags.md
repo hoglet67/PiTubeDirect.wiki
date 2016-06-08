@@ -5,13 +5,12 @@ The starting point is a Pi Model flag that defined in the generated Makefile
 - RPI3
 - RPIBPLUS
 - RPIZERO
+
 At most one of these should be defined.
 
-In none of these symbols are present, then the build will target the Raspberry Pi Model B Rev. 1.0
+If none of these symbols are present, then the build will target the Raspberry Pi Model B Rev. 1.0
 
-The Pi Model is used throughout the code, but especially in [src/tube-defs.h](https://github.com/hoglet67/PiTubeDirect/blob/master/src/tube-defs.h).
-
-In these file, lots of additional things are configured based on the Pi Model.
+The Pi Model is used throughout the code, but especially in [src/tube-defs.h](https://github.com/hoglet67/PiTubeDirect/blob/master/src/tube-defs.h), where lots of additional things are configured based on the Pi Model.
 
 There are a couple of things worth noting, but nothing that should need to be changed:
 
