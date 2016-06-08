@@ -29,8 +29,8 @@ Our goals when assigning a GPIO pinout were to:
 |    A2 | Pin 32   | Green       | Pin 5    | GPIO1  (GPIO3 on later models)      |
 |       |          |             | Pin 6    | Serial GND                          |
 |  nRST | Pin 10   | Blue        | Pin 7    | GPIO4                               |
-|       |          |             | Pin 9    | GND                                 |
 |       |          |             | Pin 8    | Serial Tx                           |
+|       |          |             | Pin 9    | GND                                 |
 |       |          |             | Pin 10   | Serial Rx                           |
 | nTUBE | Pin 8    | Purple      | Pin 11   | GPIO17                              | 
 |   RnW | Pin 2    | White       | Pin 12   | GPIO18                              |
