@@ -9,7 +9,7 @@ It uses the task of adding a Z80 Co Processor as a concrete example.
   * [Table of Contents](#table-of-contents)
   * [Create the Co Processor Skeleton](#create-the-co-processor-skeleton)
   * [Add the processor emulation](#add-the-processor-emulation)
-  * [Map IO accesses onto the tube parasite interface](#map-IO-accesses-onto-the-tube-parasite-interface)
+  * [Map IO accesses onto the tube parasite interface](#map-io-accesses-onto-the-tube-parasite-interface)
   * [Implement main memory](#implement-main-memory)
   * [Add any required support functions to the emulator](#add-any-required-support-functions-to-the-emulator)
   * [Complete the emulator wrapper](#complete-the-emulator-wrapper)
