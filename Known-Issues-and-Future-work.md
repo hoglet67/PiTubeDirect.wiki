@@ -4,6 +4,7 @@
 **Hardware TODO:**
 - Test (we have different variations of our designs, we have Model B and Master, and other Acorn machines, and possible variation depending on fitted expansions and ROMs)
 - Try powering the Pi from the Tube interface
+- Understand why the 32016 on the Master gives OVERRUN and fails to boot Panos
 
 **Software TODO:**
 - Add separate builds for RPI1_R1 and RPI1_R2
