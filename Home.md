@@ -13,9 +13,7 @@ The bill-of-materials for this is approximately ten pounds.
 
 For the larger footprint emulators, we would recommend using a Pi 3.
 
-### Table of Contents
-  * [Overview](#overview)
-  * [Table of contents](#table-of-contents)
+### On This Page
   * [Pictures](#pictures)
   * [How it Works](#how-it-works)
   * [Current Status](#current-status)
