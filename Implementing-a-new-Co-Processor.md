@@ -1,12 +1,10 @@
-### Introduction
+### Overview
 
 This tutorial should guide you through adding a new Co Processor to PiTubeDirect.
 
 It uses the task of adding a Z80 Co Processor as a concrete example.
 
-### Table of Contents
-  * [Introduction](#introduction)
-  * [Table of Contents](#table-of-contents)
+### On This Page
   * [Create the Co Processor Skeleton](#create-the-co-processor-skeleton)
   * [Add the processor emulation](#add-the-processor-emulation)
   * [Map IO accesses onto the tube parasite interface](#map-io-accesses-onto-the-tube-parasite-interface)
