@@ -27,10 +27,10 @@ lib6502 (Ian Piumarta, Ed Spittles)
 ARM2 (from MAME, by Bryan McPhail and Phil Stroffolino)
 - https://github.com/mamedev/mame/blob/master/src/devices/cpu/arm/arm.cpp
 
-32016 (from B-Em, Sarah/Tom Walker, Simon Elwood, David Banks, Udo Möller)
+32016 (from B-Em, Sarah Walker, Simon Elwood, David Banks, Udo Möller)
 - https://github.com/fesh0r/b-em/blob/master/src/32016.c
 
-Tube ULA emulation (from B-Em, Sarah/Tom Walker)
+Tube ULA emulation (from B-Em, Sarah Walker)
 - https://github.com/fesh0r/b-em/blob/master/src/tube.c
 
 ### BCM/ARM Documentation
