@@ -759,7 +759,7 @@ Opcode: 4E A2
 N = 1
 Z is set if B = 0 after execution, reset otherwise
 ```
-Lets look at what Yaze does for INI:
+This is the implementation of INI in Yaze 2.30.3:
 ```
       case 0xA2:        /* INI */
          PutBYTE(HL, Input(lreg(BC))); ++HL;
