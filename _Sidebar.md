@@ -28,7 +28,7 @@ Implementation Notes
 * [[Observed FIQ latency on Pi 3]]
 * [[Observed Read Data timing on Pi Zero]]
 * [[Observed Read Data timing on Pi 3]]
-* [[Locking FIQ handler into a cache way on]]
+* [[Locking the FIQ handler into cache]]
 * [[Using multiple cores]]
 * [[65tube emulation]]
 
