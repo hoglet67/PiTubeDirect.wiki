@@ -586,11 +586,13 @@ Et voilà
 
 ### Epilogue 1
 
-As always, some things don't quite got to plan. In testing with BBC Basic, I was able to LOAD and LIST programs. But RUN would hang. Interestingly, GOTO 10 worked fine!
+As is often the case, sometimes things don't quite go to plan. In testing Z80 BBC Basic, I found I was able to LOAD and LIST programs, but RUN would hang. Interestingly, GOTO 10 worked fine!
 
-This type of very obscure error is very typical of Co Processor development.
+This type of very obscure error is quite typical of Co Processor development.
 
-I actually hit this issue before, when developing the Matchbox Z80 Co Processor. It turn's out the RUN relies on the Z80 R register (refresh counter) to initialize a random number generator. If that register returns all zero, it will try again (expecting it to change). If it never changes from zero, then RUN loops for ever.
+I actually hit this issue [before](http://stardot.org.uk/forums/viewtopic.php?f=44&t=8852&start=60#p98465), when developing the Matchbox Z80 Co Processor. And I remembered the [solution](http://stardot.org.uk/forums/viewtopic.php?f=44&t=8852&start=150#p99353).
+
+It turn's out the RUN relies on the Z80 R register (refresh counter) to initialize a random number generator. If that register returns all zero, it will try again (expecting it to change). If it never changes from zero, then RUN loops for ever.
 
 The fix in this case is very simple:
 https://github.com/hoglet67/PiTubeDirect/commit/9de797a8c8e046b8857ceac878f34bda99951312
@@ -732,9 +734,9 @@ Rd R2 = 7f      # spurious read
 Rd R1 = 00      # spurious read
 Rd R4 = 06      # spurious read
 ```
-So, for some reason the Z80 Co Processor is making several spurious reads of other registers.
+So, for some reason the Z80 Co Processor is making several spurious reads of other registers during the data transfer.
 
-So, let's take a look at the code on in the client ROM that is handling a type-7 transfer:
+Let's take a look at the code on in the client ROM that is handling a type-7 data transfer:
 ```
 FBB4  DB 04        ..    IN A, (r3status)         ; Check TUBE ULA Status Register 3...
 FBB6  B7           .     OR A
@@ -746,7 +748,7 @@ FBBC  C2 B4 FB     ...   JP NZ $FBB4
 
 It seems likely that the bug is in the implementation of INI, as this is a complex instruction. 
 
-My copy of Rodney Zaks "How to program the Z80" says the following for INI:
+My copy of Rodney Zaks "How to program the Z80" has the following description for INI:
 
 ```
 INI: Input with increment
@@ -765,12 +767,12 @@ Lets look at what Yaze does for INI:
          SETFLAG(P, (--BC & 0xffff) != 0);
          break;
 ```
-Several things seem wrong here with INI.
+Several things seem wrong with this code.
 * P is being set, rather than Z
-* the zero test is of BC rather than just B
-* --BC will decrement C (the IO address), rather than B (the loop count)
+* the zero test is of the whole of BC, rather than just B
+* --BC will decrement BC (including the IO address), rather than B (the loop count)
 
-Lets also look at the implementation of OUTI, which shuld be similar:
+Lets also look at the implementation of OUTI, which should be similar:
 ```
       case 0xA3:        /* OUTI */
          Output(lreg(BC), GetBYTE(HL)); ++HL;
@@ -779,9 +781,9 @@ Lets also look at the implementation of OUTI, which shuld be similar:
          SETFLAG(Z, hreg(BC) == 0);
          break;
 ```
-Now, that looks correct.
+Now, that actually looks correct.
 
-It seems the issue is just with INI, so lets try to fix this:
+It seems the issue is just with INI, so lets try to fix it using the code from OUTI:
 
 ```
       case 0xA2:        /* INI */
@@ -791,12 +793,10 @@ It seems the issue is just with INI, so lets try to fix this:
          SETFLAG(Z, hreg(BC) == 0);
          break;
 ```
-And it looks like this has resolved the language transfer bug, and we see the expected behaviour:
+It looks like this was the problem, and we see the expected behaviour on language transfer:
+
 [[images/z80demo4.jpg]]
-In my experience, it's actually very common for processor emulators (and VHDL cores) to contain bugs like this, especially in the areas of interrupt handling and I/O instructions, as these are harder to test.
+
+In my experience it's actually very common for processor emulators (and VHDL cores) to contain bugs like this, especially in the areas of interrupt handling and I/O instructions, as these are harder to test.
 
 I hope this tutorial has been useful in explaining how to extend PiTubeDirect, and what to do when things don't quite work as expected.
-
-
-I hope this has given you a flavour of the 
-
