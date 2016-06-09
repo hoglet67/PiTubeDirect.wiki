@@ -12,7 +12,8 @@ It uses the task of adding a Z80 Co Processor as a concrete example.
   * [Add any required support functions to the emulator](#add-any-required-support-functions-to-the-emulator)
   * [Complete the emulator wrapper](#complete-the-emulator-wrapper)
   * [Summary](#summary)
-  * [Epilogue](#epilogue)
+  * [Epilogue-1](#epilogue-1)
+  * [Epilogue-2](#epilogue-2)
 
 ### Create the Co Processor Skeleton
 
@@ -583,7 +584,219 @@ Et voilà
 [[images/z80demo2.jpg]]
 [[images/z80demo3.jpg]]
 
-### Epilogue
+### Epilogue 1
 
-As always, some things don't quite got to plan. For some reason the language transfer hangs. To investigate, we'll need to log all tube transfers to an in-memory buffer, and dump this on the next reset. That should let us work out where things are going wrong. There's example of doing this here:
-https://github.com/hoglet67/PiTubeDirect/commit/0f398916cee2b94d7102c08037c3f336d09c877b
+As always, some things don't quite got to plan. In testing with BBC Basic, I was able to LOAD and LIST programs. But RUN would hang. Interestingly, GOTO 10 worked fine!
+
+This type of very obscure error is very typical of Co Processor development.
+
+I actually hit this issue before, when developing the Matchbox Z80 Co Processor. It turn's out the RUN relies on the Z80 R register (refresh counter) to initialize a random number generator. If that register returns all zero, it will try again (expecting it to change). If it never changes from zero, then RUN loops for ever.
+
+The fix in this case is very simple:
+https://github.com/hoglet67/PiTubeDirect/commit/9de797a8c8e046b8857ceac878f34bda99951312
+
+### Epilogue 2
+
+The next issue I encountered was that the language transfer on control break hangs.
+
+To investigate, we'll need to log all tube transfers to an in-memory buffer, and dump this on the next reset. That should let us work out where things are going wrong.
+
+Here's the additional code to do this, enabled by defining DEBUG_TUBE:
+https://github.com/hoglet67/PiTubeDirect/commit/8e6c666d0ff47da3e262269244d787c665c096e7
+
+Lets start by seeing an example of a correct log, from the 6502 Co Processor:
+```
+Wr R1 = 0a      # Start of reset message
+Wr R1 = 41      # A
+Wr R1 = 63      # c
+Wr R1 = 6f      # o
+Wr R1 = 72      # r
+Wr R1 = 6e      # n
+Wr R1 = 20      # <spc>
+Wr R1 = 54      # T
+Wr R1 = 55      # U
+Wr R1 = 42      # B
+Wr R1 = 45      # E
+Wr R1 = 20      # <spc>
+Wr R1 = 36      # 6
+Wr R1 = 35      # 5
+Wr R1 = 30      # 0
+Wr R1 = 32      # 2
+Wr R1 = 20      # <spc>
+Wr R1 = 36      # 6
+Wr R1 = 34      # 4
+Wr R1 = 4b      # K
+Wr R1 = 0a      # <nl>
+Wr R1 = 0a      # <nl>
+Wr R1 = 0d      # <cr>
+Wr R1 = 00      # termimating zero
+
+Rd R4 = 07      # Start of type 7 data transfer request
+Rd R4 = ff      # ID = ff is langauge startup
+Rd R4 = 00      # addr(3)
+Rd R4 = 00      # addr(2)
+Rd R4 = 80      # addr(1)
+Rd R4 = 00      # addr(0)
+Rd R3 = 00      # dummy read to empty R3
+Rd R3 = 00      # dummy read to empty R3
+Rd R4 = 06      # sync byte
+
+Rd R3 = c9      # Byte 0 of BBC Basic II
+Rd R3 = 01      # Byte 1 of BBC Basic II
+Rd R3 = f0      # Byte 2 of BBC Basic II
+Rd R3 = 1f      # Byte 3 of BBC Basic II
+Rd R3 = 60      # Byte 4 of BBC Basic II
+Rd R3 = ea      # Byte 5 of BBC Basic II
+Rd R3 = 60      # Byte 6 of BBC Basic II
+Rd R3 = 0e      # Byte 7 of BBC Basic II
+```
+But on the Z80 we see:
+```
+Wr R1 = 16      # Start of reset message# Start of reset message
+Wr R1 = 08      # Mode 8
+Wr R1 = 0a      # <nl>
+Wr R1 = 0d      # <cr>
+Wr R1 = 41      # A
+Wr R1 = 63      # c
+Wr R1 = 6f      # o
+Wr R1 = 72      # r
+Wr R1 = 6e      # n
+Wr R1 = 20      # <spc>
+Wr R1 = 54      # T
+Wr R1 = 55      # U
+Wr R1 = 42      # B
+Wr R1 = 45      # E
+Wr R1 = 20      # <spc>
+Wr R1 = 5a      # Z
+Wr R1 = 38      # 8
+Wr R1 = 30      # 0
+Wr R1 = 20      # <spc>
+Wr R1 = 36      # 6
+Wr R1 = 34      # 4
+Wr R1 = 4b      # K
+Wr R1 = 20      # <spc>
+Wr R1 = 31      # 1
+Wr R1 = 2e      # .
+Wr R1 = 32      # 2
+Wr R1 = 31      # 1
+Wr R1 = 0a      # <nl>
+Wr R1 = 0d      # <cr>
+Wr R1 = 0a      # <nl>
+Wr R1 = 0d      # <cr>
+Wr R1 = 00      # terminating zero
+
+Rd R4 = 07      # Start of type 7 data transfer request
+Rd R4 = ff      # ID = ff is langauge startup
+Rd R4 = 00      # addr(3)
+Rd R4 = 00      # addr(2)
+Rd R4 = 80      # addr(1)
+Rd R4 = 00      # addr(0)
+Rd R3 = 00      # dummy read to empty R3
+Rd R3 = 00      # dummy read to empty R3
+Rd R4 = 06      # sync byte
+
+Rd R3 = c9      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = 01      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = f0      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = 1f      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = 60      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = ea      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = 60      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = 0e      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+Rd R3 = 01      # Byte 0 of BBC Basic II
+Rd R2 = 7f      # spurious read
+Rd R1 = 00      # spurious read
+Rd R4 = 06      # spurious read
+```
+So, for some reason the Z80 Co Processor is making several spurious reads of other registers.
+
+So, let's take a look at the code on in the client ROM that is handling a type-7 transfer:
+```
+FBB4  DB 04        ..    IN A, (r3status)         ; Check TUBE ULA Status Register 3...
+FBB6  B7           .     OR A
+FBB7  F2 B4 FB     ...   JP P $FBB4
+FBBA  ED A2        .     INI
+FBBC  C2 B4 FB     ...   JP NZ $FBB4
+```
+(from [here](http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/Z80%202nd%20processor/Z80_120.asm))
+
+It seems likely that the bug is in the implementation of INI, as this is a complex instruction. 
+
+My copy of Rodney Zaks "How to program the Z80" says the following for INI:
+
+```
+INI: Input with increment
+
+Opcode: 4E A2
+
+(HL) ⇐ (C); B ⇐ B - 1; HL ⇐ HL + 1
+N = 1
+Z is set if B = 0 after execution, reset otherwise
+```
+Lets look at what Yaze does for INI:
+```
+      case 0xA2:        /* INI */
+         PutBYTE(HL, Input(lreg(BC))); ++HL;
+         SETFLAG(N, 1);
+         SETFLAG(P, (--BC & 0xffff) != 0);
+         break;
+```
+Several things seem wrong here with INI.
+* P is being set, rather than Z
+* the zero test is of BC rather than just B
+* --BC will decrement C (the IO address), rather than B (the loop count)
+
+Lets also look at the implementation of OUTI, which shuld be similar:
+```
+      case 0xA3:        /* OUTI */
+         Output(lreg(BC), GetBYTE(HL)); ++HL;
+         SETFLAG(N, 1);
+         Sethreg(BC, hreg(BC) - 1);
+         SETFLAG(Z, hreg(BC) == 0);
+         break;
+```
+Now, that looks correct.
+
+It seems the issue is just with INI, so lets try to fix this:
+
+```
+      case 0xA2:        /* INI */
+         PutBYTE(HL, Input(lreg(BC))); ++HL;
+         SETFLAG(N, 1);
+         Sethreg(BC, hreg(BC) - 1);
+         SETFLAG(Z, hreg(BC) == 0);
+         break;
+```
+And it looks like this has resolved the language transfer bug, and we see the expected behaviour:
+[[images/z80demo4.jpg]]
+In my experience, it's actually very common for processor emulators (and VHDL cores) to contain bugs like this, especially in the areas of interrupt handling and I/O instructions, as these are harder to test.
+
+I hope this tutorial has been useful in explaining how to extend PiTubeDirect, and what to do when things don't quite work as expected.
+
+
+I hope this has given you a flavour of the 
+
