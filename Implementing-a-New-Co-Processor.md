@@ -12,8 +12,8 @@ It uses the task of adding a Z80 Co Processor as a concrete example.
   * [Add any required support functions to the emulator](#add-any-required-support-functions-to-the-emulator)
   * [Complete the emulator wrapper](#complete-the-emulator-wrapper)
   * [Summary](#summary)
-  * [Epilogue-1](#epilogue-1)
-  * [Epilogue-2](#epilogue-2)
+  * [Epilogue 1](#epilogue-1)
+  * [Epilogue 2](#epilogue-2)
 
 ### Create the Co Processor Skeleton
 
