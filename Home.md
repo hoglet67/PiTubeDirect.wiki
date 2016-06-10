@@ -120,7 +120,7 @@ That said, I think there is still work to do!
 
 PiTubeDirect is closely related, but distinct from, two earlier Beeb Co Processor projects:
 - the Matchbox Co Processor (see [github](https://github.com/hoglet67/CoPro6502) and [stardot](http://stardot.org.uk/forums/viewtopic.php?f=3&t=9994)) implements multiple Co Processors using a Xilinx XC6SLX9 FPGA. More than 50 of these have been built and distributed through the stardot forums. The cost is about £50.
-- the PiTubeClient project (see [github](https://github.com/hoglet67/PiTubeClient) and [stardot](http://stardot.org.uk/forums/viewtopic.php?f=3&t=10421) is an extension to the Matchbox Co Processor that allows a range of Co Processors to be emulated in software on a Raspberry Pi.
+- the PiTubeClient project (see [github](https://github.com/hoglet67/PiTubeClient) and [stardot](http://stardot.org.uk/forums/viewtopic.php?f=3&t=10421)) is an extension to the Matchbox Co Processor that allows a range of Co Processors to be emulated in software on a Raspberry Pi.
 
 One of the designs in the Matchbox Co Processor is an "SPI Co Processor" containing an VHDL implementation of the Acorn Tube chip together with an SPI slave interface. A software emulation of a Co Processor, running on the Raspberry Pi, can use SPI to read/write the tube registers. The Raspberry Pi firmware to do all this is PiTubeClient.
 
