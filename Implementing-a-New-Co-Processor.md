@@ -592,7 +592,7 @@ This type of very obscure error is quite typical of Co Processor development.
 
 I actually hit this issue [before](http://stardot.org.uk/forums/viewtopic.php?f=44&t=8852&start=60#p98465), when developing the Matchbox Z80 Co Processor. And I remembered the [solution](http://stardot.org.uk/forums/viewtopic.php?f=44&t=8852&start=150#p99353).
 
-It turn's out the RUN relies on the Z80 R register (refresh counter) to initialize a random number generator. If that register returns all zero, it will try again (expecting it to change). If it never changes from zero, then RUN loops for ever.
+It turns out the RUN relies on the Z80 R register (refresh counter) to initialize a random number generator. If that register returns all zero, it will try again (expecting it to change). If it never changes from zero, then RUN loops for ever.
 
 The fix in this case is very simple:
 https://github.com/hoglet67/PiTubeDirect/commit/9de797a8c8e046b8857ceac878f34bda99951312
