@@ -18,4 +18,4 @@ Run **one** of the following commands, depending on the model of Pi that you hav
 
 You should now see that a Makefile has been created
 
-
+Next: [[Compiling kernel.img]]
