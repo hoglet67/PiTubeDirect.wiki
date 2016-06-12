@@ -1,6 +1,3 @@
-Clone the PiTubeDirect project from github:
-`git clone https://github.com/hoglet67/PiTubeDirect.git`
-
 Make sure you are in the scripts directory:
 `cd src/scripts`
 
