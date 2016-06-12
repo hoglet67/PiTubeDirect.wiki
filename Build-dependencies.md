@@ -14,7 +14,7 @@ Finally, we use cmake to manage the make files:
 
 `sudo apt-get install cmake`
 
-Next: [[Compiling kernel.img]]
+Next: [[Running cmake]]
 
 ### Windows
 
