@@ -1,11 +1,11 @@
 ### Tutorials
 
 Brian Sidebotham's Valver's Pi Bare Metal Tutorial provided a starting point for bare metal Pi implementation, including the cmake based build system:
-- http://www.valvers.com/open-software/raspberry-pi/step01-bare-metal-programming-in-cpt1
-- http://www.valvers.com/open-software/raspberry-pi/step02-bare-metal-programming-in-cpt2
-- http://www.valvers.com/open-software/raspberry-pi/step03-bare-metal-programming-in-cpt3
-- http://www.valvers.com/open-software/raspberry-pi/step04-bare-metal-programming-in-cpt4
-- http://www.valvers.com/open-software/raspberry-pi/step05-bare-metal-programming-in-cpt5
+- http://www.valvers.com/open-software/raspberry-pi/step01-bare-metal-programming-in-c-pt1
+- http://www.valvers.com/open-software/raspberry-pi/step02-bare-metal-programming-in-c-pt2
+- http://www.valvers.com/open-software/raspberry-pi/step03-bare-metal-programming-in-c-pt3
+- http://www.valvers.com/open-software/raspberry-pi/step04-bare-metal-programming-in-c-pt4
+- http://www.valvers.com/open-software/raspberry-pi/step05-bare-metal-programming-in-c-pt5
 
 ### Earlier work
 
@@ -61,4 +61,3 @@ Eelco Huininga for hosting disassemblies of various Acorn client ROMS:
 
 Stardot forum members, for positive encouragement over the years!
 - http://www.stardot.org.uk/forums/index.php
-
