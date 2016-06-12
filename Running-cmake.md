@@ -4,7 +4,7 @@ Start off by checking out the PiTubeDirect git repository:
 
 Go to the scripts directory:
 
-`cd src/scripts`
+`cd PiTubeDirect/src/scripts`
 
 Run **one** of the following commands, depending on the model of Pi that you have:
 
