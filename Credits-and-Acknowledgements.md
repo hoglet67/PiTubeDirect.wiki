@@ -40,6 +40,8 @@ Tube ULA emulation (from B-Em, Sarah Walker)
 - [ARM1176JZF-S Technical Reference Manual](http://infocenter.arm.com/help/topic/com.arm.doc.ddi0301h/ddi0301h_arm1176jzfs_r0p7_trm.pdf)
 - [ARM Cortex A7 MPCore Processor Technical Reference Manual](http://infocenter.arm.com/help/topic/com.arm.doc.ddi0464d/DDI0464D_cortex_a7_mpcore_r0p3_trm.pdf) (Pi 2)
 - [ARM Cortex A53 MPCore Processor Technical Reference Manual](http://infocenter.arm.com/help/topic/com.arm.doc.ddi0500d/DDI0500D_cortex_a53_r0p2_trm.pdf) (Pi 3)
+- [VideoCore® IV 3D
+ Architecture Reference Guide](https://www.broadcom.com/docs/support/videocore/VideoCoreIV-AG100-R.pdf)
 
 ### Low Level ARM code examples:
 
