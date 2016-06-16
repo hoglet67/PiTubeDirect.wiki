@@ -27,6 +27,9 @@ lib6502 (Ian Piumarta, Ed Spittles)
 ARM2 (from MAME, by Bryan McPhail and Phil Stroffolino)
 - https://github.com/mamedev/mame/blob/master/src/devices/cpu/arm/arm.cpp
 
+Z80 (from yaze-ag, by Andreas Gerlich)
+- http://yaze-ag.de
+
 32016 (from B-Em, Sarah Walker, Simon Elwood, David Banks, Udo Möller)
 - https://github.com/fesh0r/b-em/blob/master/src/32016.c
 
