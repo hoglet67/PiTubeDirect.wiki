@@ -16,9 +16,20 @@ This uses two 74LVC245A chips, which cost very little from Farnell.
 
 ### Wait for our Level Shifter Pi Hat PCB
 
-This is currently being designed on KiCAD v4.
+This is currently being designed on KiCAD v4. The design files are in Github:
+https://github.com/hoglet67/PiTubeDirect/tree/master/kicad
 
 It is essentially the same as the breadboard design, with some optional components for signal conditioning, that hopefully will not need to be fitted.
 
 [[images/PiHat-Level-Shifter-V1a.jpg]]
 [[images/PiHat-Level-Shifter-V1b.jpg]]
+
+## Other options
+
+Simon Inns is designing a board here:
+http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=11444
+
+Kjell Sundby has also designed one here:
+https://easyeda.com/sundbyk/PiTubeDirect-ske82kCTf
+
+I have no experience of using either of these designs.
