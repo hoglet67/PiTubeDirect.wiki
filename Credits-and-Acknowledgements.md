@@ -64,5 +64,8 @@ Eelco Huininga for hosting disassemblies of various Acorn client ROMS:
 - http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/6809%20disassembly/
 - http://acorn.huininga.nl/pub/docs/sourcecode/Acorn/80186%202nd%20processor/
 
+Some explanation and further pointers about the Pi's VideoCore® including VPU and QPU:
+- https://github.com/hermanhermitage/videocoreiv
+
 Stardot forum members, for positive encouragement over the years!
 - http://www.stardot.org.uk/forums/index.php
