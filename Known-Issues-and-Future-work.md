@@ -11,3 +11,4 @@
 - Test the RPI1+
 - Add a Z80 Co Pro
 - Experiment with reduced interrupt latency by using the [ARM1176 FI Bit](http://infocenter.arm.com/help/topic/com.arm.doc.ddi0301h/ddi0301h_arm1176jzfs_r0p7_trm.pdf#page=113)
+- Implement a throttle in the 65tube emulation to bring the speed down to normal tube level, and make this available as a second core (e.g. *FX 151,230,1)
