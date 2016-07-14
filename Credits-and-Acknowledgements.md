@@ -12,6 +12,8 @@ Brian Sidebotham's Valver's Pi Bare Metal Tutorial provided a starting point for
 This project heavily leverages from PiTubeClient (David Banks, Simon Ellwood)
 - http://stardot.org.uk/forums/viewtopic.php?f=3&t=10421
 - https://github.com/hoglet67/PiTubeClient
+and was introduced and discussed in this thread:
+http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=11325
 
 ### Emulation code
 
