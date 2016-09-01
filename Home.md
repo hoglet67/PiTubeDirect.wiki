@@ -12,10 +12,10 @@ The minimal configuration comprises:
 The bill-of-materials for this is approximately ten pounds.
 
 With this project you will have a configurable coprocessor which can be powered by the Beeb and fitted inside it, with a choice of:
-- 140MHz 65C102 (`*FX 151,230,0`)
+- 180MHz 65C102 (`*FX 151,230,0`)
 -  60MHz Z80    (`*FX 151,230,4`)
 -  ??Mhz 80286  (`*FX 151,230,8`)
--  ??MHz ARM2   (`*FX 151,230,12`)
+-  ~9MHz ARM2   (`*FX 151,230,12`)
 -  ??MHz 32016  (`*FX 151,230,13`) (not yet fully working)
 
 Equivalent speeds are approximate.
