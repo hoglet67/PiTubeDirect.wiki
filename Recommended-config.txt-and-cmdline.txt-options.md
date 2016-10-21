@@ -11,6 +11,17 @@ force_turbo=1
 disable_pvt=1
 ```
 
+**Pi Two:**
+```
+# Over clocking settings
+arm_freq=900
+core_freq=350
+force_turbo=1
+
+# Disable adjusting the refresh rate of RAM every 500 ms
+disable_pvt=1
+```
+
 **Pi 3:**
 ```
 # Over clocking settings
