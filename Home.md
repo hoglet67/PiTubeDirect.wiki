@@ -13,10 +13,12 @@ The bill-of-materials for this is approximately ten pounds.
 
 With this project you will have a configurable coprocessor which can be powered by the Beeb and fitted inside it, with a choice of:
 - 180MHz 65C102 (`*FX 151,230,0`)
+-   3MHz 65C102 (`*FX 151,230,1`) (for games compatibility)
 -  60MHz Z80    (`*FX 151,230,4`)
 -  ??Mhz 80286  (`*FX 151,230,8`)
 -  ~9MHz ARM2   (`*FX 151,230,12`)
--  ??MHz 32016  (`*FX 151,230,13`) (not yet fully working)
+-  ??MHz 32016  (`*FX 151,230,13`)
+- null co-pro   (`*FX 151,230,14`) (to save having to power off the pi)
 
 Equivalent speeds are approximate.
 For the larger footprint emulators, or the maximum performance, we recommend using a Pi 3.
