@@ -1,5 +1,6 @@
 **Known Issues:**
 - see https://github.com/hoglet67/PiTubeDirect/issues
+- BAS135 crashes the Native ARM Co Pro on a Pi 3 (works on a Pi Zero)
 
 **Future Work:**
 - Add the GCC version to the REM metadata
