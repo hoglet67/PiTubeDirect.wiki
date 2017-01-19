@@ -14,6 +14,7 @@
 - Implement new PDP-11 Co Processor
 - Fix 80286 Co Processor Ctrl-break bug (Illegal opcode: 67 @ 0000:0DE2)
 - Faster Z80 Co Processor
+- Improve boot message from native ARM Co Pro
 
 **Boa Release (preliminary, will promote these to issues):**
 - TODO
