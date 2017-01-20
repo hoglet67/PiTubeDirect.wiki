@@ -18,7 +18,7 @@ Next: [[Running cmake]]
 
 ### Windows
 
-TODO:
+Under Windows 10 Anniversary edition you can use the Bash Ubuntu Shell and follow the Linux instructions.
 
 ### OSX
 
