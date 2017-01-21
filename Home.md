@@ -12,13 +12,15 @@ The minimal configuration comprises:
 The bill-of-materials for this is approximately ten pounds.
 
 With this project you will have a configurable coprocessor which can be powered by the Beeb and fitted inside it, with a choice of:
-- 180MHz 65C102 (`*FX 151,230,0`)
+- 274MHz 65C102 (`*FX 151,230,0`)
 -   3MHz 65C102 (`*FX 151,230,1`) (for games compatibility)
 -  60MHz Z80    (`*FX 151,230,4`)
--  ??Mhz 80286  (`*FX 151,230,8`)
+-  ??MHz 80286  (`*FX 151,230,8`)
+-  ??MHz 6809   (`*FX 151,230,9`)
 -  ~9MHz ARM2   (`*FX 151,230,12`)
 -  ??MHz 32016  (`*FX 151,230,13`)
 - null co-pro   (`*FX 151,230,14`) (to save having to power off the pi)
+-  ??MHz ARMnative (`*FX 151,230,15`) 
 
 Equivalent speeds are approximate.
 For the larger footprint emulators, or the maximum performance, we recommend using a Pi 3.
@@ -95,8 +97,8 @@ The PiTubeDirect firmware currently includes emulations of the following Beeb Co
 - 80x86 (using Fake86 - written in C)
 - ARM2 (using MAME's ARM 2/3/6 emulation - written in C)
 - 32016 (using a 32016 emulation that started life in B-Em, and was resurrected earlier this year)
-
-There are plans to add a Z80 to this list.
+- Z80
+- 6809
 
 See [[Credits and Acknowledgements]] for who we have to thank for each of these emulations.
 
