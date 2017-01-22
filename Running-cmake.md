@@ -4,7 +4,7 @@ Start off by checking out the PiTubeDirect git repository:
 
 If you want a specific branch change the above to :
 
-`git clone -b <branchname> https://github.com/hoglet67/PiTubeDirect.git
+`git clone -b <branchname> https://github.com/hoglet67/PiTubeDirect.git`
 
 Go to the scripts directory:
 
