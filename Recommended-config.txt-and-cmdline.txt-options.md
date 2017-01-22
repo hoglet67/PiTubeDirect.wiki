@@ -43,10 +43,12 @@ force_turbo=1
 disable_pvt=1
 ```
 The default co-processor can be defined by adding a copro=N parameter to cmdline.txt on your SD Card, where N is:
-- 0 for the 65tube based 65C02 Co Processor
+- 0 for the fastest 65tube based 65C102 Co Processor
+- 1 for a 3MHz 65tube based 65C102 Co Processor
 - 2 for the lib6502 based 65C02 Co Processor
 - 4 for the Z80 Co Processor
 - 8 for the 80x86 Co Processor
+- 9 for the 6809 Co Processor
 - 12 for the ARM2 Co Processor
 - 13 for the 32016 Co Processor
 
