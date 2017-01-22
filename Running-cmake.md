@@ -2,6 +2,10 @@ Start off by checking out the PiTubeDirect git repository:
 
 `git clone https://github.com/hoglet67/PiTubeDirect.git`
 
+If you want a specific branch change the above to :
+
+`git clone -b <branchname> https://github.com/hoglet67/PiTubeDirect.git
+
 Go to the scripts directory:
 
 `cd PiTubeDirect/src/scripts`
