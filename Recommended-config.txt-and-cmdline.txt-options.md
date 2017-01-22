@@ -51,6 +51,8 @@ The default co-processor can be defined by adding a copro=N parameter to cmdline
 - 9 for the 6809 Co Processor
 - 12 for the ARM2 Co Processor
 - 13 for the 32016 Co Processor
+- 14 for no Co Processor (to save having to power off the Pi)
+- 15 for the fastest native ARM7 Co Processor
 
 The above numbering was chosen for consistency with the Matchbox Co Processor.
 
