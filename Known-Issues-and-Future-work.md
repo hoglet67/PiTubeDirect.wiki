@@ -16,6 +16,7 @@
 - Fix 80286 Co Processor Ctrl-break bug (Illegal opcode: 67 @ 0000:0DE2)
 - Faster Z80 Co Processor
 - Improve boot message from native ARM Co Pro
+- Pass 6502 slow down factor in cmdtxt file 
 
 **Boa Release (preliminary, will promote these to issues):**
 - TODO
