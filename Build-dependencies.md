@@ -18,7 +18,7 @@ Next: [[Running cmake]]
 
 ### Windows
 
-Under Windows 10 Anniversary edition you can use the Bash Ubuntu Shell and follow the Linux instructions.
+Under Windows 10 Anniversary edition you can use the Bash Ubuntu Shell ( you will need to enable developer mode) and follow the Linux instructions.
 
 ### OSX
 
