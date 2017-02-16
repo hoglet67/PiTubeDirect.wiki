@@ -33,5 +33,6 @@ Kjell Sundby has also designed one here:
 https://easyeda.com/sundbyk/PiTubeDirect-ske82kCTf
 as introduced in this thread:
 http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=11325&p=143081#p143081
-
-I have no experience of using either of these designs.
+and now for sale in three form factors as seen in this thread:
+http://www.stardot.org.uk/forums/viewtopic.php?f=8&t=11761
+This design is popular and has been successfully used by many people.
