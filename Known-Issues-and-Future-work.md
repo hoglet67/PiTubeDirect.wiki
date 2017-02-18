@@ -9,6 +9,7 @@
 - Fixes:
   * [#31](../issues/31) 80286: Fix booting with Control-Break
   * [#20](../issues/20) Tube ULA: fix for Domesday/SCSI systems
+  * [#23](../issues/23) ARM2: fix Debug application crashes
   * [#24](../issues/24) Native ARM: fix to detect code headers in executables
   * [#25](../issues/25) Native ARM: fix to star command processing
   * [#26](../issues/26) Native ARM: fix to cache consistency
