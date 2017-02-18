@@ -112,13 +112,15 @@ On the Pi Zero, the challenge is reducing interrupt latency, regardless of what 
 
 We have focused on the 6502 emulation using 65tube, which has been reduced in size to ~9KB. In theory this should fit inside the 16KB L1 cache. But in practice we still observe occasional late reads (on a scope). That said, Tube Elite does run reasonably reliably. But we are close to the edge here, and this is best viewed as an experiment that's still in process.
 
+We now use the GPU to handle the time critical requests from the host. This now means we don't miss a request.
+
 ### Pi 3
 
 On the Pi 3, we dedicate one of the cores to interrupt handling, and doing this results in an interrupt latency that is very tightly controlled, and varies between 100ns and 120ns. This provides ample time to reliably service 6502 reads and writes, regardless how large the main emulator is, and what it is doing.
 
 All of the emulators currently successfully boot on the Pi 3, and run more reliably than on the Pi Zero.
 
-That said, I think there is still work to do!
+The above has now been moved over to the GPU for increased performance.
 
 ### Relationship to earlier projects
 
