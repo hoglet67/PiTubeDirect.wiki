@@ -5,6 +5,7 @@
 **Draft release notes for upcoming release, boa:**
 - Features:
   * [#14](../issues/14) Added a minimal cmdline.txt to the release package
+  * Improved boot message for native ARM Co Pro
   * Misc tidyups to code
 - Fixes:
   * [#31](../issues/31) 80286: Fix booting with Control-Break
@@ -20,11 +21,8 @@
   * [#28](../issues/28) 32016: Fix BAS32F misalignment abort
   * Misc improvements to Z80 emulation
   * Misc improvements to SWI handlers in ARM cores
-- Potential enhancements not yet merged:
-  * Fix to 6809 ROM
+  * Accurate speed throttling for 6502 core and improved interface for speed control
   * Various small speedup changes including specifically for Pi 3
-  * Accurate speed throttling for 6502 core
-  * Improved interface for speed control
 
 **Ideas for Future Work:**
 - Add the GCC version to the REM metadata
@@ -33,13 +31,9 @@
 - Faster booting: Investigate why currently Pi 2/3 much slower to start
 - Get LED to work on more models (Pi 2/3 might be hard)
 - Update Pi One kernel to detect model and adjust GPIO dynamically
-- Possible bug in 6809 Boot ROM with FLEX and pressing escape
-- More work on Native ARM Co Pro (missing APIs)
 - Interrupt driven serial output driver
 - Implement new PDP-11 Co Processor
 - Faster Z80 Co Processor
-- Improve boot message from native ARM Co Pro ??done??
-- Pass 6502 slow down factor using cmdtxt file and/or a variant of *fx 151
 
 **Cobra Release (preliminary, will promote these to issues):**
 - TODO
