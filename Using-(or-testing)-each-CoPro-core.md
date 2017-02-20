@@ -57,10 +57,15 @@ This is like the original ARM Evaluation System external coprocessor
 
 This is the 16/32 bit CPU found in the ABC and Cambridge Workstation products, also available as an external second processor, and with an FPU on board.
 - Basic: Bas32 and Bas32f
+- Pi calculation
 - PanOS (reference manual)
-  - Fortran
-  - C
-  - Lisp (includes Logo-like graphics primitives)
+  - several programming languages with hello world demonstrations
+    - Fortran
+    - C
+    - Lisp (includes Logo-like graphics primitives)
+    - Pascal
+  - linpack benchmark (in Fortran)
+  - `EDIT` text editor
 
 ## The native ARM core
 `*FX 151,230,15`
