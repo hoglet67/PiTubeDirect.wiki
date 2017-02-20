@@ -1,6 +1,6 @@
 (Work in progress!)
 
-Here are some brief instructions, how to use and what to do on each of the CPUs in the PiTubeDirect. To switch cores, you need a *FX command followed by a Control-Break. If you always want to boot up with a specific core, edit the file `cmdline.txt` on the SD card.
+Here are some brief instructions on how to use and what to do on each of the CPU cores in the PiTubeDirect. To switch cores, you need a *FX command followed by a Control-Break. If you always want to boot up with a specific core, edit the file `cmdline.txt` on the SD card.
 
 ## The 3MHz 65C02 core
 `*FX 151,230,1`
