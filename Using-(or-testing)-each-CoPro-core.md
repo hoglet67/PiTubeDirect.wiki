@@ -47,6 +47,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
   - Adventure
   - Assemblers
   - C compiler
+  - Forth
 
 ## The ARM2 core
 `*FX 151,230,12`
