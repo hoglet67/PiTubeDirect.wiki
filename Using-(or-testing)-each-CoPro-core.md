@@ -33,6 +33,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
   - BBC Basic
   - Mallard Basic
   - COBOL with single-stepping debugger
+  - Zork, other infocom adventures
 
 ## The 80286 core
 `*FX 151,230,8`
