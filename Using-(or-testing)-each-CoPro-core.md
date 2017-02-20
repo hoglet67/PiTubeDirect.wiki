@@ -49,7 +49,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 `*FX 151,230,12`
 
 This is like the original ARM Evaluation System external coprocessor
-- BBC Basic (with assembler?) (`AB`)
+- BBC Basic (with probably buggy assembler) (`AB`)
   - Mandelbrot (using Basic's hidden MANDEL command)
 
 ## The NatSemi 32016 core
