@@ -71,7 +71,7 @@ This is the 16/32 bit CPU found in the ABC and Cambridge Workstation products, a
 `*FX 151,230,15`
 
 This is the highest-performing core. Code is actually running on the Pi's ARM CPU directly, with no emulation layer.
-- Basic (BAS135) (with assembler?)
+- Basic (BAS135) (with assembler)
 
 ## The null core
 `*FX 151,230,14`
