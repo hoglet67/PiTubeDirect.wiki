@@ -25,9 +25,10 @@ You can also run:
 ## The Z80 core
 `*FX 151,230,4`
 
-This core runs at full speed, about the equivalent of a 60MHz Z80.
-- BBC Basic (including assembler?)
+This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
+- BBC Basic (including assembler)
 - ZEXDOC and ZEXALL test suites
+- Pi calculation
 - CP/M
   - Adventure and other text mode games
 
