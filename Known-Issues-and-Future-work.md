@@ -19,6 +19,7 @@
   * [#17](../issues/17) 32016: Fix rounding error printing floating point numbers
   * [#18](../issues/18) 32016: Fix Escape handling in Basic
   * [#28](../issues/28) 32016: Fix BAS32F misalignment abort
+  * [#21](../issues/21) Fix : Type 2/3 transfers 
   * Misc improvements to Z80 emulation
   * Misc improvements to SWI handlers in ARM cores
   * Accurate speed throttling for 6502 core and improved interface for speed control
