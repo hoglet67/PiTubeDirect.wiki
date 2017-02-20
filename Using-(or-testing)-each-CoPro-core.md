@@ -40,6 +40,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 Runs DosPlus
 - BBC Basic and large-memory BBC Basic (512k free)
   - various demos, including PCW benchmarks (52MHz reported for Basic, 49MHz for `BigBasic`)
+  - includes assembler
 - Games including chess, sopwith, wombat
 - GEM graphical environment (needs a mouse)
   - with word processor, paint program
