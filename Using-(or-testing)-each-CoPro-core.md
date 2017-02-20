@@ -5,7 +5,7 @@ Here are some brief instructions, how to use and what to do on each of the CPUs 
 ## The 3MHz 65C02 core
 `*FX 151,230,1`
 
-This core is very like the original external second processor, and is suitable for running Tube-aware games, such as Tube Elite.  You can select a different speed, such as the 4MHz of the Master internal coprocessor, by editing the file `cmdline.txt` on the SD card, or by issuing `*fx 151,238,4` at the command line.
+This core is very like the original external second processor, and is suitable for running Tube-aware games, such as Tube Elite.  You can select a different speed, such as the 4MHz of the Master internal coprocessor, by editing the file `cmdline.txt` on the SD card, or by issuing `*fx 151,228,4` at the command line.
 
 ## The full-speed 65C02 core
 `*FX 151,230,0`
