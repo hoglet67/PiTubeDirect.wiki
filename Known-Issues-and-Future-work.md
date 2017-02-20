@@ -10,6 +10,7 @@
 - Fixes:
   * [#31](../issues/31) 80286: Fix booting with Control-Break
   * [#20](../issues/20) Tube ULA: fix for Domesday/SCSI systems
+  * [#21](../issues/21) Tube ULA: fix Type 2/3 transfers for network file systems
   * [#23](../issues/23) ARM2: fix Debug application crashes
   * [#24](../issues/24) Native ARM: fix to detect code headers in executables
   * [#25](../issues/25) Native ARM: fix to star command processing
@@ -19,7 +20,6 @@
   * [#17](../issues/17) 32016: Fix rounding error printing floating point numbers
   * [#18](../issues/18) 32016: Fix Escape handling in Basic
   * [#28](../issues/28) 32016: Fix BAS32F misalignment abort
-  * [#21](../issues/21) Tube ULA Fix : Type 2/3 transfers 
   * Misc improvements to Z80 emulation
   * Misc improvements to SWI handlers in ARM cores
   * Accurate speed throttling for 6502 core and improved interface for speed control
