@@ -20,7 +20,7 @@ This core offers 1 megabyte of banked memory although very few programs know how
 You can also run:
 - BBC Basic
 - Pi calculation
-- Conway's game of Life (can use the banked memory extension)
+- Conway's Game of Life (can use the banked memory extension)
 
 ## The Z80 core
 `*FX 151,230,4`
@@ -30,6 +30,8 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 - ZEXDOC and ZEXALL test suites
 - Pi calculation
 - CP/M
+  - BBC Basic
+  - Mallard Basic
   - Adventure and other text mode games
 
 ## The 80286 core
