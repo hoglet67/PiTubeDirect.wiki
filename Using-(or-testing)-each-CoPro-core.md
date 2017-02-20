@@ -23,7 +23,7 @@ You can also run:
 - Conway's game of Life (can use the banked memory extension)
 
 ## The Z80 core
-`*FX 151,230,1`
+`*FX 151,230,2`
 
 This core runs at full speed, about the equivalent of a 60MHz Z80.
 - BBC Basic (including assembler?)
