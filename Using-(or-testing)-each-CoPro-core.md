@@ -1,0 +1,71 @@
+(Work in progress!)
+
+Here are some brief instructions, how to use and what to do on each of the CPUs in the PiTubeDirect. To switch cores, you need a *FX command followed by a Control-Break. If you always want to boot up with a specific core, edit the file `cmdline.txt` on the SD card.
+
+## The 3MHz 65C02 core
+`*FX 151,230,1`
+
+This core is very like the original external second processor, and is suitable for running Tube-aware games, such as Tube Elite.  You can select a different speed, such as the 4MHz of the Master internal coprocessor, by editing the file `cmdline.txt` on the SD card, or by issuing `*fx 151,238,4` at the command line.
+
+## The full-speed 65C02 core
+`*FX 151,230,0`
+
+This core offers 1 megabyte of banked memory although very few programs know how to use it. Both 65C02 cores come with three programs built-in:
+- Sphere benchmark (`OLD`, `RUN`)
+  - Contains PiTubeDirect status readout (`LIST 1,9`)
+- ClockSP benchmark (`PAGE=&1000`, `OLD`, `RUN`)
+  - this is tuned for Basic 2 speed comparison
+- Klaus Dormann's test suite (`CALL &3400`)
+
+You can also run:
+- BBC Basic
+- Pi calculation
+- Conway's game of Life (can use the banked memory extension)
+
+## The Z80 core
+`*FX 151,230,1`
+
+This core runs at full speed, about the equivalent of a 60MHz Z80.
+- BBC Basic (including assembler?)
+- ZEXDOC and ZEXALL test suites
+- CP/M
+  - Adventure and other text mode games
+
+## The 80286 core
+`*FX 151,230,8`
+
+- DosPlus (needs a mouse)
+
+## The 6809 core
+`*FX 151,230,9`
+
+- Flex operating system
+  - Basic and XBasic
+
+## The ARM2 core
+`*FX 151,230,12`
+
+This is like the original ARM Evaluation System external coprocessor
+- BBC Basic (with assembler?) (`AB`)
+  - Mandelbrot (using Basic's hidden MANDEL command)
+
+## The NatSemi 32016 core
+`*FX 151,230,13`
+
+This is the 16/32 bit CPU found in the ABC and Cambridge Workstation products, also available as an external second processor, and with an FPU on board.
+- Basic: Bas32 and Bas32f
+- PanOS (reference manual)
+  - Fortran
+  - C
+  - Lisp (includes Logo-like graphics primitives)
+
+## The native ARM core
+`*FX 151,230,15`
+
+This is the highest-performing core. Code is actually running on the Pi's ARM CPU directly, with no emulation layer.
+- Basic (BAS135) (with assembler?)
+
+## The null core
+`*FX 151,230,14`
+This is a convenience core, which offers no co-processor, and allows your Beeb to work as if the Pi were disconnected or powered off. On a Master, you can use `*NOTUBE` to do the same.
+
