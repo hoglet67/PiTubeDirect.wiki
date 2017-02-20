@@ -37,7 +37,11 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 ## The 80286 core
 `*FX 151,230,8`
 
-- DosPlus (needs a mouse)
+Runs DosPlus
+- BBC Basic and large-memory BBC Basic (512k free)
+- Games
+- GEM graphical environment (needs a mouse)
+- extremely slow Z80 emulator
 
 ## The 6809 core
 `*FX 151,230,9`
