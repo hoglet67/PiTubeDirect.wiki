@@ -37,7 +37,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 ## The 80286 core
 `*FX 151,230,8`
 
-Runs DosPlus
+Runs DosPlus by Digital Research
 - BBC Basic and large-memory BBC Basic (512k free)
   - various demos, including PCW benchmarks (52MHz reported for Basic, 49MHz for `BigBasic`)
   - includes assembler
