@@ -44,7 +44,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 
 - Flex operating system ([user guide](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Tech/Acorn_FLEXfor6809.pdf))
   - Basic and XBasic
-  - Adventure
+  - Adventure (`adv9`)
   - Assemblers
   - C compiler
   - Forth
@@ -64,6 +64,7 @@ This is the 16/32 bit CPU found in the ABC and Cambridge Workstation products, a
 - Pi calculation
 - PanOS (reference manual)
   - `welcome` slideshow and demo
+  - adventure (`advent`)
   - several programming languages with hello world demonstrations
     - Fortran
     - C
