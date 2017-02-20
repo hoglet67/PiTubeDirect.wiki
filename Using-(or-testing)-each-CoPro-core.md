@@ -67,7 +67,7 @@ This is like the original ARM Evaluation System external coprocessor
 ## The NatSemi 32016 core
 `*FX 151,230,13`
 
-This is the 16/32 bit CPU found in the ABC, Master Scientific, and Cambridge Workstation products, also available as an external second processor, and with an FPU on board. Scans of documentation ([here](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Sci/).)
+This is the 16/32 bit CPU found in the ABC, Master Scientific, and Cambridge Workstation products, also available as an external second processor, and with an FPU on board. Scans of documentation [here](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Sci/).
 - Basic: Bas32 and Bas32f
 - Pi calculation
 - PanOS (reference manual)([disk images](http://mdfs.net/Mirror/Archive/Acorn/PanOS/))
