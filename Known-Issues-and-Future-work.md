@@ -16,10 +16,10 @@
   * [#25](../issues/25) Native ARM: fix to star command processing
   * [#26](../issues/26) Native ARM: fix to cache consistency
   * [#27](../issues/27) Native ARM Pi 3 only: fix BAS135 crash
-  * [#16](../issues/16) 32016 Pi 3 only: CLOCKSP diagnostics
   * [#17](../issues/17) 32016: Fix rounding error printing floating point numbers
   * [#18](../issues/18) 32016: Fix Escape handling in Basic
-  * [#28](../issues/28) 32016: Fix BAS32F misalignment abort
+  * [#16](../issues/16) 32016 Pi 3 only: CLOCKSP diagnostics
+  * [#28](../issues/28) 32016 Pi 3 only: Fix BAS32F misalignment abort
   * Misc improvements to Z80 emulation
   * Misc improvements to SWI handlers in ARM cores
   * Accurate speed throttling for 6502 core and improved interface for speed control
