@@ -18,7 +18,7 @@ This core offers 1 megabyte of banked memory although very few programs know how
 - Klaus Dormann's test suite (`CALL &3400`)
 
 You can also run:
-- BBC Basic
+- BBC Basic and HiBasic the large-memory version
 - Pi calculation
 - Conway's Game of Life (can use the banked memory extension)
 
