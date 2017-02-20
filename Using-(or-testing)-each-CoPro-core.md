@@ -42,7 +42,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 ## The 6809 core
 `*FX 151,230,9`
 
-- Flex operating system
+- Flex operating system ([user guide](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Tech/Acorn_FLEXfor6809.pdf))
   - Basic and XBasic
   - Adventure
   - Assemblers
