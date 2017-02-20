@@ -29,7 +29,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 - BBC Basic (including assembler)
 - ZEXDOC and ZEXALL test suites
 - Pi calculation
-- CP/M
+- Acorn CP/M (many resources [here](http://mdfs.net/Software/CPM/))
   - BBC Basic
   - Mallard Basic
   - COBOL with single-stepping debugger
