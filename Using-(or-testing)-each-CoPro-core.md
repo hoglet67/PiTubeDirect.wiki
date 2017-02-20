@@ -32,7 +32,7 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 - CP/M
   - BBC Basic
   - Mallard Basic
-  - Adventure and other text mode games
+  - COBOL with single-stepping debugger
 
 ## The 80286 core
 `*FX 151,230,8`
@@ -44,6 +44,9 @@ This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
 
 - Flex operating system
   - Basic and XBasic
+  - Adventure
+  - Assemblers
+  - C compiler
 
 ## The ARM2 core
 `*FX 151,230,12`
