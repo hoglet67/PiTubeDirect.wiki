@@ -63,6 +63,7 @@ This is the 16/32 bit CPU found in the ABC and Cambridge Workstation products, a
 - Basic: Bas32 and Bas32f
 - Pi calculation
 - PanOS (reference manual)
+  - `welcome` slideshow and demo
   - several programming languages with hello world demonstrations
     - Fortran
     - C
