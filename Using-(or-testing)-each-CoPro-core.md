@@ -25,7 +25,7 @@ You can also run:
 ## The Z80 core
 `*FX 151,230,4`
 
-This core runs at full speed, about the equivalent of a 60MHz Z80. You can run:
+This core runs at full speed, about the equivalent of a 60MHz Z80. User guide [here](http://www.primrosebank.net/computers/bbc/documents/Acorn_Z802ndprocUG.pdf). You can run:
 - BBC Basic (including assembler)
 - ZEXDOC and ZEXALL test suites
 - Pi calculation
