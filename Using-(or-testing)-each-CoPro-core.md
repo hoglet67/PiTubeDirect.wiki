@@ -69,7 +69,7 @@ This is like the original ARM Evaluation System external coprocessor
 
 This is the 16/32 bit CPU found in the ABC, Master Scientific, and Cambridge Workstation products, also available as an external second processor, and with an FPU on board. Scans of documentation [here](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Sci/).
 - Basic: Bas32 and Bas32f
-- Pi calculation
+- Pi calculation (see [here](http://litwr2.atspace.eu/pi/pi-spigot-benchmark.html) and [here](http://www.stardot.org.uk/forums/viewtopic.php?p=159509#p159509).)
 - PanOS (disk images [here](http://mdfs.net/Mirror/Archive/Acorn/PanOS/) and see also [here](http://www.stardot.org.uk/forums/viewtopic.php?p=141103#p141103).)
   - `welcome` slideshow and demo
   - adventure (`advent`)
