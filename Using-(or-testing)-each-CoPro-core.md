@@ -78,7 +78,7 @@ This is the 16/32 bit CPU found in the ABC, Master Scientific, and Cambridge Wor
     - C
     - Lisp (includes Logo-like graphics primitives)
     - Pascal
-  - linpack benchmark (in Fortran)
+  - linpack benchmark (in Fortran - see [here](http://stardot.org.uk/forums/viewtopic.php?p=134166#p134166).)
   - `EDIT` text editor
 
 ## The native ARM core
