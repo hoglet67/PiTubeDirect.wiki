@@ -1,11 +1,11 @@
-(Work in progress!)
-
 Here are some brief instructions on how to use and what to do on each of the CPU cores in the PiTubeDirect. To switch cores, you need a *FX command followed by a Control-Break. If you always want to boot up with a specific core, edit the file `cmdline.txt` on the SD card.
 
 ## The 3MHz 65C02 core
 `*FX 151,230,1`
 
 This core is very like the original external second processor, and is suitable for running Tube-aware games, such as Tube Elite.  You can select a different speed, such as the 4MHz of the Master internal coprocessor, by editing the file `cmdline.txt` on the SD card, or by issuing `*FX 151,228,4` at the command line.
+
+All other clock speeds will depend on which model of Pi you are using, but in this case the clock speed is calibrated.
 
 ## The full-speed 65C02 core
 `*FX 151,230,0`
