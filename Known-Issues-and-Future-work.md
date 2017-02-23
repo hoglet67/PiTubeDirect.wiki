@@ -15,6 +15,7 @@
   * [#24](../issues/24) Native ARM: fix to detect code headers in executables
   * [#25](../issues/25) Native ARM: fix to star command processing
   * [#26](../issues/26) Native ARM: fix to cache consistency
+  * [#36](../issues/36) Native ARM: fix BAS135 inability to SAVE
   * [#27](../issues/27) Native ARM Pi 3 only: fix BAS135 crash
   * [#17](../issues/17) 32016: Fix rounding error printing floating point numbers
   * [#18](../issues/18) 32016: Fix Escape handling in Basic
