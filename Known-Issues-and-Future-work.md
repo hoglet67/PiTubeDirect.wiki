@@ -5,10 +5,12 @@
 **Draft release notes for upcoming release, boa:**
 - Features:
   * [#14](../issues/14) Added a minimal cmdline.txt to the release package
-  * Improved boot message for native ARM Co Pro
+  * [#32](../issues/32) Improved boot message for native ARM Co Pro
   * Misc tidyups to code
 - Fixes:
-  * [#31](../issues/31) 80286: Fix booting with Control-Break
+  * [#31](../issues/31) 80x86: fix booting with Control-Break
+  * [#40](../issues/40) 80x86: fix LIST in BBC Basic
+  * [#39](../issues/39) 80x86: fix SIN/COS/TAN in BBC Basic
   * [#20](../issues/20) Tube ULA: fix for Domesday/SCSI systems
   * [#21](../issues/21) Tube ULA: fix Type 2/3 transfers for network file systems
   * [#23](../issues/23) ARM2: fix Debug application crashes
@@ -17,8 +19,9 @@
   * [#26](../issues/26) Native ARM: fix to cache consistency
   * [#36](../issues/36) Native ARM: fix BAS135 inability to SAVE
   * [#27](../issues/27) Native ARM Pi 3 only: fix BAS135 crash
-  * [#17](../issues/17) 32016: Fix rounding error printing floating point numbers
-  * [#18](../issues/18) 32016: Fix Escape handling in Basic
+  * [#34](../issues/34) 6809: fix Escape handling in Basic
+  * [#17](../issues/17) 32016: fix rounding error printing floating point numbers
+  * [#18](../issues/18) 32016: fix Escape handling in Basic
   * [#16](../issues/16) 32016 Pi 3 only: CLOCKSP diagnostics
   * [#28](../issues/28) 32016 Pi 3 only: Fix BAS32F misalignment abort
   * Misc improvements to Z80 emulation
