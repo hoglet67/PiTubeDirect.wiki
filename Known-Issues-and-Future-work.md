@@ -25,6 +25,7 @@
   * [#16](../issues/16) 32016 Pi 3 only: CLOCKSP diagnostics
   * [#28](../issues/28) 32016 Pi 3 only: Fix BAS32F misalignment abort
   * Misc improvements to Z80 emulation
+  * Misc improvements to 80x86 emulation
   * Misc improvements to SWI handlers in ARM cores
   * Accurate speed throttling for 6502 core and improved interface for speed control
   * Various small speedup changes including specifically for Pi 3
