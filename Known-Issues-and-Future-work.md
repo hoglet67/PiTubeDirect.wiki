@@ -6,14 +6,16 @@
 - Features:
   * [#14](../issues/14) Added a minimal cmdline.txt to the release package
   * [#32](../issues/32) Improved boot message for native ARM Co Pro
+  * Accurate speed throttling for 6502 core and improved interface for speed control
+  * Various small speedup changes including specifically for Pi 3
   * Misc tidyups to code
 - Fixes:
+  * [#20](../issues/20) Tube ULA: fix for Domesday/SCSI systems
+  * [#21](../issues/21) Tube ULA: fix Type 2/3 transfers for network file systems
   * [#31](../issues/31) 80x86: fix booting with Control-Break
   * [#39](../issues/39) 80x86: fix SIN/COS/TAN in BBC Basic
   * [#40](../issues/40) 80x86: fix LIST in BBC Basic
   * [#42](../issues/42) 80x86: fixes to PUSH, DAA, DAS, 0B opcodes
-  * [#20](../issues/20) Tube ULA: fix for Domesday/SCSI systems
-  * [#21](../issues/21) Tube ULA: fix Type 2/3 transfers for network file systems
   * [#23](../issues/23) ARM2: fix Debug application crashes
   * [#24](../issues/24) Native ARM: fix to detect code headers in executables
   * [#25](../issues/25) Native ARM: fix to star command processing
@@ -28,8 +30,6 @@
   * Misc improvements to Z80 emulation
   * Misc improvements to 80x86 emulation
   * Misc improvements to SWI handlers in ARM cores
-  * Accurate speed throttling for 6502 core and improved interface for speed control
-  * Various small speedup changes including specifically for Pi 3
 
 **Ideas for Future Work:**
 - Add the GCC version to the REM metadata
