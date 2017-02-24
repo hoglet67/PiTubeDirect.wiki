@@ -9,8 +9,9 @@
   * Misc tidyups to code
 - Fixes:
   * [#31](../issues/31) 80x86: fix booting with Control-Break
-  * [#40](../issues/40) 80x86: fix LIST in BBC Basic
   * [#39](../issues/39) 80x86: fix SIN/COS/TAN in BBC Basic
+  * [#40](../issues/40) 80x86: fix LIST in BBC Basic
+  * [#42](../issues/42) 80x86: fixes to PUSH, DAA, DAS, 0B opcodes
   * [#20](../issues/20) Tube ULA: fix for Domesday/SCSI systems
   * [#21](../issues/21) Tube ULA: fix Type 2/3 transfers for network file systems
   * [#23](../issues/23) ARM2: fix Debug application crashes
