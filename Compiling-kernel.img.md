@@ -5,7 +5,7 @@ Run the makefile:
 
 `make -Bj`
 
-(The -B flag forces a clean build, the -j flags speeds up the build by allowing use of multiple cores to compiler)
+(The -B flag forces a clean build, the -j flag speeds up the build by compiling on multiple cores)
 
 There should be no errors or warnings, and the kernel should have been created. It's name depends on the Pi Model, and will be one of:
 - kernelrpizero.img
