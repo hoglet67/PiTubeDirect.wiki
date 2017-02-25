@@ -1,47 +1,7 @@
-The following options should be added to config.txt on your SD Card:
+Since the Anaconda release in Jan 2017, your SD Card should be using the supplied configuration files, and there's no need to change them.
 
-**Pi One:**
-```
-# Over clocking settings
-arm_freq=900
-core_freq=350
-force_turbo=1
+Always start by getting a plain release working before making changes.
 
-# Disable adjusting the refresh rate of RAM every 500 ms
-disable_pvt=1
-```
-
-**Pi Two:**
-```
-# Over clocking settings
-arm_freq=900
-core_freq=350
-force_turbo=1
-
-# Disable adjusting the refresh rate of RAM every 500 ms
-disable_pvt=1
-```
-
-**Pi 3:**
-```
-# Over clocking settings
-arm_freq=1000
-core_freq=400
-force_turbo=1
-
-# Disable adjusting the refresh rate of RAM every 500 ms
-disable_pvt=1
-```
-**Pi Zero:**
-```
-# Over clocking settings
-arm_freq=1000
-core_freq=400
-force_turbo=1
-
-# Disable adjusting the refresh rate of RAM every 500 ms
-disable_pvt=1
-```
 The default co-processor can be defined by adding a copro=N parameter to cmdline.txt on your SD Card, where N is:
 - 0 for the fastest 65tube based 65C102 Co Processor
 - 1 for a 3MHz 65tube based 65C102 Co Processor
