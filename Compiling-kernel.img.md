@@ -7,6 +7,12 @@ Run the makefile:
 
 (The -B flag forces a clean build)
 
-There should be no errors or warnings, and a file called kernel.org should have been created.
+There should be no errors or warnings, and the kernel should have been created. It's name depends on the Pi Model, and will be one of:
+- kernelrpizero.img
+- kernelrpi.img
+- kernelrpibplus.img
+- kernelrpi2.img
+- kernelrpi3.img
+
 
 Next: [[Deploying on a Pi]]
