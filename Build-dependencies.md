@@ -18,7 +18,10 @@ Next: [[Running cmake]]
 
 ### Windows
 
-Under Windows 10 Anniversary edition you can use the Bash Ubuntu Shell ( you will need to enable developer mode) and follow the Linux instructions.
+Under Windows 10 Anniversary edition you can use the Bash Ubuntu Shell ( you will need to enable developer mode) and follow the Linux instructions. It is simpler to copy files if make a directory from your c drive and do all the work in their.
+
+`mkdir /mnt/c/linux
+cd /mnt/c/linux'
 
 ### OSX
 
