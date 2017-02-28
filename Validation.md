@@ -1,4 +1,4 @@
-Insert the SD Card into the Raspberry Pi  (that contains Raspbian Jesse Lite + your custom kernel.img/kernel7.img file).
+From Jan2017 if you want debug information you need to swap to a debug kernel in the config.txt 
 
 Connect a Pi-compatible USB/Serial cable (pin 6=GND, pin 8=Tx from the Pi).
 
