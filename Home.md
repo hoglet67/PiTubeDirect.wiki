@@ -9,7 +9,7 @@ The minimal configuration comprises:
 - a micro SD card
 - a Pi-compatible serial cable (optional, for debugging)
 
-The bill-of-materials for this is approximately ten pounds.
+The bill-of-materials for this is approximately ten pounds. But for a little more money you can buy one ready made: see [[Level Shifter Options]].
 
 With this project you will have a configurable coprocessor which can be powered by the Beeb and fitted inside it, with a choice of:
 - 274MHz 65C102 (`*FX 151,230,0`)
