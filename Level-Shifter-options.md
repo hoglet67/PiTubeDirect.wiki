@@ -1,6 +1,12 @@
 The Acorn Tube interface uses 5V levels, where as the Raspberry Pi's GPIO header uses 3.3V levels, therefore some kind of a level shifter is required, or else damage will result.
 
-There are currently three options:
+There are currently four options:
+
+### Kjell's Level Shifter board (or kit)
+
+Kjell Sundby has published a design of an interface board [here](https://easyeda.com/sundbyk/PiTubeDirect-ske82kCTf) and is also selling this board and another board at a reasonable price - see [here](http://www.stardot.org.uk/forums/viewtopic.php?f=8&t=11761). This design is popular and has been successfully used by many people. You will need to decide whether you want a cable-connected universal version, a compact under-Beeb version, or an in-Master version.
+
+![Kjell board under BBC Micro](http://www.sundby.com/wp-content/uploads/2017/01/20170120_184309.jpg)
 
 ### Purchase a Tube Silencer and some Jumper Cables
 
@@ -29,10 +35,3 @@ It is essentially the same as the breadboard design, with some optional componen
 Simon Inns is designing a board here:
 http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=11444
 
-Kjell Sundby has also designed one here:
-https://easyeda.com/sundbyk/PiTubeDirect-ske82kCTf
-as introduced in this thread:
-http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=11325&p=143081#p143081
-and now for sale in three form factors as seen in this thread:
-http://www.stardot.org.uk/forums/viewtopic.php?f=8&t=11761
-This design is popular and has been successfully used by many people.
