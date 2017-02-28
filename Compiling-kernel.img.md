@@ -14,5 +14,10 @@ There should be no errors or warnings, and the kernel should have been created. 
 - kernelrpi2.img
 - kernelrpi3.img
 
+If you want to make all kernels at once you can use :
+
+`bash ./release.sh`
+
+
 
 Next: [[Deploying on a Pi]]
