@@ -30,7 +30,8 @@
   * Misc improvements to Z80 emulation
   * Misc improvements to 80x86 emulation
   * Misc improvements to SWI handlers in ARM cores
-  * Native ARM: Fixed to OS_GetEnv() from JHG [https://github.com/hoglet67/PiTubeDirect/pull/45]
+  * Native ARM: Fixes to OS_GetEnv() from JHG [(Pull request #45)](https://github.com/hoglet67/PiTubeDirect/pull/45)
+  * Synchronised 32016 Emulation with B-Em (mostly cosmetic changes for PiTubeDirect)
 
 
 **Ideas for Future Work:**
