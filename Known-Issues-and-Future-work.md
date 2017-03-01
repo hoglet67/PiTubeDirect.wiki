@@ -30,6 +30,8 @@
   * Misc improvements to Z80 emulation
   * Misc improvements to 80x86 emulation
   * Misc improvements to SWI handlers in ARM cores
+  * Native ARM: Fixed to OS_GetEnv() from JHG [https://github.com/hoglet67/PiTubeDirect/pull/45]
+
 
 **Ideas for Future Work:**
 - Add the GCC version to the REM metadata
