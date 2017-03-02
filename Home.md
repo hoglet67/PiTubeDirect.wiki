@@ -1,13 +1,12 @@
 ### Overview
 
-The PiTubeDirect project implements a range of historical Co Processors for the BBC Model B and BBC Master computers at the lowest possible cost by using a Raspberry Pi to emulate the copro, and connecting it (almost) directly to the Tube port of the host machine.
+PiTubeDirect is a simple, cheap, and compact way to add a second processor to your BBC or Master micro. Second processors used to cost hundreds or thousands, and some are very rare. With PiTubeDirect you add a simple interface to a Raspberry Pi and connect directly to the Tube socket. It can be fitted under a Beeb or inside a Master, or just cable-connected. It's the lowest cost way to run a Tube-enhanced Elite on a fast 6502, or CP/M, DOS+, or Panos on the relevant CPU type, or a gigahertz of Native ARM. It's the fastest 6502 you're likely to see, and the highest performance coprocessor.
 
-The minimal configuration comprises:
+The minimal configuration would use:
 - a 40 pin IDC cable
 - a pair of 74LVC245A level shifters which change the tube interface from 5V to 3.3V levels
-- a Raspberry Pi Zero
-- a micro SD card
-- a Pi-compatible serial cable (optional, for debugging)
+- a Raspberry Pi Zero or any Raspberry Pi you already have
+- a micro SD card with [the PiTubeDirect package](https://github.com/hoglet67/PiTubeDirect/releases) on it
 
 The bill-of-materials for this is approximately ten pounds. But for a little more money you can buy one ready made: see [[Level Shifter Options]].
 
@@ -20,7 +19,7 @@ With this project you will have a configurable coprocessor which can be powered 
 -  ~9MHz ARM2   (`*FX 151,230,12`)
 -  ??MHz 32016  (`*FX 151,230,13`)
 - null co-pro   (`*FX 151,230,14`) (to save having to power off the pi)
--  ??MHz ARMnative (`*FX 151,230,15`) 
+-  1000MHz ARMnative (`*FX 151,230,15`) 
 
 Equivalent speeds are approximate.
 For the larger footprint emulators, or the maximum performance, we recommend using a Pi 3.
