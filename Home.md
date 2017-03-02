@@ -1,6 +1,8 @@
 ### Overview
 
-PiTubeDirect is a simple, cheap, and compact way to add a second processor to your BBC or Master micro. Second processors used to cost hundreds or thousands, and some are very rare. With PiTubeDirect you add a simple interface to a Raspberry Pi and connect directly to the Tube socket. It can be fitted under a Beeb or inside a Master, or just cable-connected. It's the lowest cost way to run a Tube-enhanced Elite on a fast 6502, or CP/M, DOS+, or Panos on the relevant CPU type, or a gigahertz of Native ARM. It's the fastest 6502 you're likely to see, and the highest performance coprocessor.
+PiTubeDirect is a simple, cheap, and compact way to add a second processor to your BBC or Master micro. It's the lowest cost way to run a Tube-enhanced Elite on a fast 6502, or CP/M, DOS+, or Panos on the relevant CPU type, or a gigahertz of Native ARM. It's the fastest 6502 you're likely to see, and the highest performance coprocessor.
+
+Second processors used to cost hundreds or thousands, and some are very rare and still expensive. With PiTubeDirect you just add a simple interface to a Raspberry Pi and connect directly to the Tube socket. It can be fitted under a Beeb or inside a Master, or just cable-connected.
 
 The minimal configuration would use:
 - a 40 pin IDC cable
@@ -21,8 +23,7 @@ With this project you will have a configurable coprocessor which can be powered 
 - null co-pro   (`*FX 151,230,14`) (to save having to power off the pi)
 -  1000MHz ARMnative (`*FX 151,230,15`) 
 
-Equivalent speeds are approximate.
-For the larger footprint emulators, or the maximum performance, we recommend using a Pi 3.
+Equivalent speeds are approximate. Generally a Pi 3 will run faster than a Pi 1.
 
 ### On This Page
   * [Pictures](#pictures)
