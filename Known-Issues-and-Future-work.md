@@ -8,31 +8,35 @@
   * [#32](../issues/32) Improved boot message for native ARM Co Pro
   * Accurate speed throttling for 6502 core and improved interface for speed control
   * Various small speedup changes including specifically for Pi 3
-  * Misc tidyups to code
+  * 32016 Emulation code synced up with B-Em version (mostly cosmetic)
+  * Misc code tidyups
 - Fixes:
-  * [#20](../issues/20) Tube ULA: fix for Domesday/SCSI systems
-  * [#21](../issues/21) Tube ULA: fix Type 2/3 transfers for network file systems
-  * [#31](../issues/31) 80x86: fix booting with Control-Break
-  * [#39](../issues/39) 80x86: fix SIN/COS/TAN in BBC Basic
-  * [#40](../issues/40) 80x86: fix LIST in BBC Basic
-  * [#42](../issues/42) 80x86: fixes to PUSH, DAA, DAS, 0B opcodes
-  * [#23](../issues/23) ARM2: fix Debug application crashes
-  * [#24](../issues/24) Native ARM: fix to detect code headers in executables
-  * [#25](../issues/25) Native ARM: fix to star command processing
-  * [#26](../issues/26) Native ARM: fix to cache consistency
-  * [#36](../issues/36) Native ARM: fix BAS135 inability to SAVE
-  * [#27](../issues/27) Native ARM Pi 3 only: fix BAS135 crash
-  * [#34](../issues/34) 6809: fix Escape handling in Basic
-  * [#17](../issues/17) 32016: fix rounding error printing floating point numbers
-  * [#18](../issues/18) 32016: fix Escape handling in Basic
-  * [#16](../issues/16) 32016 Pi 3 only: CLOCKSP diagnostics
-  * [#28](../issues/28) 32016 Pi 3 only: Fix BAS32F misalignment abort
+  * Tube ULA (for all CPUs):
+    * [#20](../issues/20) fix for Domesday/SCSI systems
+    * [#21](../issues/21) fix Type 2/3 transfers for network file systems
+  * 80x86 core:
+    * [#31](../issues/31) fix booting with Control-Break
+    * [#39](../issues/39) fix SIN/COS/TAN in BBC Basic
+    * [#40](../issues/40) fix LIST in BBC Basic
+    * [#42](../issues/42) fixes to PUSH, DAA, DAS, 0B opcodes
+    * Other misc improvements
+  * ARM2 core (ARM Evaluation System)
+    * [#23](../issues/23) fix Debug application crashes
+  * Native ARM (something like a GHz version of ARM Eval System)
+    * [#24](../issues/24) fix to detect code headers in executables
+    * [#25](../issues/25) fix to star command processing
+    * [#26](../issues/26) fix to cache consistency
+    * [#36](../issues/36) fix BAS135 inability to SAVE
+    * Fixes to OS_GetEnv() [(Pull request #45 from JGH)](https://github.com/hoglet67/PiTubeDirect/pull/45)
+    * Pi 3 only: [#27](../issues/27) fix BAS135 crash
+  * 6809 core:
+    * [#34](../issues/34) 6809: fix Escape handling in Basic
+  * Nat Semi 32016 core:
+    * [#17](../issues/17) fix rounding error printing floating point numbers
+    * [#18](../issues/18) fix Escape handling in Basic
+    * Pi 3 only: [#16](../issues/16) CLOCKSP diagnostics
+    * Pi 3 only: [#28](../issues/28) Fix BAS32F misalignment abort
   * Misc improvements to Z80 emulation
-  * Misc improvements to 80x86 emulation
-  * Misc improvements to SWI handlers in ARM cores
-  * Native ARM: Fixes to OS_GetEnv() from JHG [(Pull request #45)](https://github.com/hoglet67/PiTubeDirect/pull/45)
-  * Synchronised 32016 Emulation with B-Em (mostly cosmetic changes for PiTubeDirect)
-
 
 **Ideas for Future Work:**
 - Add the GCC version to the REM metadata
