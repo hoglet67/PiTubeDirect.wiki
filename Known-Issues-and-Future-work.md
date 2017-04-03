@@ -4,9 +4,13 @@
 
 **Draft release notes for next release, Cobra:**
 - Features:
-  * watch this space
+  * improved performance for most cores.
+  * configurable memory size for 32016 core.
+  * debugger available for most cores, supporting watchpoints, breakpoints, disassembly, using command line over a serial connection. (Needs a wiki page? See [here](http://stardot.org.uk/forums/viewtopic.php?p=163541#p163541) for now.)
 - Fixes:
-  * watch this space
+  * improved convergence of PiTubeDirect code with B-em emulator code.
+  * coding correctness improvements.
+  * some dead code removed.
 
 **Ideas for Future Work:**
 - Add the GCC version to the REM statements in the Sphere demo
