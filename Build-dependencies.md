@@ -10,6 +10,8 @@ Next, you'll need the ARM GCC cross compiler (check it's version 4.7, as there a
 
 `sudo apt-get install gcc-arm-none-eabi libnewlib-arm-none-eabi`
 
+[Note: the upcoming Cobra release will need [version 6.3](https://launchpad.net/~team-gcc-arm-embedded/+archive/ubuntu/ppa/+index?field.series_filter=utopic)]
+
 Finally, we use cmake to manage the make files:
 
 `sudo apt-get install cmake`
