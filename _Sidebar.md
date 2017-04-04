@@ -6,6 +6,8 @@
 
 [[Development Diary]]
 
+[[Releases]]
+
 Hardware
 * [[Supported Pi Models]]
 * [[GPIO Pinouts]]
