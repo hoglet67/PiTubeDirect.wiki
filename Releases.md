@@ -1,4 +1,4 @@
-Releases are now manated in github as well:
+Releases are now managed in github as well:
 
 https://github.com/hoglet67/PiTubeDirect/releases
 
