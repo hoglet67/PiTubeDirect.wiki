@@ -1,6 +1,14 @@
-From Jan2017 if you want debug information you need to swap to a debug kernel in the config.txt 
+Here are some steps to test your build of the PiTubeDirect firmware. The optional first step is to check the debug output over a serial connection.
 
-Connect a Pi-compatible USB/Serial cable (pin 6=GND, pin 8=Tx from the Pi).
+### On This Page
+  * [Serial debug](#serial-debug)
+  * [Run some tests](#run-some-tests)
+
+### Serial Debug
+
+From Jan 2017 the serial debug output is only available in the debug kernels - adjust your config.txt accordingly.
+
+First, connect a Pi-compatible USB/Serial cable (pin 6=GND, pin 8=Tx from the Pi).
 
 Start a terminal program, running at 115,200 baud:
 - e.g. on linux run: `gtkterm -s 115200 -p /dev/ttyUSB0`
@@ -53,9 +61,11 @@ Some values may be slightly different, depending on your Pi Model.
 
 If not, then seek help via the stardot forums.
 
-Disconnect power, attach the Pi to the Beeb (via Level Shifters!).
+### Run some tests
 
-Apply power to the Pi, wait a couple of seconds, then apply power to the Beeb.
+Disconnect power, then attach the Pi to the Beeb using one of the [[Level Shifter options]].
+
+If your level shifter does not power the Pi over the Tube connector, first apply power to the Pi. Wait a couple of seconds, then apply power to the Beeb.
 
 Hopefully you will see the familiar "Acorn Tube 6502 64K" banner.
 
@@ -80,5 +90,12 @@ To run CLOCKSP:
 >OLD
 >RUN
 ```
+
+To run Klaus Dormann's 6502 test suite:
+```
+>CALL &3400
+```
+
+See also [[Using (or testing) each CoPro core]]
 
 Next:[[Compilation flags]]
