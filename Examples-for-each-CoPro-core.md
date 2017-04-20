@@ -3,7 +3,7 @@ Here are some brief instructions for things to do on each of the CPU cores in th
 ## The 3MHz 65C02 core
 `*FX 151,230,1`
 
-This core is very like the original external second processor, and is suitable for running Tube-aware games, such as Tube Elite.  You can select a different speed, such as the 4MHz of the Master internal coprocessor, by editing the file `cmdline.txt` on the SD card, or by issuing `*FX 151,228,4` at the command line. (This speed selection feature will be in the next release, coming soon.)
+This core is very like the original external second processor, and is suitable for running Tube-aware games, such as Tube Elite.  You can select a different speed, such as the 4MHz of the Master internal coprocessor, by editing the file `cmdline.txt` on the SD card, or by issuing `*FX 151,228,4` at the command line.
 
 All other clock speeds will depend on which model of Pi you are using, but in this case the clock speed is calibrated.
 
@@ -82,6 +82,8 @@ This is the 16/32 bit CPU found in the ABC, Master Scientific, and Cambridge Wor
     - Pascal
   - linpack benchmark (in Fortran - see [here](http://stardot.org.uk/forums/viewtopic.php?p=134166#p134166).)
   - `EDIT` text editor
+
+To set RAM size for this core, in Cobra release and later, use `*fx 151,226,1` followed by `*fx 151,228,val` where val counts up in 64k units. Add 128 to val to count in 8Mbyte units. Or, set a `copro13_memory_size` value in `cmdline.txt`
 
 ## The native ARM core
 `*FX 151,230,15`
