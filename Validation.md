@@ -96,6 +96,6 @@ To run Klaus Dormann's 6502 test suite:
 >CALL &3400
 ```
 
-See also [[Using (or testing) each CoPro core]]
+See also [[Examples for each CoPro core]]
 
 Next:[[Compilation flags]]
