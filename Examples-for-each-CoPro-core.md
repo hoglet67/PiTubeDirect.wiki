@@ -80,8 +80,10 @@ This is the 16/32 bit CPU found in the ABC, Master Scientific, and Cambridge Wor
     - C
     - Lisp (includes Logo-like graphics primitives)
     - Pascal
-  - linpack benchmark (in Fortran - see [here](http://stardot.org.uk/forums/viewtopic.php?p=134166#p134166).)
   - `EDIT` text editor
+  - Spice circuit simulator, see [here](http://stardot.org.uk/forums/viewtopic.php?p=165151#p165151).
+  - linpack benchmark (in Fortran - see [here](http://stardot.org.uk/forums/viewtopic.php?p=134166#p134166).)
+  - whetstone benchmark - see [here](http://stardot.org.uk/forums/viewtopic.php?p=132504#p132504).
 
 To set RAM size for this core, in Cobra release and later, use `*fx 151,226,1` followed by `*fx 151,228,val` where val counts up in 64k units. Add 128 to val to count in 8Mbyte units. Or, set a `copro13_memory_size` value in `cmdline.txt`
 
