@@ -14,6 +14,8 @@
   * improved convergence of PiTubeDirect code with B-em emulator code.
   * coding correctness improvements.
   * some dead code removed.
+- Experimental:
+  * configurable bus timing to explore worst-case installations (Beebs with lots of expansions)
 
 **Ideas for Future Work:**
 - Add the GCC version to the REM statements in the Sphere demo
