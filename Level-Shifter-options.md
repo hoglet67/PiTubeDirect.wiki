@@ -32,6 +32,5 @@ It is essentially the same as the breadboard design, with some optional componen
 
 ## Other options
 
-Simon Inns is designing a board here:
-http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=11444
-
+Simon Inns has also designed a board and shared his design files here:
+http://www.stardot.org.uk/forums/viewtopic.php?p=143605#p143605
