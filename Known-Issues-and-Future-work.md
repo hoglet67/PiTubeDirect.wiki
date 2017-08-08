@@ -1,21 +1,17 @@
-**Known Issues in [Boa Release](https://github.com/hoglet67/PiTubeDirect/releases/tag/boa) (2017-03-03):**
+**Known Issues in [Cobra Release](https://github.com/hoglet67/PiTubeDirect/releases/tag/cobra) (2017-06-07):**
 - see https://github.com/hoglet67/PiTubeDirect/issues
 - see also fixes in next release, below
 
-**Draft release notes for next release, Cobra:**
+**Draft release notes for next release, Diamondback:**
 - Features:
-  * improved performance for most cores.
-  * faster booting; more likely to have the copro detected at cold power on.
-  * better Pi model detection simplifies build process.
-  * configurable memory size for 32016 core (see [here](https://github.com/hoglet67/PiTubeDirect/wiki/Examples-for-each-CoPro-core#the-natsemi-32016-core))
-  * debugger available for most cores, supporting watchpoints, breakpoints, disassembly, using command line over a serial connection. (Needs a wiki page? See [here](http://stardot.org.uk/forums/viewtopic.php?p=163541#p163541) for now.)
-  * toolchain is now [GCC v6](https://github.com/hoglet67/PiTubeDirect/wiki/Build-dependencies#linux)
+   * Updated 6809 Client ROM to 1.02e
+   * Implemented elk_mode configuration property (enables patching of 6502 code in Client ROMs for Elk Tube address)
+
 - Fixes:
-  * improved convergence of PiTubeDirect code with B-em emulator code.
-  * coding correctness improvements.
-  * some dead code removed.
-- Experimental:
-  * configurable bus timing to explore worst-case installations (Beebs with lots of expansions)
+   * Fixed a GPU issue that might result in lost read messages if there is a glitch in a0
+   * Fixed a GPU issue that delayed the tube cycle following a nTube glitch causing random failures
+   * Fixed an issue with Mini UART initialisation than sometimes meant receiving didn't work
+   * Build script tidy-ups
 
 **Ideas for Future Work:**
 - Add the GCC version to the REM statements in the Sphere demo
@@ -23,5 +19,5 @@
 - Implement new PDP-11 Co Processor
 - Faster Z80 Co Processor
 
-**Diamond Back Release (preliminary, will promote these to issues):**
+**Egg Eater Release (preliminary, will promote these to issues):**
 - TODO
