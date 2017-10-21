@@ -31,6 +31,8 @@ cd /mnt/c/linux
 
 ### OSX
 
+**The below instructions need updating to use version 6.x of gcc-arm-none-eabi**
+
 You will need git, cmake, and version 4.7 of gcc-arm-none-eabi. You already have git, although it might be an old version. For cmake, assuming you are using [MacPorts](https://www.macports.org/), install with
 
 `sudo port install cmake`
