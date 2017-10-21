@@ -1,16 +1,18 @@
 ### Linux
 
-I'm using Ubuntu 14.04, and the following packages are required:
+I'm using Ubuntu 16.04, and the following packages are required:
 
 You'll need git, to be able to check out the repository:
 
 `sudo apt-get install git gitk`
 
-Next, you'll need the ARM GCC cross compiler (check it's version 4.7, as there are issues with 4.9):
+Next, you'll need the ARM GCC cross compiler (check it's version 6.x not earlier):
 
-`sudo apt-get install gcc-arm-none-eabi libnewlib-arm-none-eabi`
-
-[Note: the upcoming Cobra release will need [version 6.3](https://launchpad.net/~team-gcc-arm-embedded/+archive/ubuntu/ppa/+index?field.series_filter=utopic)]
+```
+sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa
+sudo apt-get update
+sudo apt-get install gcc-arm-embedded
+```
 
 Finally, we use cmake to manage the make files:
 
