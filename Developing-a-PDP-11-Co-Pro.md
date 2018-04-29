@@ -1,0 +1,10 @@
+Some links to PDP-11 emulation code we might be able to use:
+
+https://github.com/jonatron/pdp-11/tree/master/newsrc
+
+https://github.com/simh/simh/tree/master/PDP11
+
+https://github.com/mamedev/mame/blob/master/src/mame/drivers/pdp11.cpp
+
+http://www.jbox.dk/sanos/pdp11.htm
+(this is the one RobC has used)
