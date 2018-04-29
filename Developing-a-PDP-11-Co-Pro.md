@@ -10,3 +10,7 @@ http://www.jbox.dk/sanos/pdp11.htm
 (this is the one RobC has used)
 
 http://pdp11.aiju.de/pdp11.js
+(Julius Schmidt)
+
+https://github.com/davecheney/cpp11/blob/master/cpu.cc
+(Dave Cheney, derivative work of Julius Schmidt emulator)
