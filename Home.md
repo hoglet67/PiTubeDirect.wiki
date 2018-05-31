@@ -15,7 +15,7 @@ The bill-of-materials for this is approximately ten pounds. But for a little mor
 With this project you will have a configurable coprocessor which can be powered by the Beeb and fitted inside it, with a choice of:
 - 274MHz 65C102 (`*FX 151,230,0`)
 -   3MHz 65C102 (`*FX 151,230,1`) (for games compatibility)
--  60MHz Z80    (`*FX 151,230,4`)
+- 112MHz Z80    (`*FX 151,230,4`)
 -  63MHz 80286  (`*FX 151,230,8`)
 -  27MHz 6809   (`*FX 151,230,9`)
 -  59MHz ARM2   (`*FX 151,230,12`)
