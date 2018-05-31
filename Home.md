@@ -23,7 +23,7 @@ With this project you will have a configurable coprocessor which can be powered 
 - null co-pro   (`*FX 151,230,14`) (to save having to power off the pi)
 -  1000MHz ARMnative (`*FX 151,230,15`) 
 
-Equivalent speeds are approximate. Generally a Pi 3 will run faster than a Pi 1.
+Equivalent speeds are approximate. Generally a Pi 3 will run faster than a Pi 1. For ideas to exercise each of the CPU models, see [[Examples for each CoPro core]].
 
 ### On This Page
   * [Pictures](#pictures)
