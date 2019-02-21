@@ -1,6 +1,14 @@
 The Acorn Tube interface uses 5V levels, where as the Raspberry Pi's GPIO header uses 3.3V levels, therefore some kind of a level shifter is required, or else damage will result.
 
-There are currently four options:
+There are several options:
+
+### Buy one on eBay UK
+
+Steve Picton (ctorwy31)
+* https://www.ebay.co.uk/sch/ctorwy31/m.html?_nkw=&_armrs=1&_ipg=&_from=
+
+Mark Haysman (Retroclinic)
+* https://www.ebay.co.uk/str/retroclinic/RetroClinic-Upgrades/_i.html?_storecat=19992182017
 
 ### Kjell's Level Shifter board (or kit)
 
