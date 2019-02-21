@@ -7,7 +7,7 @@ There are several options:
 Steve Picton (ctorwy31)
 * https://www.ebay.co.uk/sch/ctorwy31/m.html?_nkw=&_armrs=1&_ipg=&_from=
 
-Mark Haysman (Retroclinic)
+Mark Haysman (retroclinic)
 * https://www.ebay.co.uk/str/retroclinic/RetroClinic-Upgrades/_i.html?_storecat=19992182017
 
 ### Kjell's Level Shifter board (or kit)
