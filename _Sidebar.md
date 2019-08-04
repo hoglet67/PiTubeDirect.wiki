@@ -4,9 +4,11 @@
 
 [[Known Issues and Future work]]
 
-[[Development Diary]]
-
 [[Releases]]
+
+[[Examples for each CoPro core]]
+
+[[Development Diary]]
 
 Hardware
 * [[Supported Pi Models]]
