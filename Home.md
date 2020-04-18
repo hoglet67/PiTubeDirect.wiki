@@ -118,8 +118,6 @@ We now use the GPU to handle the time critical requests from the host. This now 
 
 On the Pi 3, we dedicate one of the cores to interrupt handling, and doing this results in an interrupt latency that is very tightly controlled, and varies between 100ns and 120ns. This provides ample time to reliably service 6502 reads and writes, regardless how large the main emulator is, and what it is doing.
 
-All of the emulators currently successfully boot on the Pi 3, and run more reliably than on the Pi Zero.
-
 The above has now been moved over to the GPU for increased performance.
 
 ### Relationship to earlier projects
