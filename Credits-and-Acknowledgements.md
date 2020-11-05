@@ -41,6 +41,12 @@ PDP11 (from cpp11, by Dave Cheney)
 6809 (from Exec09, by Brian Dominy, based on earlier work by Arto Salmi)
 - https://github.com/bcd/exec09
 
+OPC5/6/7 (by Richard Evans and Ed Spittles)
+- https://github.com/revaldinho/opc
+
+Ferranti F100 (by Richard Evans and Ed Spittles)
+- https://github.com/revaldinho/f100l
+
 Tube ULA emulation (from B-Em, Sarah Walker)
 - https://github.com/fesh0r/b-em/blob/master/src/tube.c
 
