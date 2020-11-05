@@ -35,6 +35,12 @@ Z80 (from yaze-ag, by Andreas Gerlich)
 32016 (from B-Em, Sarah Walker, Simon Elwood, David Banks, Udo Möller)
 - https://github.com/fesh0r/b-em/blob/master/src/32016.c
 
+PDP11 (from cpp11, by Dave Cheney)
+- https://github.com/davecheney/cpp11/
+
+6809 (from Exec09, by Brian Dominy, based on earlier work by Arto Salmi)
+- https://github.com/bcd/exec09
+
 Tube ULA emulation (from B-Em, Sarah Walker)
 - https://github.com/fesh0r/b-em/blob/master/src/tube.c
 
