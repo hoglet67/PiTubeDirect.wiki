@@ -22,7 +22,9 @@ Run **one** of the following commands, depending on the model of Pi that you hav
 
 `bash ./configure_rpi3.sh` (for the Pi 3)
 
-`bash ./configure_rpizero.sh` (for the Pi Zero)
+`bash ./configure_rpi4.sh` (for the Pi 4)
+
+If you want the build to include the core debuggers (e.g. if you are developing software) then add -DDEBUG=1 to the configure.sh script.
 
 You should now see that a Makefile has been created
 
