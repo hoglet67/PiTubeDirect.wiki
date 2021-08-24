@@ -1,12 +1,16 @@
 ## Introduction
 
-The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI framebuffer to be used to provide a second display for the system, with far superior graphics capabilities to that of the BBC's main display. Resolutions of upto 1280x1024 are supported, with 8, 16 and 24 bits/pixel.
+The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI framebuffer to be used to provide a second display for the system, with far superior graphics capabilities to that of the BBC's main display.
 
 A VDU interface is provided to the framebuffer, so that programs running on the Co Processor can access the display in the same way they would access the BBC hosts's main display. This VDU interface is broadly equivalent to the VDU interface provided by the MOS 3.20, including all of Acorn Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.
 
-The VDU interface is implemented natively on the Pi (in C), so drawing to the Pi framebuffer is very much faster than drawing to the BBC host's main display.
+Multiple screen modes are supported, including the standard BBC text/graphics modes (MODE 0..6), MODE 7 (teletext), RISCOS screen modes (8..53), and some PiTubeDirect specific modes. Resolutions of upto 1280x1024 are supported with 8, 16 and 24 bits/pixel. The screen mode can be selected using VDU 22,N (or by using the BASIC MODE command). User defined screen modes can be created using VDU 23,22.
 
-A small amount of Co-processor specific software is required to implemented an OSWRCH redirectory. This is currenly provided for the 6502 and Native ARM Co Processors.
+Multiple text fonts are supported, including the standard 8x8 BBC font, the full set of teletext fonts (SAA5050..SAA5057) and 32 additional fonts of various sizes from 6x8 to 8x14). It's even possible to use the Acorn Atom's 6847 font. Font scaling and spacing is supported, and character rounding can be applied to any font.
+
+The VDU interface is implemented natively on the Pi (in C), so drawing to the Pi framebuffer is faster than drawing to the BBC host's main display. Much much faster!
+
+A small amount of Co-processor specific software is required to implemented an OSWRCH redirector. This is currenly provided for the 6502 and Native ARM Co Processors. In addition, from the Native ARM Co Processor it's possible to bypass the VDU interface and directly access the frame buffer memory.
 
 ## User Guide
 
