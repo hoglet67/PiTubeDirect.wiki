@@ -5,6 +5,46 @@ The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI interface to 
 
 ## User Guide
 
+### Enabling the framebuffer feature
+
+PiTubeDirect disables the framebuffer feature by default.
+
+To enable it, edit cmdline.txt set vdu=1:
+```
+copro=0 copro1_speed=3 copro3_speed=4 tube_delay=0 elk_mode=0 vdu=1
+```
+
+Connect a HDMI cable up to the Pi, and power up the system.
+
+You should see the following screen:
+
+TODO: Add screen shot
+
+### Using the framebuffer from one of the 6502 Co Processors
+
+O
+n t
+
+The frame buffers is available to any of the 6502 Co Processors: (Co Pros 0..3, 15-16, 24)
+
+From the Co Processor, the VDU driver  can be accessed directly through the following registers:
+- &FEF1 - returns the X location of the edit cursor in characters (read only)
+- &FEF2 - returns the Y location of the edit cursor in characters (read only)
+- &FEF3 - returns the character at the edit cursor (read only)
+- &FEF8 - sends a character to the VDU driver (write only)
+
+
+
+
+The primary interface to the frame buffer is a VDU interface, through a VDU FIFO at address 
+
+From the Co Processor, the 
+
+
+
+
+A minimal OSWRCH driv
+
 
 
 ## Reference Guide
