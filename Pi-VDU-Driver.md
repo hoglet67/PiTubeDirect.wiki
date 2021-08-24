@@ -1,16 +1,28 @@
-## Introduction
+## Overview
 
 The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI framebuffer to provide a second display for the system with far superior graphics performance and capabilities than the BBC's main display.
 
-A VDU interface is provided to the Pi framebuffer, so that programs running on a Co Processor can access the display in the same way they would access the BBC hosts's main display, bu sending VDU commands. This VDU interface is broadly equivalent to the VDU interface provided by the MOS 3.20, including all of Acorn Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.
+A VDU interface is provided to the Pi framebuffer, so that programs running on a Co Processor can access the second display in the same way they would access the BBC hosts's main display, by sending standard Acorn VDU commands. This VDU interface is broadly equivalent to the VDU interface provided by Acorn in MOS 3.20 on the Master, and includes all of the Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.
 
-Multiple screen modes are supported, including the standard BBC text/graphics modes (MODE 0..6), MODE 7 (teletext), RISCOS screen modes (8..53) and some PiTubeDirect specific modes. Resolutions of upto 1280x1024 are possible with 8, 16 and 24 bits/pixel. The screen mode can be selected using VDU 22,N (or by using the BASIC MODE command). User defined screen modes can be created using VDU 23,22.
+Multiple screen modes are supported, including the standard BBC text/graphics modes (MODE 0..6), MODE 7 (teletext), all RISCOS screen modes (8..53) and some PiTubeDirect specific modes (64..69). Resolutions of upto 1280x1024 are possible with 8, 16 and 32 bits/pixel. The screen mode can be selected using VDU 22,N (or by using the BASIC MODE command). User defined screen modes can be created using VDU 23,22.
 
-Multiple text fonts are supported, including the standard 8x8 BBC font, the full set of teletext fonts (SAA5050..SAA5057) and 32 additional fonts of various sizes from 6x8 to 8x14). It's even possible to use the Acorn Atom's 6847 font. Font scaling and spacing is supported, and character rounding can be applied to any font.
+In 8 bits/pixel screen modes the framebuffer contains 8-bit logical colour values.
+
+In 16 bits/pixel screen modes the framebuffer contains 16-bit physical RGB565 values.
+
+In 32 bits/pixel screen modes the framebuffer contains 32-bit phsical ARGB values.
+
+In all cases, the VDU interface operates in terms of 8-bit logical colours, and the mapping between logic colours and physical colours is managed using VDU 19.
+
+In the 8 bits/pixel modes VDU 19 manipulates the Pi GPU's hardware palette. This allows the colour of existing objects to be refined, in the same manner as the Beeb's own palette allows.
+
+In the 16 bits/pixel and 32 bits/pixel modes, there is no hardware palette (because it would be excessively large). Instead, VDU 19 operates on a 256 entry software table that maintains the current mapping between logical and physical colours. Making changes to this table does not affect objects already drawn on the screen.
+
+Multiple text fonts are supported, including the standard 8x8 BBC font, the full set of teletext fonts (SAA5050..SAA5057) and 32 additional fonts of various sizes (from 6x8 to 8x14). It's even possible to use the Acorn Atom's 6847 font. Font scaling and spacing are supported, and character rounding can be applied to any font.
 
 The VDU interface is implemented natively on the Pi (in C), so drawing to the Pi framebuffer is faster than drawing to the BBC host's main display. Much much faster!
 
-A small amount of Co-processor specific software is required to implemented an OSWRCH redirector. This is currenly provided for the 6502 and Native ARM Co Processors. In addition, from the Native ARM Co Processor it's possible to bypass the VDU interface and directly access the framebuffer memory.
+A small amount of Co-processor specific software is required to implemented an OSWRCH redirector, to make using the second display transparent. This redirectory is currenly provided for the 6502 and Native ARM Co Processors. In addition, from the Native ARM Co Processor it's possible to bypass the VDU interface and directly access the framebuffer memory.
 
 ## User Guide
 
@@ -20,13 +32,12 @@ PiTubeDirect disables the Pi framebuffer by default.
 
 To enable it, edit cmdline.txt set vdu=1:
 ```
-copro=0 copro1_speed=3 copro3_speed=4 tube_delay=0 elk_mode=0 vdu=1
+copro=24 copro1_speed=3 copro3_speed=4 tube_delay=0 elk_mode=0 vdu=1
 ```
 
 Connect a HDMI cable/monitor up to the Pi and power up the system.
 
 You should see the following screen:
-
 [[vdu/vdu1.png]]
 
 ### Using the framebuffer from the Native ARM Co Processor
@@ -42,25 +53,25 @@ The *PIVDU command takes a single argument which works as follows:
 * *PIVDU 3 - send VDU output to both the Host and Pi framebuffer
 
 The PIVDU command affects the operation of the following system calls:
-* SWI_OS_WriteC
-* SWI_OS_WriteS
-* SWI_OS_Write0
-* SWI_OS_NewLine
-* SWI_OS_Plot
-* SWI_OS_WriteN
-* SWI_OS_Byte A=&09 - Set the flash mark time
-* SWI_OS_Byte A=&0A - Set the flash space time
-* SWI_OS_Byte A=&13 - Wait for VSYNC
-* SWI_OS_Byte A=&86 - Read the text cursor position
-* SWI_OS_Byte A=&87 - Read the character under the text cursor
-* SWI_OS_ReadLine
-* SWI_OS_ScreenMode
-* SWI_OS_ReadModeVariable
-* SWI_OS_ReadVduVariables
+* OS_WriteC
+* OS_WriteS
+* OS_Write0
+* OS_NewLine
+* OS_Plot
+* OS_WriteN
+* OS_Byte R0=&09 - Set the flash mark time
+* OS_Byte R0=&0A - Set the flash space time
+* OS_Byte R0=&13 - Wait for VSYNC
+* OS_Byte R0=&86 - Read the text cursor position
+* OS_Byte R0=&87 - Read the character under the text cursor
+* OS_ReadLine
+* OS_ScreenMode
+* OS_ReadModeVariable
+* OS_ReadVduVariables
 
 To directly access the framebuffer, the address of the framebuffer needs to be obtained by calling SYS OS_ReadVduVariables (&31), and reading the SCREENSTART (&94) variable. This returns the 32-bit base address of the screen.
 
-Here is an ARM BASUC example that reads the screen size (variables &0B and &0C), the screen base address (variable &94) and the screen size (&95):
+Here is an ARM BASIC example that reads the screen size (variables &0B and &0C), the screen base address (variable &94) and the screen size (&95):
 ```
 >LIST
 10 DIM inblock% 32, outblock% 32
@@ -84,6 +95,18 @@ Here is an ARM BASUC example that reads the screen size (variables &0B and &0C),
 The resolution of the screen is 640x512 pixels, the current base address is &1F95B000, and the size is &50000 bytes (320KB).
 
 Note: The Native ARM Co Processor does not currently implement OS_SWINumberFromString, so it's necessary to specify the numeric form of SYS OS_ReadVduVariable, which is &31.
+
+From ARM BASIC, it's also possible to read VDU variables directly using the VDU function:
+```
+>PRINT ~VDU &0B
+       27F
+>PRINT ~VDU &0C
+       1FF
+>PRINT ~VDU &94
+  1F95B000
+>PRINT ~VDU &96
+     50000
+```
 
 ### Using the framebuffer from one of the 6502 Co Processors
 
@@ -427,4 +450,23 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
 
 * Fill arc/segment is buggy:
    * it sometimes misses bits of a very thin shapes
+
+* The following graphics related SWIs are not yet implemented:
+   * OS_ChangedBox
+   * OS_CheckModeValid
+   * OS_ClaimScreenMemory
+   * OS_Confirm
+   * OS_Mouse
+   * OS_Pointer
+   * OS_PrettyPrint
+   * OS_PrintChar
+   * OS_ReadPalette
+   * OS_ReadPoint (is always passed back to the host)
+   * OS_RemoveCursors
+   * OS_RestoreCursors
+   * OS_SetColour
+   * OS_SetECFOrigin
+   * OS_SpriteOp
+   * OS_SWINumberToString
+   * OS_SWINumberFromString
 
