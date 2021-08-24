@@ -27,7 +27,7 @@ In 8 bits/pixel screen modes the framebuffer contains 8-bit logical colour value
 
 In 16 bits/pixel screen modes the framebuffer contains 16-bit physical RGB565 values.
 
-In 32 bits/pixel screen modes the framebuffer contains 32-bit phsical ARGB values.
+In 32 bits/pixel screen modes the framebuffer contains 32-bit physical ARGB values.
 
 In all cases, the VDU interface operates in terms of 8-bit logical colours, and the mapping between logic colours and physical colours is managed using VDU 19.
 
