@@ -1,6 +1,6 @@
-## Contents:
+## Contents
 
-[[#overview]]
+* [Overview](#overview)
 
 ## Overview
 
