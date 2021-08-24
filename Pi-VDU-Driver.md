@@ -2,9 +2,19 @@
 
 The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI interface to be used to provide a second display for the system. A VDU driver is provided that is broadly equivalent to the VDU driver provided by the Master itself, including most the Acorn Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.Because this VDU driver is implemented natively on the Pi (in C), very much faster than drawing on the  BBC host display.
 
-## Features
+
+## User Guide
+
+
+
+## Reference Guide
 
 ### VDU codes
+
+The VDU interface provides access to all of the framebuffer features.
+
+For a complete list of VDU codes, see:
+http://beebwiki.mdfs.net/VDU
 
 The following VDU codes are supported:
 * 0 -  Does nothing
@@ -31,15 +41,14 @@ The following VDU codes are supported:
    * 23,17,1 - sets tint for text background colour
    * 23,17,2 - sets tint for graphics foreground colour
    * 23,17,3 - sets tint for graphics background colour
-   * 23,17,7,flags,xsize;ysize;0,0 - sets character size and spacing
 * 23,19 - Select font and set font metrics
-   * 23,19,0,<font number>,0,0,0,0,0,0
-   * 23,19,0,<font number>,<h scale>,<v_scale>,<h_spacing>,<v_spacing>,<rounding>,0
-   * 23,19,1,<h scale>,<v scale>,0,0,0,0,0
-   * 23,19,2,<h spacing>,<v spacing>,0,0,0,0,0
-   * 23,19,3,<rounding>
+   * 23,19,0,font_number,0,0,0,0,0,0
+   * 23,19,0,font_number,h_scale,v_scale,h_spacing,v_spacing,rounding,0
+   * 23,19,1,h_scale,v_scale,0,0,0,0,0
+   * 23,19,2,h_spacing,v_spacing,0,0,0,0,0
+   * 23,19,3,rounding
    * 23,19,"FONTNAME" (max of 8 characters, with 0 terminator if less than 8)
-   * 23,19,128,<num>,0,0,0,0,0,0 (print the name of the font with number n)
+   * 23,19,128,font_number,0,0,0,0,0,0 (print the name of the font)
 * 23,22 - Select user defined screen mode
    * 23,22,xpixels;ypixels;xchars,ychars,colours,flags
 * 23,27 - Sprite operations
@@ -47,16 +56,22 @@ The following VDU codes are supported:
    * 23,27,1,N,0,0,0,0,0,0 - define sprite
 * 23,32..255 - Define character
 * 24 - Define graphics window
-* 25 - PLOT mode,x,y   
+* 25 - PLOT mode,x,y (see plot codes below)
 * 26 - Restore default windows
-* 27 - Escape next character
+* 27 - Treat next character as a normal (non-control) character, execept for:
+   * 27,136 - Move edit cursor left
+   * 27,137 - Move edit cursor right
+   * 27,138 - Move edit cursor down
+   * 27,139 - Move edit cursor up
 * 28 - Define text window
 * 29 - Define graphics origin
 * 30 - Home text cursor to top left
 * 31 - Move text cursor to x,y
+* 32-126 - Plot character at the currently active cursor 
 * 127 - Delete character to left of cursor
+* 128-255 - Plot character at the currently active cursor 
 
-The following VDU codes are ignored:
+The following VDU codes are not yet implemented and are ignored:
 * 1 -  Send next character to printer only (do nothing)
 * 2 -  Enable printer
 * 3 -  Disable printer
@@ -64,7 +79,48 @@ The following VDU codes are ignored:
 * 14 - Page mode on
 * 15 - Page mode off
 * 21 - Disable VDU drivers or delete current line
-* 23 - All other flavours of 
+* 23 - All other flavours of VDU 23 other than the ones listed above
+
+### Plot codes
+
+The Acorn VDU interface provides access to a wide range of drawing primtives through VDU 25. 
+
+In BBC BASIC:
+* MOVE x,y is equivalent to VDU 25,4,x;y;
+* DRAW x,y is equivalent to VDU 25,5,x;y;
+* PLOT k,x,y is equivalent to VDU 25,k,x;y;
+ 
+For a complete list of the VDU 25 plot codes, see:
+http://beebwiki.mdfs.net/VDU_25
+
+The following plot codes are supported by the PiTubeDirect VDU driver:
+* 0-7     - Plot solid line (both endpoints included)
+* 8-15    - Plot solid line (final endpoint omitted)
+* 16-23   - Plot dotted line (both endpoints included)
+* 24-31   - Plot dotted line (final endpoint omitted)
+* 32-39   - Plot solid line (initial endpoint omitted)
+* 40-47   - Plot solid line (final endpoint omitted)
+* 48-55   - Plot dotted line (initial endpoint omitted)
+* 56-63   - Plot dotted line (final endpoint omitted)
+* 64-71   - Plot point
+* 72-79   - Horizontal line fill (left and right) to non-background
+* 80-87   - Fill a triangle
+* 88-95   - Horizontal line fill (right only) to background
+* 96-103  - Fill a rectangle
+* 104-111 - Horizontal line fill (left and right) to foreground
+* 112-119 - Fill a parallelogram
+* 120-127 - Horizontal line fill (right only) to non-foreground
+* 128-135 - Flood fill to non-background
+* 136-143 - Flood fill to foreground
+* 144-151 - Draw a circle outline
+* 152-159 - Fill a circle
+* 160-167 - Plot a circular arc
+* 168-175 - Plot a filled chord segment
+* 176-183 - Plot a filled sector
+* 184-191 - Move/Copy rectangle
+* 192-199 - Plot ellipse outline
+* 200-207 - Plot solid ellipse
+* 232-239 - Draw Sprite
 
 ### Screen Modes
 
@@ -126,29 +182,46 @@ The following screen modes are supported:
    * THNSERIF (8x14)
 * Acorn Atom 6847 font
 * Advanced font capabilities:
-   * font scaling supported, so an font can be scaled by an integer amount (which can be different in X and Y)
-   * font spacing supported, so additional spacing can be added
+   * font selection by name or number using VDU 23,19
+   * font scaling and spacing useing VDU 23,17
+   * font scaling allows a font to be scaled by an integer amount (which can be different in X and Y)
+   * font spacing allows additional padding between characters
    * character rounding can be applied to any font
    * multiple fonts can be used on the screen at the same time
 
-### VDU Commands
+## Known issues
 
+* Disabling the VDU drivers is not implemented:
+   * VDU 6 - Enable VDU driver
+   * VDU 21 - Disable VDU driver
 
+* Page mode is not implemented:
+   * VDU 14 - Enable page mode
+   * VDU 15 - Disable page mode
 
- Multiple screen modes are supported, including MODE 0..7, and the majority of RISC
+* Cursor direction control is not implemented:
+   * VDU 23,16
 
+* Chararacter size and spacing is implemented in a non-standard way:
+   * it uses VDU 23,19 rather than VDU 23,17,7
 
-it is much faster that drawing to the 
+* Plot codes 208-215 (font plotting) are not implemented
 
+* Plot codes 184-191 (copy/move/swap block) is incomplete, only the block copy (185/189) is implemented and cliping is incomplete
 
+* Dotted line patterns are not implemented:
+   * VDU 23,6 (Set dotted line pattern)
 
-implements the majority of the Acorn VDU interface, 
+* Fill patterns are not implemented:
+   * VDU 23,2-5 (Define ECF pattern N)
+   * VDU 23,11 (Default ECF patterns)
+   * VDU 23,12-15 (Set simple ECF pattern N)
+   * VDU 23,17,4 (Select colour patterns) is not implemented
+   * VDU 23,17,5 (Set ECF origin) is not implemented
 
+* Draw arc is buggy:
+   * it doesn't currently handle screen modes with non-square pixels
+   * it sometimes omits the final points
 
-
-
-The firmware provices
-. The 
-
-
-## Enabli
+* Fill arc/segment is buggy:
+   * it sometimes misses bits of a very thin shapes
