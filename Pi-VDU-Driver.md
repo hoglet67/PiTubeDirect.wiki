@@ -6,6 +6,7 @@
    * [Using the framebuffer from the Native ARM Co Processor](#using-the-framebuffer-from-the-native-arm-co-processor)
    * [Using the framebuffer from one of the 6502 Co Processors](#using-the-framebuffer-from-one-of-the-6502-co-processors)
 * [Reference Guide](#reference-guide)
+   * [Graphics drawing from BBC BASIC](#graphics-drawing-from-bbc-basic)
    * [VDU codes](#vdu-codes)
    * [Plot codes](#plot-codes)
    * [Screen modes](#screen-modes)
@@ -126,29 +127,34 @@ From ARM BASIC, it's also possible to read VDU variables directly using the VDU 
 
 ### Using the framebuffer from one of the 6502 Co Processors
 
-The framebuffers is available to any of the 6502 Co Processors: (Co Pros 0..3, 15-16, 24)
+The framebuffer is also available to any of the 6502 Co Processors: (Co Pros 0..3, 15-16, 24)
 
-On the 6502 Co Processor, the only way to access the framebuffer is via a VDU interface (i.e. it's not possible to write directly to the framebuffer memory, as it's too large to fit into the limited 6502 address space).
+On the 6502 Co Processor, the only way to access the framebuffer is via the VDU interface. It's not possible to directly access the framebuffer memory, as it's typically too large to fit into the limited 6502 address space.
 
-The VDU interface can be accessed directly through the following parasite-side registers:
+The VDU interface can be accessed through the following parasite-side registers:
 - &FEF8 - send a character to the VDU FIFO (write only)
 - &FEF1 - return the X location of the edit cursor in characters (read only)
 - &FEF2 - return the Y location of the edit cursor in characters (read only)
 - &FEF3 - return the character at the edit cursor (read only)
 
-So, the following BBC Basic command will write a single "A" character to the framebuffer:
-- ?&FEF8=65
+Note, for various reasons, these registers must be accessed using absolute addressing. So ?&FEF8=65 from BASIC will have no effect. But LDA #65:STA &FEF8 from assembler will work, and will write a single "A" character to the framebuffer.
 
 To make using the framebuffer easier a small 6502 VDU driver is provided. This driver provides:
-- a host side OSWRCH redirector (which writes to the VDU FIFO at host address &FEF2/4)
-- a parasite side OSWRCH redirector (which writes to the VDI FIFO at parasite address &FEF8)
-- a parasite side OSWORD0 implemention that implements cursor editing
+- a host side OSWRCH redirector (which writes to the Pi VDU FIFO at host address &FEF2/4)
+- a parasite side OSWRCH redirector (which writes to the Pi VDU FIFO at parasite address &FEF8)
+- a parasite side OSWORD0 implemention that implements cursor editing on the Pi display
 
 To start the 6502 VDU driver:
 ```
 CALL &300
 ```
-You should now be able to use the Pi framebuffer as if it were the main display on the BBC.
+You can now use the Pi display as if it were the main display on the BBC.
+
+For example, you should be able to run the SPHERE benchmark by doing
+```
+>OLD
+>RUN
+```
 
 The source for the 6502 VDU driver is here:
 https://github.com/hoglet67/PiTubeDirect/blob/hognose-dev/tools/frame_buffer/osword.asm
@@ -165,18 +171,55 @@ oswrch:
     STA &FEE4
     RTS
 ```
-The host register at &FEE2 controls the function of the register at &FEE4. Setting &FEE2 to the value 3 makes the VDU FIFO visible at &FEE4.
+The host register at &FEE2 controls the function of the register at &FEE4. Setting &FEE2 to the value 3 makes the VDU FIFO visible at &FEE4. Any 6502 addressing mode can be used to access the host-side registers.
 
 ## Reference Guide
+
+### Graphics drawing from BBC BASIC
+
+In BBC BASIC II and Basic IV, several graphics related statements are available:
+* CLG - same as VDU 16
+* CLS - same as VDU 12
+* COLOUR c - same as VDU 17,c
+* DRAW x,y - same as VDU 25,5,x;y;
+* GCOL m,c - same as VDU 18,m,c
+* MODE m - same as VDU 22,m
+* MOVE x,y - same as VDU 25,4,x;y;
+* PLOT k,x,y - same as VDU 25,k,x;y;
+* TAB(x,y) - same as VDU 31,x,y
+
+In addition, there are three grapics related functions that can be used in expressions:
+* POINT(x,y) uses OSWORD &09 to read a pixel value
+* POS uses OSBYTE &86 to read the text cursor x location
+* VPOS uses OSBYTE &86 to read the text cursor y location
+
+In ARM BASIC, several more commands are available:
+* BY - a modifier that can be used in MOVE, DRAW, POINT and FILL
+* CIRCLE [FILL] centre_x,centre_y,radius - draw/fill a circle
+* ELLIPSE [FILL] centre_x,centre_y,semi-major,semi-minor[,rotation] - draw/fill a circle
+* FILL [BY] x,y - flood fill a region 
+* LINE x1,y1,x2,y2 - draw a line - same as VDU 25,4,x1;y1;25,5,x2;y2;
+* OFF - turn off the text cursor - same as VDU 23,1,0|
+* ON - turn on the text cursor - same as VDU 23,1,1|
+* ORIGIN x,y - set the graphics origin - same as VDU 29,x;y;
+* POINT x,y - plot a single point - same as VDU 25,69,x;y;
+* RECTANGLE [FILL] x, y, width[,height]
+* TINT
+
+and some additional functions:
+* MODE returns the current screen mode
+* VDU n returns the current value of a VDU or MODE variable
+
+For more information on the ARM BASIC graphics command, see the original [Archimedes BBC Basic Guide](https://www.4corn.co.uk/archive/docs/Archimedes%20400%20Series%20BBC%20BASIC%20Guide-opt.pdf#page=352)
 
 ### VDU codes
 
 The VDU interface provides access to all of the framebuffer features.
 
-For a complete list of VDU codes, see:
+For a complete list of Acorn VDU codes, see:
 http://beebwiki.mdfs.net/VDU
 
-The following VDU codes are supported:
+The following VDU codes are currently supported:
 * 0 -  Does nothing
 * 4 -  Write text at text cursor
 * 5 -  Write text at graphics cursor
@@ -244,11 +287,6 @@ The following VDU codes are not yet implemented and are ignored:
 ### Plot codes
 
 The Acorn VDU interface provides access to a wide range of drawing primtives through VDU 25. 
-
-In BBC BASIC:
-* MOVE x,y is equivalent to VDU 25,4,x;y;
-* DRAW x,y is equivalent to VDU 25,5,x;y;
-* PLOT k,x,y is equivalent to VDU 25,k,x;y;
  
 For a complete list of the VDU 25 plot codes, see:
 http://beebwiki.mdfs.net/VDU_25
@@ -485,4 +523,8 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * OS_SpriteOp
    * OS_SWINumberToString
    * OS_SWINumberFromString
+
+* The 6502 VDU driver doesn't currently support the POS, VPOS and POINT functions. The values returned will be for the host display, not the Pi display.
+
+* The ARM VDU driver doesn't currently support the POINT function, and the values returned will be for the host display, not the Pi display. The POS, VPOS, MODE and VDU functions are correctly implemented.
 
