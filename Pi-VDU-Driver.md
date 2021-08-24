@@ -5,9 +5,9 @@ The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI interface to 
 
 ## User Guide
 
-### Enabling the framebuffer feature
+### Enabling the framebuffe
 
-PiTubeDirect disables the framebuffer feature by default.
+PiTubeDirect disables the framebuffer by default.
 
 To enable it, edit cmdline.txt set vdu=1:
 ```
@@ -22,29 +22,32 @@ TODO: Add screen shot
 
 ### Using the framebuffer from one of the 6502 Co Processors
 
-O
-n t
+The framebuffers is available to any of the 6502 Co Processors: (Co Pros 0..3, 15-16, 24)
 
-The frame buffers is available to any of the 6502 Co Processors: (Co Pros 0..3, 15-16, 24)
+On the 6502 Co Processor, the only way to access the frame buffer is via a VDU interface (i.e. it's not possible to write directly to the frame buffer memory, as it's too large to fit into the limited 6502 address space).
 
-From the Co Processor, the VDU driver  can be accessed directly through the following registers:
-- &FEF1 - returns the X location of the edit cursor in characters (read only)
-- &FEF2 - returns the Y location of the edit cursor in characters (read only)
-- &FEF3 - returns the character at the edit cursor (read only)
-- &FEF8 - sends a character to the VDU driver (write only)
+The VDU interface can be accessed directly through the following registers:
+- &FEF8 - send a character to the VDU FIFO (write only)
+- &FEF1 - return the X location of the edit cursor in characters (read only)
+- &FEF2 - return the Y location of the edit cursor in characters (read only)
+- &FEF3 - return the character at the edit cursor (read only)
 
+So, the following BBC Basic command will write a single "A" character to the framebuffer:
+- ?&FEF8=65
 
+To make using the framebuffer easier a small 6502 VDU driver is provided. This driver provides:
+- a host side OSWRCH redirector (which writes to the VDU FIFO at host address &FEF2/4)
+- a parasite side OSWRCH redirector (which writes to the VDI FIFO at parasite address &FEF8)
+- a parasite side OSWORD0 implemention that implements cursor editing
 
+To start the 6502 VDU driver:
+```
+CALL &F700
+```
+You should now be able to use the Pi framebuffer as if it were the main display on the BBC.
 
-The primary interface to the frame buffer is a VDU interface, through a VDU FIFO at address 
-
-From the Co Processor, the 
-
-
-
-
-A minimal OSWRCH driv
-
+The source for the 6502 VDU driver is here:
+https://github.com/hoglet67/PiTubeDirect/blob/hognose-dev/tools/frame_buffer/osword.asm
 
 
 ## Reference Guide
