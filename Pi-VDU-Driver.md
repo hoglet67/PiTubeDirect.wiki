@@ -1,11 +1,16 @@
 ## Introduction
 
-The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI interface to be used to provide a second display for the system. A VDU driver is provided that is broadly equivalent to the VDU driver provided by the Master itself, including most the Acorn Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.Because this VDU driver is implemented natively on the Pi (in C), very much faster than drawing on the  BBC host display.
+The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI framebuffer to be used to provide a second display for the system, with far superior graphics capabilities to that of the BBC's main display. Resolutions of upto 1280x1024 are supported, with 8, 16 and 24 bits/pixel.
 
+A VDU interface is provided to the framebuffer, so that programs running on the Co Processor can access the display in the same way they would access the BBC hosts's main display. This VDU interface is broadly equivalent to the VDU interface provided by the MOS 3.20, including all of Acorn Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.
+
+The VDU interface is implemented natively on the Pi (in C), so drawing to the Pi framebuffer is very much faster than drawing to the BBC host's main display.
+
+A small amount of Co-processor specific software is required to implemented an OSWRCH redirectory. This is currenly provided for the 6502 and Native ARM Co Processors.
 
 ## User Guide
 
-### Enabling the framebuffe
+### Enabling the framebuffer
 
 PiTubeDirect disables the framebuffer by default.
 
@@ -42,13 +47,45 @@ To make using the framebuffer easier a small 6502 VDU driver is provided. This d
 
 To start the 6502 VDU driver:
 ```
-CALL &F700
+CALL &300
 ```
 You should now be able to use the Pi framebuffer as if it were the main display on the BBC.
 
 The source for the 6502 VDU driver is here:
 https://github.com/hoglet67/PiTubeDirect/blob/hognose-dev/tools/frame_buffer/osword.asm
 
+It occupies addresses &300-&3FF, which are rarely used by software on the 6502 Co Processor.
+
+### Using the framebuffer from the Native ARM Co Processor
+
+From the Native ARM Co Processor, there are two ways to access the Pi Framebuffer
+1. By enabling a custom VDU driver, using the *PIVDU command
+2. By writing code that directly accesses the frame buffer memory
+
+The PIVDU command takes a single argument which works as follows:
+* *PIVDU 0 - disable all VDU output
+* *PIVDU 1 - send VDU output to the Host framebuffer only
+* *PIVDU 2 - send VDU output to the Pi framebuffer only
+* *PIVDU 3 - send VDU output to both the Host and Pi framebuffer
+
+The PIVDU command affects the operation of the following system calls:
+* SWI_OS_WriteC
+* SWI_OS_WriteS
+* SWI_OS_Write0
+* SWI_OS_NewLine
+* SWI_OS_Plot
+* SWI_OS_WriteN
+* SWI_OS_Byte A=&09 - Set the flash mark time
+* SWI_OS_Byte A=&0A - Set the flash space time
+* SWI_OS_Byte A=&13 - Wait for VSYNC
+* SWI_OS_Byte A=&86 - Read the text cursor position
+* SWI_OS_Byte A=&87 - Read the character under the text cursor
+* SWI_OS_ReadLine
+* SWI_OS_ScreenMode
+* SWI_OS_ReadModeVariable
+* SWI_OS_ReadVduVariables
+
+To directly access the frame buffer, the address of the frame buffer needs to be obtained by calling SWI_OS_ReadVduVariables, and reading the V_SCREENSTART (&94) variable. This returns the 32-bit base address of the screen.
 
 ## Reference Guide
 
@@ -232,6 +269,87 @@ The following screen modes are supported:
    * character rounding can be applied to any font
    * multiple fonts can be used on the screen at the same time
 
+## MODE variables
+
+The following MODE variables can be read from the Native ARM Co Processor using OS_ReadModeVariables:
+* &00 (M_MODEFLAGS)  Assorted flags
+* &01 (M_SCRRCOL)    Number of text columns -1
+* &02 (M_SCRBROW)    Number of text rows -1
+* &03 (M_NCOLOUR)    Maximum logical colour
+* &04 (M_XEIGFACTOR) Conversion factor between OS units and pixels
+* &05 (M_YEIGFACTOR) Conversion factor between OS units and pixels
+* &06 (M_LINELENGTH) Number of bytes per pixel row
+* &07 (M_SCREENSIZE) Number of bytes for entire screen display
+* &08 (M_YSHIFTSIZE) Deprecated. Do not use
+* &09 (M_LOG2BPP)    Log base 2 of bits per pixel
+* &0A (M_LOG2BPC)    Log base 2 of bytes per character
+* &0B (M_XWINDLIMIT) Number of x pixels on screen -1
+* &0C (M_YWINDLIMIT) Number of y pixels on screen -1
+
+For more information see:
+https://www.riscosopen.org/wiki/documentation/show/Mode%20Variable%20Numbers
+
+### VDU Variables
+
+The following VDU variables can be read from the Native ARM Co Processor using OS_ReadVDUVariables:
+* &81  (V_GWBROW)          Graphics Window – Bottom Row  (ic)
+* &82  (V_GWRCOL)          Graphics Window – Righthand Column  (ic)
+* &83  (V_GWTROW)          Graphics Window – Top Row (ic)
+* &84  (V_TWLCOL)          Text Window – Lefthand Column
+* &85  (V_TWBROW)          Text Window – Bottom Row
+* &86  (V_TWRCOL)          Text Window – Righthand Column
+* &87  (V_TWTROW)          Text Window – Top Row
+* &88  (V_ORGX)            X coord of graphics Origin  (ec)
+* &89  (V_ORGY)            Y coord of graphics Origin  (ec)
+* &8A  (V_GCSX)            Graphics Cursor X coord (ec)
+* &8B  (V_GCSY)            Graphics Cursor Y coord (ec)
+* &8C  (V_OLDERCSX)        Oldest gr. Cursor X coord (ic)
+* &8D  (V_OLDERCSY)        Oldest gr. Cursor Y coord (ic)
+* &8E  (V_OLDCSX)          Previous gr. Cursor X coord (ic)
+* &8F  (V_OLDCSY)          Previous gr. Cursor Y coord (ic)
+* &90  (V_GCSIX)           Graphics Cursor X coord (ic)
+* &91  (V_GCSIY)           Graphics Cursor Y coord (ic)
+* &92  (V_NEWPTX)          New point X coord (ic)
+* &93  (V_NEWPTY)          New point Y coord (ic)
+* &94  (V_SCREENSTART)     As used by VDU drivers
+* &95  (V_DISPLAYSTART)    As used by display hardware
+* &96  (V_TOTALSCREENSIZE) Memory allocated to screen
+* &97  (V_GPLFMD)          GCOL action for foreground col
+* &98  (V_GPLBMD)          GCOL action for background col
+* &99  (V_GFCOL)           Graphics foreground col
+* &9A  (V_GBCOL)           Graphics background col
+* &9B  (V_TFORECOL)        Text foreground col
+* &9C  (V_TBACKCOL)        Text background col
+* &9D  (V_GFTINT)          Graphics foreground tint
+* &9E  (V_GBTINT)          Graphics background tint
+* &9F  (V_TFTINT)          Text foreground tint
+* &A0  (V_TBTINT)          Text background tint
+* &A1  (V_MAXMODE)         Highest built-in numbered mode known to kernel
+* &A2  (V_GCHARSIZEX)      X size of VDU5 chars (pixels)
+* &A3  (V_GCHARSIZEY)      Y size of VDU5 chars (pixels)
+* &A4  (V_GCHARSPACEX)     X spacing of VDU5 chars (pixels)
+* &A5  (V_GCHARSPACEY)     Y spacing of VDU5 chars (pixels)
+* &A7  (V_TCHARSIZEX)      X size of VDU4 chars (pixels)
+* &A8  (V_TCHARSIZEY)      Y size of VDU4 chars (pixels)
+* &A9  (V_TCHARSPACEX)     X spacing of VDU4 chars (pixels)
+* &AA  (V_TCHARSPACEY)     Y spacing of VDU4 chars (pixels)
+* &AE  (V_LEFT)            border size1
+* &AF  (V_BOTTOM)          border size1
+* &B0  (V_RIGHT)           border size1
+* &B1  (V_TOP)             border size1
+* &100 (V_WINDOWWIDTH)     Width of text window in chars
+* &101 (V_WINDOWHEIGHT)    Height of text window in chars
+
+The following VDU variables are not implemented:
+* &A6  (V_HLINEADDR)       Address of horizontal line-draw routine
+* &AB  (V_GCOLORAEORADDR)  Addr of colour blocks for current GCOLs
+* &AC  (V_VIDCCLOCKSPEED)  VIDC clock speed in kHz3
+* &C0  (V_CURRENT)         GraphicsV driver number2
+
+
+For more information see:
+https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
+
 ## Known issues
 
 * Disabling the VDU drivers is not implemented:
@@ -268,3 +386,4 @@ The following screen modes are supported:
 
 * Fill arc/segment is buggy:
    * it sometimes misses bits of a very thin shapes
+
