@@ -10,6 +10,8 @@
 
 [[Development Diary]]
 
+[[Pi VDU Driver]]
+
 Hardware
 * [[Supported Pi Models]]
 * [[GPIO Pinouts]]
@@ -26,3 +28,4 @@ Software
 
 Implementation Notes
 * [[Implementing a New Co Processor]]
+
