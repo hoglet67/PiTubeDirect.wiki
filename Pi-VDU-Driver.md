@@ -58,7 +58,30 @@ The PIVDU command affects the operation of the following system calls:
 * SWI_OS_ReadModeVariable
 * SWI_OS_ReadVduVariables
 
-To directly access the framebuffer, the address of the framebuffer needs to be obtained by calling SWI_OS_ReadVduVariables, and reading the V_SCREENSTART (&94) variable. This returns the 32-bit base address of the screen.
+To directly access the framebuffer, the address of the framebuffer needs to be obtained by calling SYS OS_ReadVduVariables (&31), and reading the SCREENSTART (&94) variable. This returns the 32-bit base address of the screen.
+
+Here is an ARM BASUC example that reads the screen size (variables &0B and &0C), the screen base address (variable &94) and the screen size (&95):
+```
+>LIST
+10 DIM inblock% 32, outblock% 32
+20 inblock%!0=&0B 
+30 inblock%!4=&0C
+40 inblock%!8=&94
+50 inblock%!12=&96
+60 inblock%!16=-1
+70 SYS &31,inblock%,outblock%
+80 I%=0
+90 REPEAT
+100 PRINT ~I%!inblock%;"=";~I%!outblock%
+110 I%=I%+4
+120 UNTIL I%!inblock%=-1
+>RUN
+         B=27F
+         C=1FF
+        94=1F95B000
+        96=50000
+```
+Note: The Native ARM Co Processor does not currently implement OS_SWINumberFromString, so it's necessary to specify the numeric form of SYS OS_ReadVduVariable, which is &31.
 
 ### Using the framebuffer from one of the 6502 Co Processors
 
