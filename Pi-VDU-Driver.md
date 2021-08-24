@@ -127,7 +127,7 @@ From ARM BASIC, it's also possible to read VDU variables directly using the VDU 
 
 ### Using the framebuffer from one of the 6502 Co Processors
 
-The framebuffer is also available to any of the 6502 Co Processors: (Co Pros 0..3, 15-16, 24)
+The framebuffer is also available to any of the 6502 Co Processors: (Co Pros 0..3, 16-17, 24)
 
 On the 6502 Co Processor, the only way to access the framebuffer is via the VDU interface. It's not possible to directly access the framebuffer memory, as it's typically too large to fit into the limited 6502 address space.
 
