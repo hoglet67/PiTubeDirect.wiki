@@ -81,6 +81,8 @@ Here is an ARM BASUC example that reads the screen size (variables &0B and &0C),
         94=1F95B000
         96=50000
 ```
+The resolution of the screen is 640x512 pixels, the current base address is &1F95B000, and the size is &50000 bytes (320KB).
+
 Note: The Native ARM Co Processor does not currently implement OS_SWINumberFromString, so it's necessary to specify the numeric form of SYS OS_ReadVduVariable, which is &31.
 
 ### Using the framebuffer from one of the 6502 Co Processors
