@@ -2,7 +2,7 @@
 
 * [Overview](#overview)
 * [User Guide](#user-guide)
-   * [Enabling the Pi framebuffer](enabling-the-pi-framebuffer)
+   * [Enabling the Pi framebuffer](#enabling-the-pi-framebuffer)
    * [Using the framebuffer from the Native ARM Co Processor](#using-the-framebuffer-from-the-native-arm-co-processor)
    * [Using the framebuffer from one of the 6502 Co Processors](#using-the-framebuffer-from-one-of-the-6502-co-processors)
 * [Reference Guide](#reference-guide)
