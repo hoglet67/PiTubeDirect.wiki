@@ -1,41 +1,73 @@
 ## Introduction
 
-The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI framebuffer to be used to provide a second display for the system, with far superior graphics capabilities to that of the BBC's main display.
+The Hognose release of PiTubeDirect allows the Raspberry Pi's HDMI framebuffer to provide a second display for the system with far superior graphics performance and capabilities than the BBC's main display.
 
-A VDU interface is provided to the framebuffer, so that programs running on the Co Processor can access the display in the same way they would access the BBC hosts's main display. This VDU interface is broadly equivalent to the VDU interface provided by the MOS 3.20, including all of Acorn Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.
+A VDU interface is provided to the Pi framebuffer, so that programs running on a Co Processor can access the display in the same way they would access the BBC hosts's main display, bu sending VDU commands. This VDU interface is broadly equivalent to the VDU interface provided by the MOS 3.20, including all of Acorn Graphics Extension (GXR) features such as circles, elipses, flood filling and sprites.
 
-Multiple screen modes are supported, including the standard BBC text/graphics modes (MODE 0..6), MODE 7 (teletext), RISCOS screen modes (8..53), and some PiTubeDirect specific modes. Resolutions of upto 1280x1024 are supported with 8, 16 and 24 bits/pixel. The screen mode can be selected using VDU 22,N (or by using the BASIC MODE command). User defined screen modes can be created using VDU 23,22.
+Multiple screen modes are supported, including the standard BBC text/graphics modes (MODE 0..6), MODE 7 (teletext), RISCOS screen modes (8..53) and some PiTubeDirect specific modes. Resolutions of upto 1280x1024 are possible with 8, 16 and 24 bits/pixel. The screen mode can be selected using VDU 22,N (or by using the BASIC MODE command). User defined screen modes can be created using VDU 23,22.
 
 Multiple text fonts are supported, including the standard 8x8 BBC font, the full set of teletext fonts (SAA5050..SAA5057) and 32 additional fonts of various sizes from 6x8 to 8x14). It's even possible to use the Acorn Atom's 6847 font. Font scaling and spacing is supported, and character rounding can be applied to any font.
 
 The VDU interface is implemented natively on the Pi (in C), so drawing to the Pi framebuffer is faster than drawing to the BBC host's main display. Much much faster!
 
-A small amount of Co-processor specific software is required to implemented an OSWRCH redirector. This is currenly provided for the 6502 and Native ARM Co Processors. In addition, from the Native ARM Co Processor it's possible to bypass the VDU interface and directly access the frame buffer memory.
+A small amount of Co-processor specific software is required to implemented an OSWRCH redirector. This is currenly provided for the 6502 and Native ARM Co Processors. In addition, from the Native ARM Co Processor it's possible to bypass the VDU interface and directly access the framebuffer memory.
 
 ## User Guide
 
-### Enabling the framebuffer
+### Enabling the Pi framebuffer
 
-PiTubeDirect disables the framebuffer by default.
+PiTubeDirect disables the Pi framebuffer by default.
 
 To enable it, edit cmdline.txt set vdu=1:
 ```
 copro=0 copro1_speed=3 copro3_speed=4 tube_delay=0 elk_mode=0 vdu=1
 ```
 
-Connect a HDMI cable up to the Pi, and power up the system.
+Connect a HDMI cable/monitor up to the Pi and power up the system.
 
 You should see the following screen:
 
 TODO: Add screen shot
 
+
+### Using the framebuffer from the Native ARM Co Processor
+
+There are two ways to access the Pi Framebuffer from the Native ARM Co Processor: 
+1. By enabling a custom VDU driver, using the *PIVDU command
+2. By writing code that directly accesses the framebuffer memory
+
+The *PIVDU command takes a single argument which works as follows:
+* *PIVDU 0 - disable all VDU output
+* *PIVDU 1 - send VDU output to the Host framebuffer only
+* *PIVDU 2 - send VDU output to the Pi framebuffer only
+* *PIVDU 3 - send VDU output to both the Host and Pi framebuffer
+
+The PIVDU command affects the operation of the following system calls:
+* SWI_OS_WriteC
+* SWI_OS_WriteS
+* SWI_OS_Write0
+* SWI_OS_NewLine
+* SWI_OS_Plot
+* SWI_OS_WriteN
+* SWI_OS_Byte A=&09 - Set the flash mark time
+* SWI_OS_Byte A=&0A - Set the flash space time
+* SWI_OS_Byte A=&13 - Wait for VSYNC
+* SWI_OS_Byte A=&86 - Read the text cursor position
+* SWI_OS_Byte A=&87 - Read the character under the text cursor
+* SWI_OS_ReadLine
+* SWI_OS_ScreenMode
+* SWI_OS_ReadModeVariable
+* SWI_OS_ReadVduVariables
+
+To directly access the framebuffer, the address of the framebuffer needs to be obtained by calling SWI_OS_ReadVduVariables, and reading the V_SCREENSTART (&94) variable. This returns the 32-bit base address of the screen.
+
 ### Using the framebuffer from one of the 6502 Co Processors
 
 The framebuffers is available to any of the 6502 Co Processors: (Co Pros 0..3, 15-16, 24)
 
-On the 6502 Co Processor, the only way to access the frame buffer is via a VDU interface (i.e. it's not possible to write directly to the frame buffer memory, as it's too large to fit into the limited 6502 address space).
+On the 6502 Co Processor, the only way to access the framebuffer is via a VDU interface (i.e. it's not possible to write directly to the framebuffer memory, as it's too large to fit into the limited 6502 address space).
 
-The VDU interface can be accessed directly through the following registers:
+The VDU interface can be accessed directly through the following parasite-side registers:
 - &FEF8 - send a character to the VDU FIFO (write only)
 - &FEF1 - return the X location of the edit cursor in characters (read only)
 - &FEF2 - return the Y location of the edit cursor in characters (read only)
@@ -60,36 +92,17 @@ https://github.com/hoglet67/PiTubeDirect/blob/hognose-dev/tools/frame_buffer/osw
 
 It occupies addresses &300-&3FF, which are rarely used by software on the 6502 Co Processor.
 
-### Using the framebuffer from the Native ARM Co Processor
-
-From the Native ARM Co Processor, there are two ways to access the Pi Framebuffer
-1. By enabling a custom VDU driver, using the *PIVDU command
-2. By writing code that directly accesses the frame buffer memory
-
-The PIVDU command takes a single argument which works as follows:
-* *PIVDU 0 - disable all VDU output
-* *PIVDU 1 - send VDU output to the Host framebuffer only
-* *PIVDU 2 - send VDU output to the Pi framebuffer only
-* *PIVDU 3 - send VDU output to both the Host and Pi framebuffer
-
-The PIVDU command affects the operation of the following system calls:
-* SWI_OS_WriteC
-* SWI_OS_WriteS
-* SWI_OS_Write0
-* SWI_OS_NewLine
-* SWI_OS_Plot
-* SWI_OS_WriteN
-* SWI_OS_Byte A=&09 - Set the flash mark time
-* SWI_OS_Byte A=&0A - Set the flash space time
-* SWI_OS_Byte A=&13 - Wait for VSYNC
-* SWI_OS_Byte A=&86 - Read the text cursor position
-* SWI_OS_Byte A=&87 - Read the character under the text cursor
-* SWI_OS_ReadLine
-* SWI_OS_ScreenMode
-* SWI_OS_ReadModeVariable
-* SWI_OS_ReadVduVariables
-
-To directly access the frame buffer, the address of the frame buffer needs to be obtained by calling SWI_OS_ReadVduVariables, and reading the V_SCREENSTART (&94) variable. This returns the 32-bit base address of the screen.
+The VDU interface can also be accessed from the host, as shown be the below example:
+```
+oswrch:
+    PHA
+    LDA #&03
+    STA &FEE2
+    PLA
+    STA &FEE4
+    RTS
+```
+The host register at &FEE2 controls the function of the register at &FEE4. Setting &FEE2 to the value 3 makes the VDU FIFO visible at &FEE4.
 
 ## Reference Guide
 
