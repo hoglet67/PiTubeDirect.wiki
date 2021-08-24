@@ -27,7 +27,7 @@ Connect a HDMI cable/monitor up to the Pi and power up the system.
 
 You should see the following screen:
 
-[[ images/vdu1.png ]]
+[[vdu/vdu1.png]]
 
 ### Using the framebuffer from the Native ARM Co Processor
 
