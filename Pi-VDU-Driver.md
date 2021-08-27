@@ -324,7 +324,7 @@ The following plot codes are supported by the PiTubeDirect VDU driver:
 
 The following screen modes are supported:
 * Screen modes 0..6 as per the original BBC micro
-* Screen mode 7 (teletext) which has been extensively tested using the latest test suites
+* Screen mode 7: 480x500 @ 8bpp (40x25 Teletext) which has been extensively tested using the latest test suites
 * Screen modes 8..53 as per RISC OS, see this [list of RISCOS Screen Modes](https://www.riscosopen.org/wiki/documentation/show/Screen%20Modes)
 * Screen mode 64: 640x512 @ 8bpp
 * Screen mode 65: 1280x1024 @ 8bpp
@@ -332,6 +332,8 @@ The following screen modes are supported:
 * Screen mode 67: 1280x1024 @ 16bpp
 * Screen mode 68: 640x512 @ 24bpp
 * Screen mode 69: 1280x1024 @ 24bpp
+* Screen mode 70: 720x500 @ 8bpp (60x25 Teletext)
+* Screen mode 71: 960x500 @ 8bpp (80x25 Teletext)
 * Further custom screen modes can be defined using VDU 23,22
 
 ### Fonts
