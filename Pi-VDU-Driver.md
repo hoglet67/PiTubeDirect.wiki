@@ -517,7 +517,6 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * OS_PrettyPrint
    * OS_PrintChar
    * OS_ReadPalette
-   * OS_ReadPoint (is always passed back to the host)
    * OS_RemoveCursors
    * OS_RestoreCursors
    * OS_SetColour
