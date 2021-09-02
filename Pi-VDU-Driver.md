@@ -523,10 +523,6 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * OS_SetColour
    * OS_SetECFOrigin
    * OS_SpriteOp
-   * OS_SWINumberToString
-   * OS_SWINumberFromString
 
 * The 6502 VDU driver doesn't currently support the POS, VPOS and POINT functions. The values returned will be for the host display, not the Pi display.
-
-* The ARM VDU driver doesn't currently support the POINT function, and the values returned will be for the host display, not the Pi display. The POS, VPOS, MODE and VDU functions are correctly implemented.
 
