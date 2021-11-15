@@ -490,9 +490,6 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
 
 * Plot codes 184-191 (copy/move/swap block) is incomplete, only the block copy (185/189) is implemented and cliping is incomplete
 
-* Dotted line patterns are not implemented:
-   * VDU 23,6 (Set dotted line pattern)
-
 * Fill patterns are not implemented:
    * VDU 23,2-5 (Define ECF pattern N)
    * VDU 23,11 (Default ECF patterns)
