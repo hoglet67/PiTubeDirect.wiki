@@ -490,12 +490,9 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
 
 * Plot codes 184-191 (copy/move/swap block) is incomplete, only the block copy (185/189) is implemented and cliping is incomplete
 
-* Fill patterns are not implemented:
-   * VDU 23,2-5 (Define ECF pattern N)
-   * VDU 23,11 (Default ECF patterns)
-   * VDU 23,12-15 (Set simple ECF pattern N)
-   * VDU 23,17,4 (Select colour patterns) is not implemented
-   * VDU 23,17,5 (Set ECF origin) is not implemented
+* VDU 23,7 (scroll rectangle) is not yet implemented
+
+* VDU 23,8 (clear) is not yet implemented
 
 * Draw arc is buggy:
    * it doesn't currently handle screen modes with non-square pixels
