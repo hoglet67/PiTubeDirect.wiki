@@ -83,8 +83,11 @@ The PIVDU command affects the operation of the following system calls:
 * OS_Byte R0=&87 - Read the character under the text cursor
 * OS_ReadLine
 * OS_ScreenMode
+* OS_ReadPoint
 * OS_ReadModeVariable
 * OS_ReadVduVariables
+* OS_SetColour
+* OS_SetECFOrigin
 
 To directly access the framebuffer, the address of the framebuffer needs to be obtained by calling SYS OS_ReadVduVariables (&31), and reading the SCREENSTART (&94) variable. This returns the 32-bit base address of the screen.
 
@@ -237,13 +240,19 @@ The following VDU codes are currently supported:
 * 20 - Reset logical colours to defaults
 * 22 - Select screen mode
 * 23,1 - Enable/Disable cursor
+* 23,2-5 - Define ECF pattern
 * 23,9 - Set flash mark (on) time
 * 23,10 - Set flash space (off) time
+* 23,11 - Set default ECF Patterns
+* 23,12-15 - Define simple ECF pattern
 * 23,17 - Set subsidary colour effects
-   * 23,17,0 - sets tint for text foreground colour
-   * 23,17,1 - sets tint for text background colour
-   * 23,17,2 - sets tint for graphics foreground colour
-   * 23,17,3 - sets tint for graphics background colour
+   * 23,17,0 - Set tint for text foreground colour
+   * 23,17,1 - Set tint for text background colour
+   * 23,17,2 - Set tint for graphics foreground colour
+   * 23,17,3 - Set tint for graphics background colour
+   * 23,17,4 - Select colour patterns
+   * 23,17,5 - Swap text colours
+   * 23,17,6 - Set ECF origin
 * 23,19 - Select font and set font metrics
    * 23,19,0,font_number,0,0,0,0,0,0
    * 23,19,0,font_number,h_scale,v_scale,h_spacing,v_spacing,rounding,0
@@ -480,8 +489,13 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * VDU 14 - Enable page mode
    * VDU 15 - Disable page mode
 
-* Cursor direction control is not implemented:
-   * VDU 23,16
+* VDU 23,16 (Cursor direction control) is not implemented 
+
+* VDU 23,7 (Scroll rectangle) is not yet implemented
+
+* VDU 23,8 (Clear block) is not yet implemented
+
+* VDU 23,16 (Cursor direction control) is not implemented 
 
 * Chararacter size and spacing is implemented in a non-standard way:
    * it uses VDU 23,19 rather than VDU 23,17,7
@@ -489,10 +503,6 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
 * Plot codes 208-215 (font plotting) are not implemented
 
 * Plot codes 184-191 (copy/move/swap block) is incomplete, only the block copy (185/189) is implemented and cliping is incomplete
-
-* VDU 23,7 (scroll rectangle) is not yet implemented
-
-* VDU 23,8 (clear) is not yet implemented
 
 * Draw arc is buggy:
    * it doesn't currently handle screen modes with non-square pixels
@@ -513,8 +523,6 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * OS_ReadPalette
    * OS_RemoveCursors
    * OS_RestoreCursors
-   * OS_SetColour
-   * OS_SetECFOrigin
    * OS_SpriteOp
 
 * The 6502 VDU driver doesn't currently support the POS, VPOS and POINT functions. The values returned will be for the host display, not the Pi display.
