@@ -489,8 +489,6 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * VDU 14 - Enable page mode
    * VDU 15 - Disable page mode
 
-* VDU 23,16 (Cursor direction control) is not implemented 
-
 * VDU 23,7 (Scroll rectangle) is not yet implemented
 
 * VDU 23,8 (Clear block) is not yet implemented
@@ -526,4 +524,9 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * OS_SpriteOp
 
 * The 6502 VDU driver doesn't currently support the POS, VPOS and POINT functions. The values returned will be for the host display, not the Pi display.
+
+* Possible issues on the Pi 4 with using VSYNC interrupt (I need to confirm this)
+
+* Rapid VDU 19 palette changes seem to corrupt the palette and eventually crash the Pi
+
 
