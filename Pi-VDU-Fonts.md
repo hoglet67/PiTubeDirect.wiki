@@ -32,6 +32,10 @@ Each font is shown twice:
 
 In most cases the effect of character rounding is subtle (or non-existant). But it significantly improves font 22 (SCRIPT) and the fonts 32-39 (the SAA505x for which it is designed).
 
+The following screen shots were captured using cheap HDMI capture dongle. The Pi was running at 1920x1080, and MODE 31 (800x600) was used, which is why there are some scaling artifacts.
+
+(If I get the time I'll try to recapture these without the scaling artifcacts)
+
 [[vdu/fonts/font_00.jpg]]
 
 [[vdu/fonts/font_01.jpg]]
