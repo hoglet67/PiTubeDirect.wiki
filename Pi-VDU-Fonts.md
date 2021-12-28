@@ -1,6 +1,6 @@
 This page shows the available Pi VDU Driver fonts.
 
-The following program is used to dump the fonts:
+The following program was used to dump the fonts:
 ```
    10 MODE 800,540,8
    20 VDU 5
