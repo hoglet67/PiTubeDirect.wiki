@@ -398,6 +398,8 @@ The following screen modes are supported:
    * character rounding can be applied to any font
    * multiple fonts can be used on the screen at the same time
 
+Screen shots of each font can be seen on a seperate page: [[Pi VDU Fonts]].
+
 ## MODE variables
 
 The following MODE variables can be read from the Native ARM Co Processor using OS_ReadModeVariables:
