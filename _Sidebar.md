@@ -12,6 +12,8 @@
 
 [[Pi VDU Driver]]
 
+[[Pi VDU Fonts]]
+
 Hardware
 * [[Supported Pi Models]]
 * [[GPIO Pinouts]]
