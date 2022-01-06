@@ -114,8 +114,6 @@ Here is an ARM BASIC example that reads the screen size (variables &0B and &0C),
 ```
 The resolution of the screen is 640x512 pixels, the current base address is &1F95B000, and the size is &50000 bytes (320KB).
 
-Note: The Native ARM Co Processor does not currently implement OS_SWINumberFromString, so it's necessary to specify the numeric form of SYS OS_ReadVduVariable, which is &31.
-
 From ARM BASIC, it's also possible to read VDU variables directly using the VDU function:
 ```
 >PRINT ~VDU &0B
