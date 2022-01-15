@@ -2,7 +2,7 @@
 
 Most of this page covers building a GCC cross-compiler for the PDP-11 architecture.
 
-I'm doing this Ubuntu 18.04; later versions should be find.
+I'm doing this Ubuntu 18.04 - later versions should be fine.
 
 You will need ~4GB of free disk space!
 
