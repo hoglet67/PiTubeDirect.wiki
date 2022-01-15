@@ -15,7 +15,6 @@ sudo apt-get install libgmp-dev libmpfr-dev libmpc-dev
 Then create a working directory, in which you will do all the building:
 ```
 mkdir ~/pdp11
-cd ~/pdp11
 ```
 This can be anywhere you like on your filesystem.
 
@@ -23,6 +22,7 @@ This can be anywhere you like on your filesystem.
 
 Download and unpack the latest binutils version from [here](http://ftpmirror.gnu.org/binutils/) (version 2.37 in my case):
 ```
+cd ~/pdp11
 wget http://mirror.lyrahosting.com/gnu/binutils/binutils-2.37.tar.gz
 tar xf binutils-2.37.tar.gz
 ```
@@ -71,6 +71,7 @@ tar xf gcc-11.2.0.tar.gz
 ```
 Create a build directory:
 ```
+cd ~/pdp11
 cd gcc-11.2.0
 mkdir build-pdp11-aout
 cd build-pdp11-aout
