@@ -114,7 +114,7 @@ Here are some notes:
 ```
 git clone https://github.com/hoglet67/pdp11pispigot.git
 cd pdp11pispigot
-pdp11-aout-gcc -nostdlib src/spigot.c -L /usr/local/lib/gcc/pdp11-aout/11.2.0 -lgcc -o SPIGOT
+pdp11-aout-gcc -nostdlib src/spigot.c src/mathlib.s -o SPIGOT
 pdp11-aout-objdump -D SPIGOT > SPIGOT.lst
 pdp11-aout-strip -D SPIGOT
 ```
