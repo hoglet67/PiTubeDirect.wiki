@@ -8,7 +8,7 @@
 
 [[Examples for each CoPro core]]
 
-[[PDP 11 Co Pro Notes]
+[[PDP-11-Co-Pro-Notes]]
 
 [[Development Diary]]
 
