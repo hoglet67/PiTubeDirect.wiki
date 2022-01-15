@@ -108,7 +108,9 @@ sudo make install-target-libgcc
 ```
 # Testing
 
-Try building the [Pi Spigot example](https://github.com/hoglet67/pdp11pispigot/blob/master/src/spigot.c)
+To test the GCC cross-compiler, try building the [Pi Spigot example](https://github.com/hoglet67/pdp11pispigot/blob/master/src/spigot.c).
+
+Here are some notes:
 ```
 git clone https://github.com/hoglet67/pdp11pispigot.git
 cd pdp11pispigot
@@ -116,35 +118,31 @@ pdp11-aout-gcc -nostdlib src/spigot.c -L /usr/local/lib/gcc/pdp11-aout/11.2.0 -l
 pdp11-aout-objdump -D SPIGOT > SPIGOT.lst
 pdp11-aout-strip -D SPIGOT
 ```
-The file SPIGOT.lst is an assembler listing of the compiled PDP-11 code.
+The file SPIGOT is the a.out format executable (stripped of symbols to reduce it's size). This can be executed directly on the PDP-11 Co Processor.
 
-The file SPIGOT is an a.out format executable (stripped of symbols to reduce it's size). This can be executed directly on the PDP-11 Co Processor.
+The file SPIGOT.lst is the assembler listing of the compiled PDP-11 code.
 
-Copying it over to a SSD disk is a bit tedious....
+Copying SPIGOT over to a SSD disk is a bit tedious....
 
 You'll need Stephen's MMB/SSD Utilities on your seach path. These can be found [here](https://github.com/sweharris/MMB_Utils/archive/refs/heads/master.zip)
 
-Also, setup the BBC_FILE environment variable to point to where your BEEB.MMB usually appears:
+Setup the BBC_FILE environment variable to point to where your BEEB.MMB usually appears:
 ```
 export BBC_FILE=/media/$USER/MMFS/BEEB.MMB
 ```
 (you'll need to adapt this to your system)
 
-Start with Jonathan's PDP11 Utility discs from [here](https://mdfs.net/Software/PDP11/BBCBasic/bbcpdp.ssd), and add the SPIGOT file to it (with addresses of &B000)
+Start with Jonathan's PDP11 Utility disc from [here](https://mdfs.net/Software/PDP11/BBCBasic/bbcpdp.ssd) and add the SPIGOT file to it (with addresses of &B000)
 ```
 wget https://mdfs.net/Software/PDP11/BBCBasic/bbcpdp.ssd
 echo "$.SPIGOT B000 B000" > SPIGOT.inf
 beeb putfile bbcpdp.ssd SPIGOT
 ```
-Then copy this onto a feed slot in BEEB.MMB
+Copy the modified bbcpdp.ssd onto a free slot in the BEEB.MMB file on the SD card.
 ```
  beeb dput_ssd 123 bbcpdp.ssd
 ```
-Eject the SD card, then put it into the Beeb and power on.
-
-
-
-
+Finally, eject the SD card, put it into the Beeb and power on.
 
 
 # Limitiations
@@ -191,3 +189,7 @@ void myputchar(char c) {
 - [Developing for a PDP-11](http://docs.cslabs.clarkson.edu/wiki/Developing_for_a_PDP-11)
 - [Diane's PDP-11 Page](http://www.diane-neisius.de/pdp11/index_E.html)
 - [subgeniuskitty - PDP-11 Cross-Compiling - Building a cross compiler with GCC for pdp11-aout.](https://subgeniuskitty.com/development/pdp-11/modern_c_software_development/pdp11-cross-compiler)
+- [BBC Basic for the PDP-11](https://mdfs.net/Software/PDP11/BBCBasic) (Jonathan Harston)
+- [PDP-11 CoProcessor Technical Reference](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (Jonathan Harston)
+- [MMB/SSD Utils in perl](https://sweh.spuddy.org/Beeb/mmb_utils.html) (Stephen Harris)
+
