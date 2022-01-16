@@ -189,6 +189,7 @@ void myputchar(char c) {
 Followed [these instructions](https://www.jdpressman.com/2015/11/27/how-to-emulate-unix-v7-using-SIMH-(2015).html
 ) to get [V7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) running on SIMH.
 
+Here's a sample session compiling and running a Pi Spigot:
 ```
 $ cat > pi.c
 #include <stdio.h>
@@ -269,6 +270,9 @@ I'd like to be able to run this directly on the PDP-11 Co Pro, but there are a n
 1. It loads to address 0x0000 (000000) and is not position independant. The Co Pro has a table of vectors at address 0, so expects a program to run from 0x0100 (000400).
 
 2. It seems to start with floating point opcode (setd) that isn't present on the Co Pro.
+
+3. Unix V7 uses [TRAP instructions](https://mdfs.net/Docs/Comp/PDP11/Unix/SYSCalls) to trap to the Kernel, with call parameters enbedded in the code after the trap. The PDP-11 Co Pro uses [EMT instructions](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (emulator TRAP), with call parameters passed in registers. Somewhat incompatible!
+
 
 # Useful links
 
