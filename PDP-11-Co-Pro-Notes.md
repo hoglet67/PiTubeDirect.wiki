@@ -187,7 +187,7 @@ void myputchar(char c) {
 # Compiling on V7 Unix
 
 Followed [these instructions](https://www.jdpressman.com/2015/11/27/how-to-emulate-unix-v7-using-SIMH-(2015).html
-) to get V7 Unix running on SIMH.
+) to get [V7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) running on SIMH.
 
 ```
 $ cat > pi.c
