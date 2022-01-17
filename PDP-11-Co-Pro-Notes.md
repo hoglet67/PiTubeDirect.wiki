@@ -153,7 +153,7 @@ sudo apt-get install build-essential flex bison
 cd pcc
 sed -i 's/MANPAGE=@BINPREFIX@cpp/MANPAGE=@BINPREFIX@pcc-cpp/' cc/cpp/Makefile.in
 sed -i 's/ cxxcom//' cc/Makefile.in 
-./configure --target=pdp11-bsd --prefix=/usr/local --libexecdir=/usr/local/libexec/pcc --with-assembler=pdp11-aout-as --with-linker=pdp11-aout-ld
+./configure --target=pdp11-aout-bsd --prefix=/usr/local --libexecdir=/usr/local/libexec/pcc --with-assembler=pdp11-aout-as --with-linker=pdp11-aout-ld
 make
 sudo make install
 ```
