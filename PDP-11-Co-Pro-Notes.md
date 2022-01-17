@@ -2,12 +2,12 @@
 
 This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on the PDP-11 Co Processor.
 
-- [Attempt 1 - Compiling on V7 Unix](#attempt-1---compiling-on-v7-unix)
+- [Attempt 1 - Compiling on V7 Unix](#attempt-1---compiling-on-v7-unix-in-simh)
 - [Attempt 2 - Compiling on Linux using GCC PDP-11 Cross Compiler](#attempt-2---compiling-on-linux-using-gcc-pdp-11-cross-compiler)
 - [Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler](#attempt-3---compiling-on-linux-using-pcc-pdp-11-cross-compiler)
 - [Useful Links](#useful-links)
 
-# Attempt 1 - Compiling on V7 Unix
+# Attempt 1 - Compiling on V7 Unix in SIMH
 
 I followed [these instructions](https://www.jdpressman.com/2015/11/27/how-to-emulate-unix-v7-using-SIMH-(2015).html
 ) to get [V7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) running on SIMH.
