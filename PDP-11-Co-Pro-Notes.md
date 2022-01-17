@@ -163,9 +163,8 @@ Add -da options allows you to see the parse tree (I've added the instructions in
 
 ```
 
-
-Probably the bug is somewhere in this file:
-https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11/pdp11.md
+The bug is probably somewhere in this file:
+https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.md
 
 # Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler
 
