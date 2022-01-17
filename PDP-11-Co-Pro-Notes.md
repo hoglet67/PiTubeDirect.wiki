@@ -114,7 +114,7 @@ https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11/pdp11.md
 
 PCC (Portable C Compiler) is a C compiler that was written by Stephen C. Johnson of Bell Labs in the mid-1970s. A new version of PCC is now maintained by Anders Magnusson. The website is [here](http://pcc.ludd.ltu.se)
 
-Convert from CVS to git:
+The source was a CVS repository archive; I prefer working with git, so started by converting it:
 ```
 sudo apt-get install cvs cvs2svn
 cd ~/pdp11
@@ -122,7 +122,73 @@ wget http://pcc.ludd.ltu.se/ftp/pub/pcc/pcc-cvs-20220117.tgz
 tar xf pcc-cvs-20220117.tgz
 export CVS_ROOT=~/pdp11/pcc-cvs-20220117
 cvs init
+cvs2git --blobfile=git-blob.dat  --dumpfile=git-dump.dat --fallback-encoding=utf8 $CVSROOT
+mkdir pcc.git
+cd pcc.git/
+git init --bare 
+cat ../git-blob.dat ../git-dump.dat | git fast-import
+cd ..
+rm git-dump.dat git-blob.dat 
+git clone pcc.git
 ```
+Building PCC as a Cross Compiler:
+
+See notes [here](http://pcc.ludd.ltu.se/cross-compiler) and [here](http://pcc.ludd.ltu.se/supported-platforms).
+
+Two main steps:
+1. Build binutils for the target
+2. Build PCC for the target
+
+We already have pdp11-aout version of binutils, so we just did 2.
+
+Configure:
+```
+git checkout $(git log --pretty=oneline | grep 20211219 | cut -c1-8)
+sudo apt-get install build-essential flex bison
+cd pcc
+sed -i 's/MANPAGE=@BINPREFIX@cpp/MANPAGE=@BINPREFIX@pcc-cpp/' cc/cpp/Makefile.in
+sed -i 's/ cxxcom//' cc/Makefile.in 
+./configure --target=pdp11-bsd --prefix=/usr/local --libexecdir=/usr/local/libexec/pcc --with-assembler=pdp11-aout-as --with-linker=pdp11-aout-ld
+make
+sudo make install
+```
+Notes:
+1. The last commit where the PDP-11 target builds seems to be theone dates 20211219.
+2. The first sed just patches the manual path to avoid a conflict with cpp on Ubuntu.
+3. The second sed prevents the C++ compiler from being built, as this is not compatible with the PDP-11 target.
+
+Running:
+```
+cat > pi.c
+//#include <stdio.h>
+#define N 3500
+main() {
+   short r[N + 1], i, k, b, c;
+   long d;
+   c = 0;
+   for (i = 1; i <= N; i++)
+      r[i] = 2000;
+   for (k = N; k > 0; k -= 14) {
+      d = 0;
+      i = k;
+      for(;;) {
+         d += r[i]*10000L;
+         b = i*2 - 1;
+         r[i] = d%b;
+         d /= b;
+         i--;
+         if (i == 0) break;
+         d *= i;
+      }
+      //      printf("%.4d", (int)(c + d/10000));
+      c = d%10000;
+   }
+}
+pdp11-bsd-pcc pi.c 
+pdp11-aout-as: unrecognised option '-V'
+error: pdp11-aout-as terminated with status 1
+```
+Seems like an incompatibility with the linker...
 
 # Useful links
 
