@@ -199,7 +199,7 @@ The assembler command is:
 ```
 pdp11-aout-as -V -u -o /tmp/ctm.4kVtfh /tmp/ctm.iXWzuP
 ```
-The -V and -u options appear to be specific to BSD 2.1:
+The -V and -u options appear to be specific to 2.11BSD:
 http://pdp11.nocrew.org/binutils/as-opt.html
 
 So it looks like the pdp11 target needs to be hosted on BSD for it to work. I could continue to hack, but I expect this will be the tip of the iceberg.
