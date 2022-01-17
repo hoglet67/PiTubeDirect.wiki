@@ -273,6 +273,20 @@ I'd like to be able to run this directly on the PDP-11 Co Pro, but there are a n
 
 3. Unix V7 uses [TRAP instructions](https://mdfs.net/Docs/Comp/PDP11/Unix/SYSCalls) to trap to the Kernel, with call parameters enbedded in the code after the trap. The PDP-11 Co Pro uses [EMT instructions](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (emulator TRAP), with call parameters passed in registers. Somewhat incompatible!
 
+# Experimenting with the Portable C Compiler
+
+This has a PDP-11 target, and is available here:
+- http://pcc.ludd.ltu.se/
+
+Convert from CVS to git:
+```
+
+```
+Configuring:
+```
+./configure --target=pdp11-bsd --prefix=/usr/local --libexecdir=/usr/local/libexec/pcc --with-assembler=pdp11-aout-as --with-linker=pdp11-aout-ld
+```
+
 
 # Useful links
 
