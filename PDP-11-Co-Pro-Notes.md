@@ -102,8 +102,14 @@ Tere are a number of problems:
 For the build notes, see [PDP-11 GCC Cross Compiler](PDP-11-GCC-Cross-Compiler)
 
 This was almost successful, except the Pi Spigot needs 32-bit longs, and the GCC PDP-11 backing generates buggy code for these, such as:
+
+Line 122:
 ```
-  386:    1d40 fffe mov    -2(r5), r0
+      outhex32(*pp);
+```
+Which ends up as:
+```
+  386:    1d40 fffe          mov    -2(r5), r0
   38a:    1200               mov    (r0), r0
   38c:    1c01 0002          mov    2(r0), r1
   390:    1066               mov    r1, -(sp)
@@ -111,6 +117,52 @@ This was almost successful, except the Pi Spigot needs 32-bit longs, and the GCC
   394:    09f7 ff50          jsr    pc, 2e8 <_outhex32>Compiling on Linux using GCC PDP-11 Cross Compiler
 ```
 The instructions are 38a and 38c are in the wrong order!
+
+Add -da options allows you to see the parse tree (I've added the instructions in)
+```
+(insn 94 19 95 (parallel [
+            (set (reg/f:HI 0 r0 [33])
+                (mem/f/c:HI (plus:HI (reg/f:HI 5 r5)
+                        (const_int -2 [0xfffffffffffffffe])) [6 pp+0 S2 A16]))
+            (clobber (reg:CC 15 cc))
+        ]) "src/test.c":122:7 28 {*movhi__nocc}
+     (nil))
+
+
+  386:    1d40 fffe          mov    -2(r5), r0
+
+(insn 95 94 96 (parallel [
+            (set (reg:SI 0 r0 [orig:23 _1 ] [23])
+                (mem:SI (reg/f:HI 0 r0 [33]) [2 *pp_14+0 S4 A16]))
+            (clobber (reg:CC 15 cc))
+        ]) "src/test.c":122:7 23 {*movsi_nocc}
+     (nil))
+
+
+  38a:    1200               mov    (r0), r0
+  38c:    1c01 0002          mov    2(r0), r1
+
+(insn 96 95 23 (parallel [
+            (set (mem:SI (pre_dec:HI (reg/f:HI 6 sp)) [2  S4 A16])
+                (reg:SI 0 r0 [orig:23 _1 ] [23]))
+            (clobber (reg:CC 15 cc))
+        ]) "src/test.c":122:7 23 {*movsi_nocc}
+     (expr_list:REG_ARGS_SIZE (const_int 4 [0x4])
+        (nil)))
+
+
+  390:    1066               mov    r1, -(sp)
+  392:    1026               mov    r0, -(sp)
+
+(call_insn 23 96 97 (call (mem:HI (symbol_ref:HI ("outhex32") [flags 0x3]  <function_decl 0x7efe483f6700 outhex32>) [0 outhex32 S2 A16])
+        (const_int 4 [0x4])) "src/test.c":122:7 175 {call}
+     (nil)
+    (nil))
+
+  394:    09f7 ff50          jsr    pc, 2e8 <_outhex32>Compiling on Linux using GCC PDP-11 Cross Compiler
+
+```
+
 
 Probably the bug is somewhere in this file:
 https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11/pdp11.md
