@@ -177,7 +177,7 @@ sudo apt-get install cvs cvs2svn
 cd ~/pdp11
 wget http://pcc.ludd.ltu.se/ftp/pub/pcc/pcc-cvs-20220117.tgz
 tar xf pcc-cvs-20220117.tgz
-export CVS_ROOT=~/pdp11/pcc-cvs-20220117
+export CVSROOT=~/pdp11/pcc-cvs-20220117
 cvs init
 cvs2git --blobfile=git-blob.dat  --dumpfile=git-dump.dat --fallback-encoding=utf8 $CVSROOT
 mkdir pcc.git
