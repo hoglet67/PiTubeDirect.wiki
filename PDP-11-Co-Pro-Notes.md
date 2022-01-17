@@ -2,6 +2,11 @@
 
 This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on the PDP-11 Co Processor.
 
+- [Attempt 1 - Compiling on V7 Unix](attempt-1---compiling-on-v7-unix)
+- [Attempt 2 - Compiling on Linux using GCC PDP-11 Cross Compiler]()
+- [Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler]()
+- [Useful Links](useful-links)
+
 # Attempt 1 - Compiling on V7 Unix
 
 I followed [these instructions](https://www.jdpressman.com/2015/11/27/how-to-emulate-unix-v7-using-SIMH-(2015).html
@@ -92,7 +97,7 @@ Tere are a number of problems:
 
 3. Unix V7 uses [TRAP instructions](https://mdfs.net/Docs/Comp/PDP11/Unix/SYSCalls) to trap to the Kernel, with call parameters enbedded in the code after the trap. The PDP-11 Co Pro uses [EMT instructions](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (emulator TRAP), with call parameters passed in registers. Somewhat incompatible!
 
-# Attempt 2 - Compiling on Modern Linux using GCC-based PDP-11 Cross Compiler
+# Attempt 2 - Compiling on Linux using GCC PDP-11 Cross Compiler
 
 For the build notes, see [PDP-11 GCC Cross Compiler](PDP-11-GCC-Cross-Compiler)
 
@@ -103,14 +108,14 @@ This was almost successful, except the Pi Spigot needs 32-bit longs, and the GCC
   38c:    1c01 0002          mov    2(r0), r1
   390:    1066               mov    r1, -(sp)
   392:    1026               mov    r0, -(sp)
-  394:    09f7 ff50          jsr    pc, 2e8 <_outhex32>
+  394:    09f7 ff50          jsr    pc, 2e8 <_outhex32>Compiling on Linux using GCC PDP-11 Cross Compiler
 ```
 The instructions are 38a and 38c are in the wrong order!
 
 Probably the bug is somewhere in this file:
 https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11/pdp11.md
 
-# Attempt 3 - Compiling on Modern Linux using PCC-based PDP-11 Cross Compiler
+# Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler
 
 PCC (Portable C Compiler) is a C compiler that was written by Stephen C. Johnson of Bell Labs in the mid-1970s. A new version of PCC is now maintained by Anders Magnusson. The website is [here](http://pcc.ludd.ltu.se)
 
