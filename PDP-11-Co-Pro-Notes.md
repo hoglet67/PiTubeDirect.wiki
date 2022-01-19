@@ -209,9 +209,11 @@ Which results in the following code (when the constant operand is zero)
  166:   04e2            bge     12c <_udivmodsi4+0x20>
 ```
 Notes:
-- r2 is the high half-word of den
-- r3 is the low half word of den
-- BGE branches if N xor V = 0, TST sets V=0 so this is effectively BPL)
+- r2 is the high word of den
+- r3 is the low word of den
+- BGE branches if N xor V = 0, TST sets V=0 so this is effectively BPL, it also sets C=0)
+
+There is an intuitive argument that this code is incorrect. When comparing against zero, the final value of the N flag should only depend on r2 (the high word). In the above code, when r2=0 then N = sign(r3), which is wrong.
 
 This code is coming from the [cmpsi template in pdp11.md](https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.md#L249)
 
