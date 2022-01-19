@@ -118,53 +118,116 @@ Which ends up as:
 ```
 The instructions are 38a and 38c are in the wrong order!
 
-Add -da options allows you to see the parse tree (I've added the instructions in)
+After lots of head scratching, it turns out the bug is in [pdp11_expand_operands()](
+https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.cc#L470).
+
+This function expands operands of 32-bit Standard Int (SI) type to pairs of operands of the 16-bit Half Int (HI) type. Part of the logic is to decide the order of the two 16-bit halves. And it looks like it doesn't consider the case where the destination register is also the source register.  In this case, the order of the two instructions needs to be reversed. 
+
+The code to do this looks like:
 ```
-(insn 94 19 95 (parallel [
-            (set (reg/f:HI 0 r0 [33])
-                (mem/f/c:HI (plus:HI (reg/f:HI 5 r5)
-                        (const_int -2 [0xfffffffffffffffe])) [6 pp+0 S2 A16]))
-            (clobber (reg:CC 15 cc))
-        ]) "src/test.c":122:7 28 {*movhi__nocc}
-     (nil))
-
-
-  386:    1d40 fffe          mov    -2(r5), r0
-
-(insn 95 94 96 (parallel [
-            (set (reg:SI 0 r0 [orig:23 _1 ] [23])
-                (mem:SI (reg/f:HI 0 r0 [33]) [2 *pp_14+0 S4 A16]))
-            (clobber (reg:CC 15 cc))
-        ]) "src/test.c":122:7 23 {*movsi_nocc}
-     (nil))
-
-
-  38a:    1200               mov    (r0), r0
-  38c:    1c01 0002          mov    2(r0), r1
-
-(insn 96 95 23 (parallel [
-            (set (mem:SI (pre_dec:HI (reg/f:HI 6 sp)) [2  S4 A16])
-                (reg:SI 0 r0 [orig:23 _1 ] [23]))
-            (clobber (reg:CC 15 cc))
-        ]) "src/test.c":122:7 23 {*movsi_nocc}
-     (expr_list:REG_ARGS_SIZE (const_int 4 [0x4])
-        (nil)))
-
-
-  390:    1066               mov    r1, -(sp)
-  392:    1026               mov    r0, -(sp)
-
-(call_insn 23 96 97 (call (mem:HI (symbol_ref:HI ("outhex32") [flags 0x3]  <function_decl 0x7efe483f6700 outhex32>) [0 outhex32 S2 A16])
-        (const_int 4 [0x4])) "src/test.c":122:7 175 {call}
-     (nil)
-    (nil))
-
-  394:    09f7 ff50          jsr    pc, 2e8 <_outhex32>Compiling on Linux using GCC PDP-11 Cross Compiler
-
+      /* DMB - detect the case where source [1] is an indirect access via a register that
+         is also used as the destination [0], and force little endian half-word order */
+      if (GET_CODE (operands[0]) == REG && GET_CODE (operands[1]) == MEM) {
+         int dstreg = REGNO (operands[0]);
+         int srcreg = -1;
+         if (GET_CODE (XEXP (operands[1], 0)) == REG) {
+            srcreg = REGNO (XEXP (operands[1], 0));
+         } else if (GET_CODE (XEXP (operands[1], 0)) == PLUS) {
+            if (GET_CODE (XEXP (XEXP (operands[1], 0), 0)) == REG) {
+               srcreg = REGNO (XEXP (XEXP (operands[1], 0), 0));
+            } else if (GET_CODE (XEXP (XEXP (operands[1], 0), 1)) == REG) {
+               srcreg = REGNO (XEXP (XEXP (operands[1], 0), 1));
+            }
+         }
+         if (srcreg == dstreg) {
+            useorder = little;
+         }
+      }
 ```
+This code is rather scary, because operand are represened as small trees of rfx nodes.
 
-The bug is probably somewhere in this file:
-https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.md
+Operand[0] is the destination and needs to look like:
+```
+-->REG
+```
+Operand[1] is the source can needs to look like one of:
+```
+-->MEM-->REG
+
+-->MEM-->PLUS-->REG
+             -->Address
+
+-->MEM-->PLUS-->Address
+             -->REG
+```
+There are some macros which help processing these operands:
+- GET_CODE(rfx) returns the type of the rfx object
+- XEXP(rfx, n) follows the nth child of the rfx object
+- REGNO(rfx) return the register number of the rfx object (assuming it's a REG node)
+
+Adding this into pdp11_expand_operands() fixed this particular code generation bug, but still the 32-bit division doesn't work.
+
+The code that's failing is:
+```
+unsigned long
+__udivmodsi4(unsigned long num, unsigned long den, int modwanted)
+{
+  unsigned long bit = 1;
+  unsigned long res = 0;
+  while (den < num && bit && !(den & (1L<<31)))
+    {
+      den <<=1;
+      bit <<=1;
+    }
+  while (bit)
+    {
+      if (num >= den)
+      {
+        num -= den;
+        res |= bit;
+      }
+      bit >>=1;
+      den >>=1;
+    }
+  if (modwanted) return num;
+  return res;
+}
+```
+And specifically, this test
+```
+ !(den & (1L<<31))
+```
+GCC is (legitimately) mapping this to:
+```
+((signed long) den) >= 0
+```
+Which is getting turned into the following code:
+```
+ 160:   0bc2            tst     r2
+ 162:   0201            bne     166 <_udivmodsi4+0x5a>
+ 164:   0bc3            tst     r3
+ 166:   04e2            bge     12c <_udivmodsi4+0x20>
+```
+r2 is the high half-word of den
+r3 is the low half word of den
+This code is coming from the [cmpsi template in pdp11.md](https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.md#L249)
+
+BGE branches if N xor V = 0
+
+In the case the operand is zero, the CMP is replaced by TST, and BGE branches if N=0
+
+This seems correct!
+
+
+
+
+
+
+
+
+
+
+
 
 # Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler
 
