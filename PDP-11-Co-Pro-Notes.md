@@ -201,7 +201,7 @@ GCC is (legitimately) mapping this to:
 ```
 ((signed long) den) >= 0
 ```
-Which is getting turned into the following code:
+Which results in the following code (when the constant operand is zero)
 ```
  160:   0bc2            tst     r2
  162:   0201            bne     166 <_udivmodsi4+0x5a>
@@ -210,24 +210,29 @@ Which is getting turned into the following code:
 ```
 r2 is the high half-word of den
 r3 is the low half word of den
+BGE branches if N xor V = 0, TST sets V=0 so this is effectively BPL)
+
 This code is coming from the [cmpsi template in pdp11.md](https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.md#L249)
 
-BGE branches if N xor V = 0
+This template introduces a cmpsi(a,b) instruction that in the general case produces:
+```
+    CMP ahi, bhi
+    BNE l1
+    CMP alo, blo
+l1:
+```
+However, if b is zero, then the CMP instructions are replaced by the TST instructions.
+```
+    TST ahi
+    BNE l1
+    TST alo
+l1:
+```
+For unsigned comparisons (BHI, BHIS, BL, BLOS), which test the C/Z bits, the above code works fine. If the high words are equal, the base the result on the low word.
 
-In the case the operand is zero, the CMP is replaced by TST, and BGE branches if N=0
+For signed comparisons (BGT, BGE, BLT, BLE), which test the N/V/Z bits, I think there is a problem with this appoach, and in practice it seems to be failing to correctly set N/V for the 32-bits as a whole.
 
-This seems correct!
-
-
-
-
-
-
-
-
-
-
-
+I need to try to find some old "double precision" integer code for the PDP-11 to see how it should be done.
 
 # Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler
 
