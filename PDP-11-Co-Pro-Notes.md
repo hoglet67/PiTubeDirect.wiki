@@ -219,23 +219,66 @@ This code is coming from the [cmpsi template in pdp11.md](https://github.com/gcc
 
 This template introduces a cmpsi(a,b) instruction that in the general case produces:
 ```
-    CMP ahi, bhi
-    BNE l1
-    CMP alo, blo
-l1:
+;; compare the high word
+    cmp     ahi, bhi
+    bne     done
+;; compare the low word
+    cmp     alo, blo
+done:
 ```
 However, if b is zero, then the CMP instructions are replaced by the TST instructions.
 ```
-    TST ahi
-    BNE l1
-    TST alo
-l1:
+;; compare the high word
+    tst     ahi
+    bne     done
+;; compare the low word
+    tst     alo
+done:
 ```
+This works because the TST instruction on the PDP-11 sets the flags identically to CMP A,#0. This optimization is not the source of the bug.
+
 For unsigned comparisons (BHI, BHIS, BL, BLOS), which test the C/Z bits, the above code works fine. If the high words are equal, the base the result on the low word.
 
-For signed comparisons (BGT, BGE, BLT, BLE), which test the N/V/Z bits, I think there is a problem with this appoach, and in practice it seems to be failing to correctly set N/V for the 32-bits as a whole.
+For signed comparisons (BGT, BGE, BLT, BLE), which test the N/V/Z bits, I think there is a problem with this appoach, as it doesn't correctly set N/V for the 32-bits as a whole.
 
-I need to try to find some old "double precision" integer code for the PDP-11 to see how it should be done.
+After much head scratching, the fix is as follows:
+```
+;; compare the high word
+    cmp     ahi, bhi
+    bne     done        ;; A < B or A > B  ;; flags correct
+;; compare the low word
+    cmp     alo, blo
+    beq     done        ;; A=B ;; Result=0 ;; N=0 Z=1 V=0 C=0
+;; clear the V bit, as 32-bit overflow is impossible if ahi == bhi
+    clv
+;; copy the C flag to the N flag
+    cln
+    bcc     done
+    sen
+done:
+```
+And for the case of B=0, this simplifies to:
+```
+;; compare the high word
+    tst     ahi
+    bne     done        ;; A < 0 or A > 0  ;; flags correct
+;; compare the low word
+    tst     alo
+    beq     done        ;; A=B ;; Result=0 ;; N=0 Z=1 V=0 C=0
+    cln
+done:
+```
+The fix to pdp11.md is to add these line into the template for cmpsi:
+```
+  // Correct V/N flags so signed comparisons work
+  output_asm_insn ("cln", NULL);
+  if (!CONST_INT_P (exops[1][1]) || INTVAL (exops[1][1]) != 0) {
+   output_asm_insn ("clv", NULL);
+   output_asm_insn ("bcc\t%l0", lb);
+   output_asm_insn ("sen", NULL);
+  }
+```
+And with that in place, the Test program (for 32-bit div/mod) and the Pi Spigot work!
 
 # Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler
 
