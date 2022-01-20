@@ -415,6 +415,11 @@ And with that in place, the Test program (for 32-bit div/mod) and the finally Pi
 
 BTW, all this has taken me about a week....
 
+The test programs and associated build scripts can be found here:
+https://github.com/hoglet67/pdp11pispigot
+
+I'm currently undecided about whether to upstream the GCC compiler fixes.
+
 # Useful links
 
 - [PDP-11 Programming Card from 1975](http://mim.update.uu.se/manuals/pdp11/pdpcard.pdf)
