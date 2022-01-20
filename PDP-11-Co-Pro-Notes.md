@@ -2,6 +2,36 @@
 
 This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on the PDP-11 Co Processor.
 
+The Pi Spigot is a short C program that prints the first 1000 digits of Pi:
+```
+#include <stdio.h>
+#define N 3500
+main() {
+   short r[N + 1], i, k, b, c;
+   long d;
+   c = 0;
+   for (i = 1; i <= N; i++)
+      r[i] = 2000;
+   for (k = N; k > 0; k -= 14) {
+      d = 0;
+      i = k;
+      for(;;) {
+         d += r[i]*10000L;
+         b = i*2 - 1;
+         r[i] = d%b;
+         d /= b;
+         i--;
+         if (i == 0) break;
+         d *= i;
+      }
+      printf("%.4d", (int)(c + d/10000));
+      c = d%10000;
+   }
+}
+```
+For it to work, it needs 32-bith arithmentic (longs in C on the PDP-11) to work.
+
+Here are links to the three chapters of the adventure:
 - [Attempt 1 - Compiling on V7 Unix in SIMH](#attempt-1---compiling-on-v7-unix-in-simh)
 - [Attempt 2 - Compiling on Linux using PCC PDP-11 Cross Compiler](#attempt-2---compiling-on-linux-using-pcc-pdp-11-cross-compiler)
 - [Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler](#attempt-3---compiling-on-linux-using-gcc-pdp-11-cross-compiler)
@@ -87,19 +117,21 @@ $ nm -gn a.out
 $ a.out
 031410592605358097930238406264033830279502880419701693099370510508209074940459203078016400628602089098620803408253042110706709821048080651302823066407093084460955058202317025350940801284081110745002841027001938052110555096440622904895049300381906442088100975606593034460128407564082330786708316052710201909140564805669023460348061040543206648021330936007260024910412703724058700660063150588107488015200920906282092540917015360436708925090360110330503054088200466502138041460951904151016090433005727036507595091950309201861017380193206117093100511805480074460237909627049560735108857052720489102279038180301109491029830367303624040650664308600213904946039520247307190070210798609430702707053092170176209317067520384607481084670669405130200005681027140526305608027780577103427057780960901736037170872104684040900122409534030140654905853071050792027960892508923054200199506112012900219608640344018150981306297074770130909605018700721103499099990837209780049950105907317032810609603185095020445904553046900830206425022300825303446085030526109311088170101003103783087520886508753032080381402061071770669104730035980253409042087550468703115095620863808235037870593705195077810857708053021710226806610300109278076610119509092016420198
 ```
-So this runs fine within Unix V7 on SIMH, but I'd like to be able to run this on the PDP-11 Co Pro.
+So this runs fine within Unix V7 on SIMH, but I'd actually like to run this on the PiTubeDirect PDP-11 Co Pro.
 
-Tere are a number of problems:
+There are a number of problems:
 
-1. Executables on V7 Unix are compiled to run from address 0x0000 (000000) and are generally not position independant. The Co Pro has a table of vectors at address 0, so expects a program to run from 0x0100 (000400).
+1. Executables on V7 Unix are compiled to run from address 0x0000 (000000) and are generally not position independant. The PDP-11 Co Pro has a table of vectors at address 0, so expects a program to run from 0x0100 (000400).
 
 2. The executable starts with a floating point instruction (setd) that isn't present on the Co Pro.
 
-3. Unix V7 uses [TRAP instructions](https://mdfs.net/Docs/Comp/PDP11/Unix/SYSCalls) to trap to the Kernel, with call parameters enbedded in the code after the trap. The PDP-11 Co Pro uses [EMT instructions](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (emulator TRAP), with call parameters passed in registers. Somewhat incompatible!
+3. Unix V7 uses [TRAP instructions](https://mdfs.net/Docs/Comp/PDP11/Unix/SYSCalls) to trap to the Kernel, with call parameters mostly embedded in the code after the trap. The PDP-11 Co Pro uses [EMT instructions](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (emulator TRAP), with call parameters passed in registers. Somewhat incompatible!
+
+So let's try a slighlty more modern C compiler: PCC...
 
 # Attempt 2 - Compiling on Linux using PCC PDP-11 Cross Compiler
 
-PCC (Portable C Compiler) is a C compiler that was written by Stephen C. Johnson of Bell Labs in the mid-1970s. A new version of PCC is now maintained by Anders Magnusson. The website is [here](http://pcc.ludd.ltu.se)
+PCC (Portable C Compiler) is a C compiler that was written by Stephen C. Johnson of Bell Labs in the mid-1970s. A new (circa 2008) version of PCC is now maintained by Anders Magnusson. The website is [here](http://pcc.ludd.ltu.se)
 
 The source was a CVS repository archive; I prefer working with git, so started by converting it:
 ```
@@ -126,9 +158,9 @@ Two main steps:
 1. Build binutils for the target
 2. Build PCC for the target
 
-We already have pdp11-aout version of binutils, so we just did 2.
+We already have pdp11-aout version of binutils, so we just did step two.
 
-Configure:
+Configure PCC:
 ```
 git checkout $(git log --pretty=oneline | grep 20211219 | cut -c1-8)
 sudo apt-get install build-essential flex bison
@@ -140,11 +172,11 @@ make
 sudo make install
 ```
 Notes:
-1. The last commit where the PDP-11 target builds seems to be theone dates 20211219.
-2. The first sed just patches the manual path to avoid a conflict with cpp on Ubuntu.
-3. The second sed prevents the C++ compiler from being built, as this is not compatible with the PDP-11 target.
+1. The last commit where the PDP-11 target builds seems to be the one dated 20211219.
+2. The first sed patches the manual path to avoid a conflict with cpp on Ubuntu (this was documented)
+3. The second sed prevents the C++ compiler from being built as it's compatible with the PDP-11 target.
 
-Running:
+Running PCC:
 ```
 cat > pi.c
 //#include <stdio.h>
@@ -177,7 +209,7 @@ error: pdp11-aout-as terminated with status 1
 ```
 Seems like an incompatibility with the assembler...
 
-The assembler command is:
+The assembler command being generated is:
 ```
 pdp11-aout-as -V -u -o /tmp/ctm.4kVtfh /tmp/ctm.iXWzuP
 ```
@@ -188,11 +220,13 @@ So it looks like the pdp11 target needs to be hosted on BSD for it to work. I co
 
 # Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler
 
+There is still a PDP-11 target present in GCC, and it seems to have been [actively maintained](https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11}from 2010 to 2018 by Paul Koning, so I had high hopes of it working.
+
 For the build notes, see [PDP-11 GCC Cross Compiler](PDP-11-GCC-Cross-Compiler)
 
-This was almost successful, except the Pi Spigot needs 32-bit longs, and the GCC PDP-11 backing generates buggy code for these, such as:
+The first major issue I encontered was a bug in the code generation, when 32-bit longs are used.
 
-Line 122:
+For example:
 ```
       outhex32(*pp);
 ```
@@ -233,7 +267,9 @@ The code to do this looks like:
          }
       }
 ```
-This code is rather scary, because operand are represened as small trees of rfx nodes.
+This code is rather scary, because operands are represened as small trees of rfx nodes.
+
+So the above code is trying to match a particular pattern in the operand trees.
 
 Operand[0] is the destination and needs to look like:
 ```
@@ -256,7 +292,7 @@ There are some macros which help processing these operands:
 
 Adding this into pdp11_expand_operands() fixed this particular code generation bug, but still the 32-bit division doesn't work.
 
-The code that's failing is:
+After more debugging, the code that is failing is part of libgcc (the maths support library for gcc):
 ```
 unsigned long
 __udivmodsi4(unsigned long num, unsigned long den, int modwanted)
@@ -282,7 +318,9 @@ __udivmodsi4(unsigned long num, unsigned long den, int modwanted)
   return res;
 }
 ```
-And specifically, this test
+This code works fine when compiled for Linux, but fails when compiled for the PDP-11 target.
+
+The specific thing that's behaving incorrectly is the evaluation of this test:
 ```
  !(den & (1L<<31))
 ```
@@ -302,7 +340,7 @@ Notes:
 - r3 is the low word of den
 - BGE branches if N xor V = 0, TST sets V=0 so this is effectively BPL, it also sets C=0)
 
-There is an intuitive argument that this code is incorrect. When comparing against zero, the final value of the N flag should only depend on r2 (the high word). In the above code, when r2=0 then N = sign(r3), which is wrong.
+There is an intuitive argument that this code is incorrect. When comparing against zero, the final value of the N flag should only depend on r2 (the high word). In the above code, when r2=0, then N = sign(r3), which is wrong.
 
 This code is coming from the [cmpsi template in pdp11.md](https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.md#L249)
 
@@ -326,11 +364,13 @@ done:
 ```
 This works because the TST instruction on the PDP-11 sets the flags identically to CMP A,#0. This optimization is not the source of the bug.
 
-For unsigned comparisons (BHI, BHIS, BL, BLOS), which test the C/Z bits, the above code works fine. If the high words are equal, the base the result on the low word.
+For unsigned comparisons (BHI, BHIS, BL, BLOS), which test the C/Z bits, the above code works fine. If the high words are equal, the result is based on the comparison of the low word, which yields the correct values for C/Z
 
-For signed comparisons (BGT, BGE, BLT, BLE), which test the N/V/Z bits, I think there is a problem with this appoach, as it doesn't correctly set N/V for the 32-bits as a whole.
+For signed comparisons (BGT, BGE, BLT, BLE), which test the N/V/Z bits, there is a problem with this impleemntation, as it doesn't correctly set N/V for the 32-bits as a whole.
 
-After much head scratching, the fix is as follows:
+As GCC is using this "cmpsi" instruction for both signed and unsigned 32-bit comparisons, this is a problem.
+
+After more head scratching, I fixed it as follows:
 ```
 ;; compare the high word
     cmp     ahi, bhi
@@ -357,7 +397,7 @@ And for the case of B=0, this simplifies to:
     cln
 done:
 ```
-The fix to pdp11.md is to add these line into the template for cmpsi:
+The change to pdp11.md is to add these extra instructions into the template for cmpsi:
 ```
   // Correct V/N flags so signed comparisons work
   output_asm_insn ("cln", NULL);
@@ -367,11 +407,13 @@ The fix to pdp11.md is to add these line into the template for cmpsi:
    output_asm_insn ("sen", NULL);
   }
 ```
-And with that in place, the Test program (for 32-bit div/mod) and the Pi Spigot work!
+And with that in place, the Test program (for 32-bit div/mod) and the finally Pi Spigot work!
 
 [[ images/pdp11_test.png ]]
 
 [[ images/pdp11_spigot.png ]]
+
+BTW, all this has taken me about a week....
 
 # Useful links
 
