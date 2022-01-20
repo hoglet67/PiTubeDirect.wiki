@@ -3,8 +3,8 @@
 This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on the PDP-11 Co Processor.
 
 - [Attempt 1 - Compiling on V7 Unix in SIMH](#attempt-1---compiling-on-v7-unix-in-simh)
-- [Attempt 2 - Compiling on Linux using GCC PDP-11 Cross Compiler](#attempt-2---compiling-on-linux-using-gcc-pdp-11-cross-compiler)
-- [Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler](#attempt-3---compiling-on-linux-using-pcc-pdp-11-cross-compiler)
+- [Attempt 2 - Compiling on Linux using PCC PDP-11 Cross Compiler](#attempt-2---compiling-on-linux-using-pcc-pdp-11-cross-compiler)
+- [Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler](#attempt-3---compiling-on-linux-using-gcc-pdp-11-cross-compiler)
 - [Useful Links](#useful-links)
 
 # Attempt 1 - Compiling on V7 Unix in SIMH
@@ -97,7 +97,96 @@ Tere are a number of problems:
 
 3. Unix V7 uses [TRAP instructions](https://mdfs.net/Docs/Comp/PDP11/Unix/SYSCalls) to trap to the Kernel, with call parameters enbedded in the code after the trap. The PDP-11 Co Pro uses [EMT instructions](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (emulator TRAP), with call parameters passed in registers. Somewhat incompatible!
 
-# Attempt 2 - Compiling on Linux using GCC PDP-11 Cross Compiler
+# Attempt 2 - Compiling on Linux using PCC PDP-11 Cross Compiler
+
+PCC (Portable C Compiler) is a C compiler that was written by Stephen C. Johnson of Bell Labs in the mid-1970s. A new version of PCC is now maintained by Anders Magnusson. The website is [here](http://pcc.ludd.ltu.se)
+
+The source was a CVS repository archive; I prefer working with git, so started by converting it:
+```
+sudo apt-get install cvs cvs2svn
+cd ~/pdp11
+wget http://pcc.ludd.ltu.se/ftp/pub/pcc/pcc-cvs-20220117.tgz
+tar xf pcc-cvs-20220117.tgz
+export CVSROOT=~/pdp11/pcc-cvs-20220117
+cvs init
+cvs2git --blobfile=git-blob.dat  --dumpfile=git-dump.dat --fallback-encoding=utf8 $CVSROOT
+mkdir pcc.git
+cd pcc.git/
+git init --bare 
+cat ../git-blob.dat ../git-dump.dat | git fast-import
+cd ..
+rm git-dump.dat git-blob.dat 
+git clone pcc.git
+```
+Building PCC as a Cross Compiler:
+
+See notes [here](http://pcc.ludd.ltu.se/cross-compiler) and [here](http://pcc.ludd.ltu.se/supported-platforms).
+
+Two main steps:
+1. Build binutils for the target
+2. Build PCC for the target
+
+We already have pdp11-aout version of binutils, so we just did 2.
+
+Configure:
+```
+git checkout $(git log --pretty=oneline | grep 20211219 | cut -c1-8)
+sudo apt-get install build-essential flex bison
+cd pcc
+sed -i 's/MANPAGE=@BINPREFIX@cpp/MANPAGE=@BINPREFIX@pcc-cpp/' cc/cpp/Makefile.in
+sed -i 's/ cxxcom//' cc/Makefile.in 
+./configure --target=pdp11-aout-bsd --prefix=/usr/local --libexecdir=/usr/local/libexec/pcc --with-assembler=pdp11-aout-as --with-linker=pdp11-aout-ld
+make
+sudo make install
+```
+Notes:
+1. The last commit where the PDP-11 target builds seems to be theone dates 20211219.
+2. The first sed just patches the manual path to avoid a conflict with cpp on Ubuntu.
+3. The second sed prevents the C++ compiler from being built, as this is not compatible with the PDP-11 target.
+
+Running:
+```
+cat > pi.c
+//#include <stdio.h>
+#define N 3500
+main() {
+   short r[N + 1], i, k, b, c;
+   long d;
+   c = 0;
+   for (i = 1; i <= N; i++)
+      r[i] = 2000;
+   for (k = N; k > 0; k -= 14) {
+      d = 0;
+      i = k;
+      for(;;) {
+         d += r[i]*10000L;
+         b = i*2 - 1;
+         r[i] = d%b;
+         d /= b;
+         i--;
+         if (i == 0) break;
+         d *= i;
+      }
+      //      printf("%.4d", (int)(c + d/10000));
+      c = d%10000;
+   }
+}
+pdp11-bsd-pcc pi.c 
+pdp11-aout-as: unrecognised option '-V'
+error: pdp11-aout-as terminated with status 1
+```
+Seems like an incompatibility with the assembler...
+
+The assembler command is:
+```
+pdp11-aout-as -V -u -o /tmp/ctm.4kVtfh /tmp/ctm.iXWzuP
+```
+The -V and -u options appear to be specific to 2.11BSD:
+http://pdp11.nocrew.org/binutils/as-opt.html
+
+So it looks like the pdp11 target needs to be hosted on BSD for it to work. I could continue to hack, but I expect this will be the tip of the iceberg.
+
+# Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler
 
 For the build notes, see [PDP-11 GCC Cross Compiler](PDP-11-GCC-Cross-Compiler)
 
@@ -279,95 +368,6 @@ The fix to pdp11.md is to add these line into the template for cmpsi:
   }
 ```
 And with that in place, the Test program (for 32-bit div/mod) and the Pi Spigot work!
-
-# Attempt 3 - Compiling on Linux using PCC PDP-11 Cross Compiler
-
-PCC (Portable C Compiler) is a C compiler that was written by Stephen C. Johnson of Bell Labs in the mid-1970s. A new version of PCC is now maintained by Anders Magnusson. The website is [here](http://pcc.ludd.ltu.se)
-
-The source was a CVS repository archive; I prefer working with git, so started by converting it:
-```
-sudo apt-get install cvs cvs2svn
-cd ~/pdp11
-wget http://pcc.ludd.ltu.se/ftp/pub/pcc/pcc-cvs-20220117.tgz
-tar xf pcc-cvs-20220117.tgz
-export CVSROOT=~/pdp11/pcc-cvs-20220117
-cvs init
-cvs2git --blobfile=git-blob.dat  --dumpfile=git-dump.dat --fallback-encoding=utf8 $CVSROOT
-mkdir pcc.git
-cd pcc.git/
-git init --bare 
-cat ../git-blob.dat ../git-dump.dat | git fast-import
-cd ..
-rm git-dump.dat git-blob.dat 
-git clone pcc.git
-```
-Building PCC as a Cross Compiler:
-
-See notes [here](http://pcc.ludd.ltu.se/cross-compiler) and [here](http://pcc.ludd.ltu.se/supported-platforms).
-
-Two main steps:
-1. Build binutils for the target
-2. Build PCC for the target
-
-We already have pdp11-aout version of binutils, so we just did 2.
-
-Configure:
-```
-git checkout $(git log --pretty=oneline | grep 20211219 | cut -c1-8)
-sudo apt-get install build-essential flex bison
-cd pcc
-sed -i 's/MANPAGE=@BINPREFIX@cpp/MANPAGE=@BINPREFIX@pcc-cpp/' cc/cpp/Makefile.in
-sed -i 's/ cxxcom//' cc/Makefile.in 
-./configure --target=pdp11-aout-bsd --prefix=/usr/local --libexecdir=/usr/local/libexec/pcc --with-assembler=pdp11-aout-as --with-linker=pdp11-aout-ld
-make
-sudo make install
-```
-Notes:
-1. The last commit where the PDP-11 target builds seems to be theone dates 20211219.
-2. The first sed just patches the manual path to avoid a conflict with cpp on Ubuntu.
-3. The second sed prevents the C++ compiler from being built, as this is not compatible with the PDP-11 target.
-
-Running:
-```
-cat > pi.c
-//#include <stdio.h>
-#define N 3500
-main() {
-   short r[N + 1], i, k, b, c;
-   long d;
-   c = 0;
-   for (i = 1; i <= N; i++)
-      r[i] = 2000;
-   for (k = N; k > 0; k -= 14) {
-      d = 0;
-      i = k;
-      for(;;) {
-         d += r[i]*10000L;
-         b = i*2 - 1;
-         r[i] = d%b;
-         d /= b;
-         i--;
-         if (i == 0) break;
-         d *= i;
-      }
-      //      printf("%.4d", (int)(c + d/10000));
-      c = d%10000;
-   }
-}
-pdp11-bsd-pcc pi.c 
-pdp11-aout-as: unrecognised option '-V'
-error: pdp11-aout-as terminated with status 1
-```
-Seems like an incompatibility with the assembler...
-
-The assembler command is:
-```
-pdp11-aout-as -V -u -o /tmp/ctm.4kVtfh /tmp/ctm.iXWzuP
-```
-The -V and -u options appear to be specific to 2.11BSD:
-http://pdp11.nocrew.org/binutils/as-opt.html
-
-So it looks like the pdp11 target needs to be hosted on BSD for it to work. I could continue to hack, but I expect this will be the tip of the iceberg.
 
 # Useful links
 
