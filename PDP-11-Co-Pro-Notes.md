@@ -1,6 +1,6 @@
 # Introduction
 
-This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on the PDP-11 Co Processor.
+This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on one of the BBC Micro PDP-11 Co Processors, of which there are two. The Pi/ARM based PiTubeDirect and the FPGA based Matchbox Co Pro.
 
 The Pi Spigot is a short C program that prints the first 1000 digits of Pi:
 ```
