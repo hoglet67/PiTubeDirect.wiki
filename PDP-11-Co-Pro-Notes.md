@@ -1,6 +1,6 @@
 # Introduction
 
-This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on one of the BBC Micro PDP-11 Co Processors, of which there are two. The Pi/ARM based PiTubeDirect and the FPGA based Matchbox Co Pro. In addition, the B-em emulator also contains a PDP-11 Co Pro emulation, so maybe that counts as three!
+This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on one of the BBC Micro PDP-11 Co Processors, of which there are two. The Pi/ARM-based [PiTubeDirect Co Pro](https://github.com/hoglet67/PiTubeDirect/wiki) and the FPGA-based [Matchbox Co Pro](https://github.com/hoglet67/CoPro6502/wiki). In addition, the B-em emulator also contains a PDP-11 Co Pro emulation, so maybe that counts as three!
 
 The Pi Spigot is a short C program that prints the first 1000 digits of Pi:
 ```
