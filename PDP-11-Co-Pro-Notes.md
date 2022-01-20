@@ -29,7 +29,7 @@ main() {
    }
 }
 ```
-For it to work, it needs 32-bith arithmentic (longs in C on the PDP-11) to work.
+For it to work, it needs 32-bith arithmetic (longs in C on the PDP-11) to work.
 
 Here are links to the three chapters of the adventure:
 - [Attempt 1 - Compiling on V7 Unix in SIMH](#attempt-1---compiling-on-v7-unix-in-simh)
