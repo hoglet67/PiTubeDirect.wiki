@@ -369,6 +369,10 @@ The fix to pdp11.md is to add these line into the template for cmpsi:
 ```
 And with that in place, the Test program (for 32-bit div/mod) and the Pi Spigot work!
 
+[[ images/pdp11_test.png ]]
+
+[[ images/pdp11_spigot.png ]]
+
 # Useful links
 
 - [Developing for a PDP-11](http://docs.cslabs.clarkson.edu/wiki/Developing_for_a_PDP-11)
