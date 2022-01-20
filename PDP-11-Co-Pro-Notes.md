@@ -220,7 +220,7 @@ So it looks like the pdp11 target needs to be hosted on BSD for it to work. I co
 
 # Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler
 
-There is still a PDP-11 target present in GCC, and it seems to have been [actively maintained](https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11}from 2010 to 2018 by Paul Koning, so I had high hopes of it working.
+There is still a PDP-11 target present in GCC, and it seems to have been [actively maintained](https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11)from 2004 to 2018 by Paul Koning, so I had high hopes of it working.
 
 For the build notes, see [PDP-11 GCC Cross Compiler](PDP-11-GCC-Cross-Compiler)
 
