@@ -222,7 +222,7 @@ So it looks like the pdp11 target needs to be hosted on BSD for it to work. I co
 
 There is still a PDP-11 target present in GCC, and it seems to have been [actively maintained](https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11) from 2004 to 2018 by Paul Koning, so I had high hopes of it working.
 
-For the build notes, see [PDP-11 GCC Cross Compiler](PDP-11-GCC-Cross-Compiler)
+For more details, see my [PDP-11 GCC Cross Compiler](PDP-11-GCC-Cross-Compiler) build notes.
 
 The first major issue I encontered was a bug in the code generation when 32-bit longs are used.
 
@@ -237,9 +237,9 @@ Which ends up as:
   38c:    1c01 0002          mov    2(r0), r1
   390:    1066               mov    r1, -(sp)
   392:    1026               mov    r0, -(sp)
-  394:    09f7 ff50          jsr    pc, 2e8 <_outhex32>Compiling on Linux using GCC PDP-11 Cross Compiler
+  394:    09f7 ff50          jsr    pc, 2e8 <_outhex32>
 ```
-The instructions are 38a and 38c are in the wrong order!
+The instructions at 38a and 38c are in the wrong order!
 
 After lots of head scratching, it turns out the bug is in [pdp11_expand_operands()](
 https://github.com/gcc-mirror/gcc/blob/master/gcc/config/pdp11/pdp11.cc#L470).
