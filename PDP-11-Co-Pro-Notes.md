@@ -417,6 +417,7 @@ BTW, all this has taken me about a week....
 
 # Useful links
 
+- [PDP-11 Programming Card from 1975](http://mim.update.uu.se/manuals/pdp11/pdpcard.pdf)
 - [Developing for a PDP-11](http://docs.cslabs.clarkson.edu/wiki/Developing_for_a_PDP-11)
 - [Diane's PDP-11 Page](http://www.diane-neisius.de/pdp11/index_E.html)
 - [subgeniuskitty - PDP-11 Cross-Compiling - Building a cross compiler with GCC for pdp11-aout.](https://subgeniuskitty.com/development/pdp-11/modern_c_software_development/pdp11-cross-compiler)
