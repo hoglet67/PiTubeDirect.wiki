@@ -418,6 +418,12 @@ BTW, all this has taken me about a week....
 The test programs and associated build scripts can be found here:
 https://github.com/hoglet67/pdp11pispigot
 
+There is one remaining issue: when I enable optimization (-Os or -O2) the test program still passes, but the Pi Spigot generate incorrect results.
+
+With -Os it generates: 0000000000000000....
+
+With -O1, -O2, -O3 it generates: 3140343800000000....
+
 I'm currently undecided about whether to upstream the GCC compiler fixes.
 
 # Useful links
