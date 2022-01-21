@@ -286,8 +286,22 @@ Not good!
 
 I gave up in dispair at this point and switched over to GCC.
 
-Maybe I should try updating PCC to prefix octal values with a '0'
+Maybe I should try updating PCC to prefix octal values with a '0'...
 
+...(some time later)...
+
+That actually worked - the files I changed were:
+```
+        modified:   arch/pdp11/local.c
+        modified:   arch/pdp11/local2.c
+```
+I used sed again:
+```
+$ sed -i 's/\([^0]\)%o/\10%o/g' arch/pdp11/local*.c
+$ sed -i 's/\([^0]\)%llo/\10%llo/g' arch/pdp11/local*.c
+```
+
+There is one more problem, the stack becomes unbalanced...
 
 # Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler
 
