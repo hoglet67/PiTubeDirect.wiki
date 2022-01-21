@@ -315,7 +315,7 @@ Unfortunately during the Pi Spigot the stack becomes unbalanced...
  1c4:   09f7 024c       jsr pc, 414 <lrem>
  1c8:   65c6 000a       add $012, sp
 ```
-The value being added at the end is to large (by 2).
+The value being added at the end is too large (by 2).
 
 This could be one of two things:
 1. A bug in PCC
