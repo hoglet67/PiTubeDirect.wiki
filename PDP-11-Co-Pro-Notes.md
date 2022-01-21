@@ -306,20 +306,20 @@ For long maths functions, the compiler generates code that calls out to function
 
 I'm currently using the implementation of these from [10th Edition of Unix](https://www.tuhs.org/cgi-bin/utree.pl?file=V10/cmd/PDP11/crt).
 
-Unfortunately during the Pi Spigot the stack becomes unbalanced...
+Unfortunately during the Pi Spigot the stack becomes unbalanced during function calls:
 ```
- 1b8:   1066            mov r1, -(sp)
- 1ba:   1026            mov r0, -(sp)
- 1bc:   1d66 ffec       mov -024(r5), -(sp)
- 1c0:   1d66 ffea       mov -026(r5), -(sp)
- 1c4:   09f7 024c       jsr pc, 414 <lrem>
- 1c8:   65c6 000a       add $012, sp
+ 1d6:   1066            mov r1, -(sp)
+ 1d8:   1026            mov r0, -(sp)
+ 1da:   1d66 ffec       mov -24(r5), -(sp)
+ 1de:   1d66 ffea       mov -26(r5), -(sp)
+ 1e2:   09f7 0134       jsr pc, 31a <ldiv>
+ 1e6:   65c6 000a       add $12, sp
+ 1ea:   1035 ffea       mov r0, -26(r5)
+ 1ee:   1075 ffec       mov r1, -24(r5)
 ```
-The value being added at the end is too large (by 2).
+The value being added at 1e6 to remove the four call arguments is too large (by 2).
 
-This could be one of two things:
-1. A bug in PCC
-2. An incompatibility with the libraries I am using (probably the csv/cret functions).
+My guess is this is a bug in PCC, but it could conceivably be an incompatibility with the libraries I am using.
 
 More later...
 
