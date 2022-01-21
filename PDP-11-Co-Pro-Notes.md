@@ -218,6 +218,77 @@ http://pdp11.nocrew.org/binutils/as-opt.html
 
 So it looks like the pdp11 target needs to be hosted on BSD for it to work. I could continue to hack, but I expect this will be the tip of the iceberg.
 
+Update 21/1/2022: It was indeed the tip of the iceberg...
+
+So the specific case the GNU assembler is failing to handle is extended branch instructions, see section 8.5 of Dennis Ritchie's UNIX Assembler Reference Manual:
+https://www.tom-yam.or.jp/2238/ref/as.pdf#page=8
+i.e. they are effectively synthetic instructions which are not currently handled by the GNU assembler.
+
+So I did a quick SED hack to replace these by short branch instructions.
+
+I then found GNU assembler falling to deal with embedded data, for example:
+```
+.data
+.even
+_pl:
+~~pl:
+35632 ; 145000
+2765 ; 160400
+230 ; 113200
+17 ; 41100
+1 ; 103240
+0 ; 23420
+0 ; 1750
+0 ; 144
+0 ; 12
+0 ; 1
+0 ; 0
+```
+And finally, it looks like the default base for constants is different.
+
+For example, the start of the .s file produced by PCC includes:
+```
+_program:
+~~program:
+jsr r5,csv
+sub $20,sp
+```
+where $20 here is an immediate octal constant (if it were decimal it would terminated by a decimal point ‘‘.’’)
+
+If I assemble this .s file (using GNU assembler), and disassemble the result (using GNU obj-dump), what I see is:
+```
+0000010c <_program>:
+ 10c:   0977 0290       jsr r5, 3a0 <csv>
+ 110:   e5c6 0014       sub $24, sp
+```
+The value has now become 0x14, or 20 decimal or 24 octal.
+
+According to the manual, GNU assembler is assuming constants are in decimal, unless they start with a '0' digit:
+https://ftp.gnu.org/old-gnu/Manuals/gas-2.9.1/html_node/as_36.html
+
+This is different to the old BSD Unix Assembler (see the earlier link). It's not just immediate operands; it affects all constants in the file. So it affects accessing objects in the stack frame.
+
+For example, 4 successive words in the stack frame (-12 -14 -16 -20):
+```
+mov     -16(r5),-(sp)
+mov     -20(r5),-(sp)
+mov     -12(r5),-(sp)
+mov     -14(r5),-(sp)
+```
+become:
+```
+ 12e:   1d66 fff0       mov -20(r5), -(sp)
+ 132:   1d66 ffec       mov -24(r5), -(sp)
+ 136:   1d66 fff4       mov -14(r5), -(sp)
+ 13a:   1d66 fff2       mov -16(r5), -(sp)
+```
+Not good!
+
+I gave up in dispair at this point and switched over to GCC.
+
+Maybe I should try updating PCC to prefix octal values with a '0'
+
+
 # Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler
 
 There is still a PDP-11 target present in GCC, and it seems to have been [actively maintained](https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11) from 2004 to 2018 by Paul Koning, so I had high hopes of it working.
