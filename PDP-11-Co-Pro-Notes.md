@@ -300,8 +300,28 @@ I used sed again:
 $ sed -i 's/\([^0]\)%o/\10%o/g' arch/pdp11/local*.c
 $ sed -i 's/\([^0]\)%llo/\10%llo/g' arch/pdp11/local*.c
 ```
+This allowed me for the first time to run some some simple C code and not crash horribly.
 
-There is one more problem, the stack becomes unbalanced...
+For long maths functions, the compiler generates code that calls out to functions like ldiv/lrem.
+
+I'm currently using the implementation of these from [10th Edition of Unix](https://www.tuhs.org/cgi-bin/utree.pl?file=V10/cmd/PDP11/crt).
+
+Unfortunately during the Pi Spigot the stack becomes unbalanced...
+```
+ 1b8:   1066            mov r1, -(sp)
+ 1ba:   1026            mov r0, -(sp)
+ 1bc:   1d66 ffec       mov -024(r5), -(sp)
+ 1c0:   1d66 ffea       mov -026(r5), -(sp)
+ 1c4:   09f7 024c       jsr pc, 414 <lrem>
+ 1c8:   65c6 000a       add $012, sp
+```
+The value being added at the end is to large (by 2).
+
+This could be one of two things:
+1. A bug in PCC
+2. An incompatibility with the libraries I am using (probably the csv/cret functions).
+
+More later...
 
 # Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler
 
