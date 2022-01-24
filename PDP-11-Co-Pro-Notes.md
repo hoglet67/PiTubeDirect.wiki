@@ -29,7 +29,9 @@ main() {
    }
 }
 ```
-For it to work, it needs signed 32-bit arithmetic (longs in C on the PDP-11) to work properly.
+For an explanation of how this works, see this [discussion](https://crypto.stanford.edu/pbc/notes/pi/code.html) by Ben Lynn.
+
+For it to produce correct results, it needs 32-bit arithmetic (longs in C on the PDP-11).
 
 Here are links to the three chapters of the adventure:
 - [Attempt 1 - Compiling on V7 Unix in SIMH](#attempt-1---compiling-on-v7-unix-in-simh)
