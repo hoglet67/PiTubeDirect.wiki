@@ -1,6 +1,9 @@
 # Introduction
 
-This page documents various approaches to trying to compile a Pi Spigot written in C, such that it's runnable on one of the BBC Micro PDP-11 Co Processors, of which there are two. The Pi/ARM-based [PiTubeDirect Co Pro](https://github.com/hoglet67/PiTubeDirect/wiki) and the FPGA-based [Matchbox Co Pro](https://github.com/hoglet67/CoPro6502/wiki). In addition, the [B-em](https://github.com/stardot/b-em) emulator also contains a PDP-11 Co Pro emulation, so maybe that counts as three!
+This page documents various approaches to compiling a Pi Spigot program written in C, such that it's runnable on one of the BBC Micro PDP-11 Co Processors, of which there are two:
+- the Pi/ARM-based [PiTubeDirect Co Pro](https://github.com/hoglet67/PiTubeDirect/wiki)
+- the FPGA-based [Matchbox Co Pro](https://github.com/hoglet67/CoPro6502/wiki).
+In addition, the [B-em](https://github.com/stardot/b-em) emulator also contains a PDP-11 Co Pro emulation, so maybe that counts as three!
 
 The Pi Spigot is a short C program that prints the first 1000 digits of Pi:
 ```
@@ -31,9 +34,21 @@ main() {
 ```
 For an explanation of how this works, see this [discussion](https://crypto.stanford.edu/pbc/notes/pi/code.html) by Ben Lynn.
 
-For it to produce correct results, it needs 32-bit arithmetic (longs in C on the PDP-11).
+One notable point about the Pi Spigot is that it requires 32-bit arithmetic (longs in C on the PDP-11).
 
-# Results
+Initially we struggled to find any C compilers that were easily runnable on a modern Linux distribution (Ubuntu 18.04) and that actually worked.
+
+Eventually, we tracked down four possibilities:
+- the original C compiler from AT&T's Unix Version 7 (V7)
+- GCC (GNU C Compiler) built as a PDP-11 cross compiler
+- PCC (Portable C Compiler) built as a PDP-11 cross compiler
+- ACK (Amsterdam Compiler Kit) which includes a PDP-11 cross compiler as standard
+
+The rest of this page describes our experiences trying to get each of these to successfully compile and run the Pi Spigot program. Some were trivially easy (ACK) and just worked. Some were fiendishly difficult (GCC), and involved fixing bugs in the compiler itself.
+
+Ultimately, all four compilers produced working code that we were able to run on the PDP-11 Co Processor.
+
+# Details
 
 Here are links to the four chapters of the adventure:
 - [Chapter 1 - Compiling with the V7 Unix Compiler in SIMH and later APOUT](#chapter-1---compiling-with-the-v7-unix-in-simh-and-later-APOUT)
@@ -41,48 +56,57 @@ Here are links to the four chapters of the adventure:
 - [Chapter 3 - Compiling with the GCC PDP-11 Cross Compiler](#chapter-3---compiling-with-the-gcc-pdp-11-cross-compiler)
 - [Chapter 4 - Compiling with the ACK PDP-11 Cross Compiler](#chapter-4---compiling-with-the-ack-pdp-11-cross-compiler)
 
-# Summary 
+# Summary
 
-| Compiler | Assembler | Maths Lib | Std C Lib | Spigot size | Spigit runtime |
-| -------- | --------- | --------- | --------- | ----------- | -------------- |
-| V7 Unix  | Yes       | Yes       | Yes       | 1950 bytes  | 15.82s         | 
-| PCC      | No        | No        | No        | 1616 bytes  | 17.45s         |
-| GCC      | Yes       | Yes       | No        | 1536 bytes  | 89.33s         |
-| ACK      | Yes       | Yes       | Yes       | 1568 bytes  | 17.49s         |
+The following tables summarises our results: 
 
-The runtime is on PiTubeDirect on a Pi Zero using the Hognose build with the PDP-Debugger enabled.
+|  Compiler  | Assembler | Maths Lib | Std C Lib | Spigot size | Spigit runtime |
+| ---------- | --------- | --------- | --------- | ----------- | -------------- |
+| V7 Unix CC | Yes       | Yes       | Yes       | 1950 bytes  | 15.82s (5)     | 
+| PCC        | No (1)    | No (2)    | No (3)    | 1616 bytes  | 17.45s (5)     |
+| GCC        | Yes       | Yes       | No (4)    | 1536 bytes  | 89.33s (5)     |
+| ACK        | Yes       | Yes       | Yes       | 1568 bytes  | 17.49s (5)     |
 
-All of the source code can be found [here](https://github.com/hoglet67/pdp11pispigot).
+Notes:
+1. PCC doesn't include an assembler - we ended up using V7 Unix's _as_ and GCC's _pdp11-aout-as_
+2. PCC includes a maths lib (libpcc) but this isn't supported on the PDP-11, so we used some routines from V7 Unix
+3. PCC doesn't support compiling libC for PDP-11
+4. GCC doesn't support compiling libC for PDP-11
+5. Benchmarked is on PiTubeDirect on a Pi Zero using the Hognose build with the PDP-Debugger enabled
+
+All of the source code can be found [here](https://github.com/hoglet67/pdp11pispigot), including a [build script](https://github.com/hoglet67/pdp11pispigot/blob/master/build.sh) that generates all of executables.
 
 **General issues:**
 - The Pi Co Pro system calls uses different traps to V7 Unix system calls. This means that even if lib C is supported, you can't use any calls that use Unix system calls. Currently we have provided our own library for outc() and osword(). It might be possible to install a trap handler for some Unix system calls (like printing a character).
 - The Pi Co Pro expects code to start at 0x100 - we have managed to accomodate this in all the tool chains.
+- The a.out files generated by Unix V7's _ld_ linker are not compatible with GCC's binutils tools. You got a _file truncated_ error. It turns out they use an older format for the symbol table. We were able to write a tool (call [mangle](https://github.com/hoglet67/pdp11pispigot/blob/master/src/mangle.c))to reformat the symbol table, allowing us to use pdp11-aout-objdump to generate consistent disassemblies of executables.
 
 **V7 Unix Compiler issues:**
-- the compiler syntax is archaic (pre K&R), limited types.
-- there is a [known issue](https://minnie.tuhs.org/PUPS/v7_longdivide_bug.txt) with long divide library on PDP 11/44 due to relying on undefined behaviour. This happens in APOUT, but not SIMH, Matchbox or PiTubeDirect.
-- code generation bug (worked around [here](https://github.com/hoglet67/pdp11pispigot/commit/70bb4f8f))
+- The compiler syntax is archaic (pre K&R) but is well documented in the [C Reference Manual](https://www.bell-labs.com/usr/dmr/www/cman.pdf). Specifically, function definitions are different, and the integer types are limits to: char, short, unsigned, int and long. We had to maintain seperate source files for this compiler.
+- There is a [known issue](https://minnie.tuhs.org/PUPS/v7_longdivide_bug.txt) with Unix V7's division libraries relying on undefined behaviour. This bug shows up in APOUT, but not SIMH, Matchbox or PiTubeDirect. So not really a problem for us.
+- We hit a minor code generation bug (worked around [here](https://github.com/hoglet67/pdp11pispigot/commit/70bb4f8f)) that caused the Pi Spigot to output all zero.
 
 **PCC issues:**
-- PCC doesn't include an assembler, so an external assembler must be used:
-   - V7 Unix assembler works well
-   - GCC PDP-11 assmembler works less well for two reasons:
-      - extended branch istructions (JBR/JCC) are not supported 
-      - the default number base is decimal not octal (I have a fix for this in PCC)
-- some remaining bugs in PDP code generation:
+- PCC doesn't include an assembler, so an external assembler must is needed:
+   - the V7 Unix assembler _as_ works well
+   - the GCC assmembler _pdp11-aout-as_ works less well for two reasons:
+      - the default number base is decimal not octal (we worked around this in PCC by adding 0 prefixes)
+      - extended branch istructions (JBR/JCC) are not supported and cannot be fakes with macros
+- Some bugs remain in PCC's PDP-11 code generation that affected our test programs:
    - PMINI output 00780078 instead of 00000000
    - PTEST fails on unsigned long division tests
    - PSPIGIT doesn't correctly report the run time
 
 **GCC issues:**
-- hit two code generation bug; fixed below
-- the optimizer generated broken code (not investigated further)
-- the generated code is very slow (probably because there is no optimization)
+- We hit two serious code generation bugs - detailed and fixed below
+- Enabling the optimizer breaks everything - we have not investigated this further
+- The maths routines in libgcc are written in C and make no used of the PDP-11's div and mul instructions
+- Consequently the generated code is very slow indeed
 
 **ACK issues:**
-- none!
+- None at all - everything worked very well out of the box and the Pi Spigot ran very quickly
 
-Based on this, I think ACK is probably the best choice at the moment
+Based on this, I think ACK (the Amsterdam Compiler Kit) is currently the best option
 
 # Useful links
 - [PDP-11 Programming Card from 1975](http://mim.update.uu.se/manuals/pdp11/pdpcard.pdf)
