@@ -33,13 +33,61 @@ For an explanation of how this works, see this [discussion](https://crypto.stanf
 
 For it to produce correct results, it needs 32-bit arithmetic (longs in C on the PDP-11).
 
-Here are links to the three chapters of the adventure:
-- [Attempt 1 - Compiling on V7 Unix in SIMH](#attempt-1---compiling-on-v7-unix-in-simh)
-- [Attempt 2 - Compiling on Linux using PCC PDP-11 Cross Compiler](#attempt-2---compiling-on-linux-using-pcc-pdp-11-cross-compiler)
-- [Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler](#attempt-3---compiling-on-linux-using-gcc-pdp-11-cross-compiler)
-- [Useful Links](#useful-links)
+Here are links to the four chapters of the adventure:
+- [Chapter 1 - Compiling with the V7 Unix Compiler in SIMH and later APOUT](#chapter-1---compiling-with-the-v7-unix-in-simh-and-later-APOUT)
+- [Chapter 2 - Compiling with the PCC PDP-11 Cross Compiler](#chapter-2---compiling-with-the-pcc-pdp-11-cross-compiler)
+- [Chapter 3 - Compiling with the GCC PDP-11 Cross Compiler](#chapter-3---compiling-with-the-gcc-pdp-11-cross-compiler)
+- [Chapter 4 - Compiling with the ACK PDP-11 Cross Compiler](#chapter-4---compiling-with-the-ack-pdp-11-cross-compiler)
 
-# Attempt 1 - Compiling on V7 Unix in SIMH
+Here is a summary:
+
+| Compiler | Assembler | Maths Lib | Std C Lib | Spigot size | Spigit runtime |
+| -------- | --------- | --------- | --------- | ----------- | -------------- |
+| V7 Unix  | Yes       | Yes       | Yes       | 1950 bytes  | 15.82s         | 
+| PCC      | No        | No        | No        | 1616 bytes  | 17.45s         |
+| GCC      | Yes       | Yes       | No        | 1536 bytes  | 89.33s         |
+| ACK      | Yes       | Yes       | Yes       | 1568 bytes  | 17.49s         |
+
+The runtime is on PiTubeDirect on a Pi Zero using the Hognose build with the PDP-Debugger enabled.
+
+All of the source code can be found [here](https://github.com/hoglet67/pdp11pispigot).
+
+Summary of general issues:
+- The Pi Co Pro system calls uses different traps to V7 Unix system calls. This means that even if lib C is supported, you can't use any calls that use Unix system calls. Currently we have provided our own library for outc() and osword(). It might be possible to install a trap handler for some Unix system calls (like printing a character).
+- The Pi Co Pro expects code to start at 0x100 - we have managed to accomodate this in all the tool chains.
+
+Summary of V7 Unix Compiler issues:
+- the compiler syntax is archaic (pre K&R), limited types.
+- there is a [known issue](https://minnie.tuhs.org/PUPS/v7_longdivide_bug.txt) with long divide library on PDP 11/44 due to relying on undefined behaviour. This happens in APOUT, but not SIMH, Matchbox or PiTubeDirect.
+
+Summary of PCC issues:
+- PCC doesn't include an assembler, so an external assembler must be used:
+   - V7 Unix assembler works well
+   - GCC PDP-11 assmembler works less well for two reasons:
+      - extended branch istructions (JBR/JCC) are not supported 
+      - the default number base is decimal not octal (I have a fix for this in PCC)
+
+Summary of GCC issues:
+- hit two code generation bug; fixed below
+- the optimizer generated broken code (not investigated further)
+- the generated code is very slow (probably because there is no optimization)
+
+Summary of ACK issues:
+- none!
+
+Based on this, I think ACK is probably the best choice at the moment
+
+Useful links:
+- [PDP-11 Programming Card from 1975](http://mim.update.uu.se/manuals/pdp11/pdpcard.pdf)
+- [Developing for a PDP-11](http://docs.cslabs.clarkson.edu/wiki/Developing_for_a_PDP-11)
+- [Diane's PDP-11 Page](http://www.diane-neisius.de/pdp11/index_E.html)
+- [subgeniuskitty - PDP-11 Cross-Compiling - Building a cross compiler with GCC for pdp11-aout.](https://subgeniuskitty.com/development/pdp-11/modern_c_software_development/pdp11-cross-compiler)
+- [C Programming on a bare metal PDP-11](https://www.teckelworks.com/2020/03/c-programming-on-a-bare-metal-pdp-11/)
+- [BBC Basic for the PDP-11](https://mdfs.net/Software/PDP11/BBCBasic) (Jonathan Harston)
+- [PDP-11 CoProcessor Technical Reference](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (Jonathan Harston)
+- [MMB/SSD Utils in perl](https://sweh.spuddy.org/Beeb/mmb_utils.html) (Stephen Harris)
+
+# Chapter 1 - Compiling with the V7 Unix Compiler in SIMH and later APOUT
 
 I followed [these instructions](https://www.jdpressman.com/2015/11/27/how-to-emulate-unix-v7-using-SIMH-(2015).html
 ) to get [V7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) running on SIMH.
@@ -131,7 +179,7 @@ There are a number of problems:
 
 So let's try a slighlty more modern C compiler: PCC...
 
-# Attempt 2 - Compiling on Linux using PCC PDP-11 Cross Compiler
+# Chapter 2 - Compiling with the PCC PDP-11 Cross Compiler
 
 PCC (Portable C Compiler) is a C compiler that was written by Stephen C. Johnson of Bell Labs in the mid-1970s. A new (circa 2008) version of PCC is now maintained by Anders Magnusson. The website is [here](http://pcc.ludd.ltu.se)
 
@@ -325,7 +373,7 @@ My guess is this is a bug in PCC, but it could conceivably be an incompatibility
 
 More later...
 
-# Attempt 3 - Compiling on Linux using GCC PDP-11 Cross Compiler
+# Chapter 3 - Compiling with the GCC PDP-11 Cross Compiler
 
 There is still a PDP-11 target present in GCC, and it seems to have been [actively maintained](https://github.com/gcc-mirror/gcc/commits/master/gcc/config/pdp11) from 2004 to 2018 by Paul Koning, so I had high hopes of it working.
 
@@ -533,15 +581,9 @@ With -O1, -O2, -O3 it generates: 3140343800000000....
 
 I'm currently undecided about whether to upstream the GCC compiler fixes.
 
-# Useful links
+# Chapter 4 - Compiling with the ACK PDP-11 Cross Compiler
 
-- [PDP-11 Programming Card from 1975](http://mim.update.uu.se/manuals/pdp11/pdpcard.pdf)
-- [Developing for a PDP-11](http://docs.cslabs.clarkson.edu/wiki/Developing_for_a_PDP-11)
-- [Diane's PDP-11 Page](http://www.diane-neisius.de/pdp11/index_E.html)
-- [subgeniuskitty - PDP-11 Cross-Compiling - Building a cross compiler with GCC for pdp11-aout.](https://subgeniuskitty.com/development/pdp-11/modern_c_software_development/pdp11-cross-compiler)
-- [C Programming on a bare metal PDP-11](https://www.teckelworks.com/2020/03/c-programming-on-a-bare-metal-pdp-11/)
-- [BBC Basic for the PDP-11](https://mdfs.net/Software/PDP11/BBCBasic) (Jonathan Harston)
-- [PDP-11 CoProcessor Technical Reference](https://mdfs.net/Docs/Books/PDP11CoPro/Technical) (Jonathan Harston)
-- [MMB/SSD Utils in perl](https://sweh.spuddy.org/Beeb/mmb_utils.html) (Stephen Harris)
+ACK is the Amsterdam Compiler Kit, originally developed by Andrew Tanenbaum and Ceriel Jacobs in the 1980s, later ported to Linux by David Given. It's now an actively maintained [github project](https://github.com/davidgiven/ack).
 
+ACK included a PDP-11 backend, support for the standard C library (libc) and doesn't require the use of a third-party assembler.
 
