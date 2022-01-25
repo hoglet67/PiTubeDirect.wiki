@@ -74,7 +74,7 @@ Notes:
 4. GCC doesn't support compiling libC for PDP-11
 5. Benchmarked is on PiTubeDirect on a Pi Zero using the Hognose build with the PDP-Debugger enabled
 
-All of the source code can be found [here](https://github.com/hoglet67/pdp11pispigot), including a [build script](https://github.com/hoglet67/pdp11pispigot/blob/master/build.sh) that generates all of executables.
+All the source code for the tests can be found [here](https://github.com/hoglet67/pdp11pispigot), including a [build script](https://github.com/hoglet67/pdp11pispigot/blob/master/build.sh) that generates all of the executables.
 
 **General issues:**
 - The Pi Co Pro system calls uses different traps to V7 Unix system calls. This means that even if lib C is supported, you can't use any calls that use Unix system calls. Currently we have provided our own library for outc() and osword(). It might be possible to install a trap handler for some Unix system calls (like printing a character).
