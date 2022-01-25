@@ -33,13 +33,15 @@ For an explanation of how this works, see this [discussion](https://crypto.stanf
 
 For it to produce correct results, it needs 32-bit arithmetic (longs in C on the PDP-11).
 
+# Results
+
 Here are links to the four chapters of the adventure:
 - [Chapter 1 - Compiling with the V7 Unix Compiler in SIMH and later APOUT](#chapter-1---compiling-with-the-v7-unix-in-simh-and-later-APOUT)
 - [Chapter 2 - Compiling with the PCC PDP-11 Cross Compiler](#chapter-2---compiling-with-the-pcc-pdp-11-cross-compiler)
 - [Chapter 3 - Compiling with the GCC PDP-11 Cross Compiler](#chapter-3---compiling-with-the-gcc-pdp-11-cross-compiler)
 - [Chapter 4 - Compiling with the ACK PDP-11 Cross Compiler](#chapter-4---compiling-with-the-ack-pdp-11-cross-compiler)
 
-Here is a summary:
+# Summary 
 
 | Compiler | Assembler | Maths Lib | Std C Lib | Spigot size | Spigit runtime |
 | -------- | --------- | --------- | --------- | ----------- | -------------- |
@@ -52,32 +54,37 @@ The runtime is on PiTubeDirect on a Pi Zero using the Hognose build with the PDP
 
 All of the source code can be found [here](https://github.com/hoglet67/pdp11pispigot).
 
-Summary of general issues:
+**General issues:**
 - The Pi Co Pro system calls uses different traps to V7 Unix system calls. This means that even if lib C is supported, you can't use any calls that use Unix system calls. Currently we have provided our own library for outc() and osword(). It might be possible to install a trap handler for some Unix system calls (like printing a character).
 - The Pi Co Pro expects code to start at 0x100 - we have managed to accomodate this in all the tool chains.
 
-Summary of V7 Unix Compiler issues:
+**V7 Unix Compiler issues:**
 - the compiler syntax is archaic (pre K&R), limited types.
 - there is a [known issue](https://minnie.tuhs.org/PUPS/v7_longdivide_bug.txt) with long divide library on PDP 11/44 due to relying on undefined behaviour. This happens in APOUT, but not SIMH, Matchbox or PiTubeDirect.
+- code generation bug (worked around [here](https://github.com/hoglet67/pdp11pispigot/commit/70bb4f8f))
 
-Summary of PCC issues:
+**PCC issues:**
 - PCC doesn't include an assembler, so an external assembler must be used:
    - V7 Unix assembler works well
    - GCC PDP-11 assmembler works less well for two reasons:
       - extended branch istructions (JBR/JCC) are not supported 
       - the default number base is decimal not octal (I have a fix for this in PCC)
+- some remaining bugs in PDP code generation:
+   - PMINI output 00780078 instead of 00000000
+   - PTEST fails on unsigned long division tests
+   - PSPIGIT doesn't correctly report the run time
 
-Summary of GCC issues:
+**GCC issues:**
 - hit two code generation bug; fixed below
 - the optimizer generated broken code (not investigated further)
 - the generated code is very slow (probably because there is no optimization)
 
-Summary of ACK issues:
+**ACK issues:**
 - none!
 
 Based on this, I think ACK is probably the best choice at the moment
 
-Useful links:
+# Useful links
 - [PDP-11 Programming Card from 1975](http://mim.update.uu.se/manuals/pdp11/pdpcard.pdf)
 - [Developing for a PDP-11](http://docs.cslabs.clarkson.edu/wiki/Developing_for_a_PDP-11)
 - [Diane's PDP-11 Page](http://www.diane-neisius.de/pdp11/index_E.html)
