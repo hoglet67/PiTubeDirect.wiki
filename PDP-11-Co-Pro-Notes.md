@@ -51,7 +51,7 @@ Ultimately, all four compilers produced working code that we were able to run on
 # Details
 
 Here are links to the four chapters of the adventure:
-- [Chapter 1 - Compiling with the V7 Unix Compiler in SIMH and later APOUT](#chapter-1---compiling-with-the-v7-unix-in-simh-and-later-APOUT)
+- [Chapter 1 - Compiling with the V7 Unix Compiler in SIMH and later APOUT](#chapter-1---compiling-with-the-v7-unix-compiler-in-simh-and-later-APOUT)
 - [Chapter 2 - Compiling with the PCC PDP-11 Cross Compiler](#chapter-2---compiling-with-the-pcc-pdp-11-cross-compiler)
 - [Chapter 3 - Compiling with the GCC PDP-11 Cross Compiler](#chapter-3---compiling-with-the-gcc-pdp-11-cross-compiler)
 - [Chapter 4 - Compiling with the ACK PDP-11 Cross Compiler](#chapter-4---compiling-with-the-ack-pdp-11-cross-compiler)
