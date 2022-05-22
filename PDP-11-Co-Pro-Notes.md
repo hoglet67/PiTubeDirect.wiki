@@ -93,9 +93,9 @@ All the source code for the tests can be found [here](https://github.com/hoglet6
       - the default number base is decimal not octal (we worked around this in PCC by adding 0 prefixes)
       - extended branch istructions (JBR/JCC) are not supported and cannot be fakes with macros
 - Some bugs remain in PCC's PDP-11 code generation that affected our test programs:
-   - PMINI output 00780078 instead of 00000000
+   - PMINI output 00780078 instead of 00000078
    - PTEST fails on unsigned long division tests
-   - PSPIGIT doesn't correctly report the run time
+   - PSPIGIT doesn't correctly report the run time (since fixed)
 
 **GCC issues:**
 - We hit two serious code generation bugs - detailed and fixed below
