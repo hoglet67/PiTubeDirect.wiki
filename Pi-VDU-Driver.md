@@ -51,7 +51,6 @@ To enable it, edit cmdline.txt set vdu=1:
 ```
 copro=24 copro1_speed=3 copro3_speed=4 tube_delay=0 elk_mode=0 vdu=1
 ```
-
 Connect a HDMI cable/monitor up to the Pi and power up the system.
 
 You should see the following screen:
