@@ -4,7 +4,7 @@ PiTubeDirect is a simple, cheap, and compact way to add a second processor to yo
 
 Second processors used to cost hundreds or thousands, and some are very rare and still expensive. With PiTubeDirect you just add a simple interface to a Raspberry Pi and connect directly to the Tube socket. It can be fitted under a Beeb or inside a Master, or just cable-connected.
 
-The minimal configuration would use:
+The minimal DIY configuration would use:
 - a 40 pin IDC cable
 - a pair of 74LVC245A level shifters which change the tube interface from 5V to 3.3V levels
 - a Raspberry Pi Zero or any Raspberry Pi you already have
