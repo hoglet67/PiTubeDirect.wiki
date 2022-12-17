@@ -13,7 +13,7 @@ The recommended models are the Pi Zero, the Pi Zero 2 and the Pi 3A+, because of
 - power consumption
 - form factor
 
-If you plan to make use of the Hognose [Pi VDU Driver](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Driver) then you'll need to confirm the HDMI port on the Pi is accessible. As this depends on the particular level shifter being used, it's not possible to offer general advice here. Please consult the supplier of the level shifter.
+If you plan to make use of the Hognose [Pi VDU Driver](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Driver) then you'll need to confirm the HDMI port on the Pi is accessible. As this depends on the particular level shifter being used, it's not possible to offer general advice here. Please consult the supplier of your level shifter.
 
 The following Pi Models are NOT supported:
 - Raspberry Pi CM1 (all revisions)
