@@ -12,17 +12,34 @@ The minimal DIY configuration would use:
 
 The bill-of-materials for this is approximately ten pounds. But for a little more money you can buy one ready made: see [[Level Shifter Options]].
 
-With this project you will have a configurable coprocessor which can be powered by the Beeb and fitted inside it, with a choice of:
-- 274MHz 65C102 (`*FX 151,230,0`)
--   3MHz 65C102 (`*FX 151,230,1`) (for games compatibility)
-- 112MHz Z80    (`*FX 151,230,4`)
--  63MHz 80286  (`*FX 151,230,8`)
--  27MHz 6809   (`*FX 151,230,9`)
--  59MHz ARM2   (`*FX 151,230,12`)
--  35MHz 32016  (`*FX 151,230,13`)
-- null co-pro   (`*FX 151,230,14`) (to save having to power off the pi)
--  1000MHz ARMnative (`*FX 151,230,15`) 
-
+With this project you will have a choice of many different Co Processor:
+```
+ n   Processor - *FX 151,230,n
+ 0 * 65C02 (fast)
+ 1   65C02 (3MHz, for games compatbility)
+ 2   65C102 (fast)
+ 3   65C102 (4MHz, for games compatbility)
+ 4   Z80 (1.21)
+ 5   Z80 (2.00)
+ 6   Z80 (2.2c)
+ 7   Z80 (2.30)
+ 8   80286
+ 9   MC6809
+11   PDP-11
+12   ARM2
+13   32016
+14   Disable
+15   ARM Native
+16   LIB65C02 64K
+17   LIB65C02 256K Turbo
+18   65C816 (Dossy)
+19   65C816 (ReCo)
+20   OPC5LS
+21   OPC6
+22   OPC7
+24   65C02 (JIT)
+28   Ferranti F100-L
+```
 Equivalent speeds are approximate. Generally a Pi 3 will run faster than a Pi 1. For ideas to exercise each of the CPU models, see [[Examples for each CoPro core]].
 
 ### On This Page
