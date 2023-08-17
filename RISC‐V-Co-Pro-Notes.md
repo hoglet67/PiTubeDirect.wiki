@@ -4,8 +4,8 @@ The indigo release of PiTubeDirect (under development) includes an experimental 
 
 More specifically, there is:
 * the RISC-V Co Processor itself (Co Pro number 23, based on the [Mini RV32ima](https://github.com/cnlohr/mini-rv32ima) emulator)
-* the RISC-V Tube ROM, written in assembler, that provides a MOS-like API
-* a low level RISC-V debugger (break points, single step disassembler, etc accessed via the Pi serial port)
+* the [RISC-V Tube ROM](https://github.com/hoglet67/PiTubeDirect/blob/indigo-dev-riscv/src/riscv/tuberom_riscv.s), written in assembler, that provides a MOS API
+* a low level RISC-V debugger (break points, single step disassembler, etc. accessed via the Pi serial port)
 * a standard RISC-V GCC toolchain that allows C/assembler programs to be compiled and linked with newlib-nano
 * a sample application (written in C) that calculates Pi
 * a port of Richard Russell's BBC Basic that supports 32/64 bit integers and 64-bit floats
@@ -337,21 +337,124 @@ Here is a current API documentation extracted from the RISC-V Tube ROM source co
 # --------------------------------------------------------------
 ```
 
-
-
 # RISC-V Debugger
 
-# RISC-V GCC Toolchain
+The RISC-V Debugger works the same as the other PiTubeDirect debuggers.
 
-# Sample Application
+To use it, edit the config.txt file to select the debug kernel, and connect a Pi Serial cable to the serial port on the PiTubeDirect level shifter.
 
-# Port of Richard Russell's BBC Basic
+The Help command lists the available commands:
+```
+>> help
+PiTubeDirect debugger
+    cpu = RISCV
+   base = 16
+  width =  8 bits (1 byte)
 
+Commands:
+    info 
+    help [ <command> ]
+continue 
+    step [ <num instructions> ]
+    next 
+    regs [ <name> [ <value> ]]
+   traps 
+     dis <start> [ <end> ]
+    fill <start> <end> <data>
+     crc <start> <end>
+     mem <start> [ <end> ]
+      rd <address>
+      wr <address> <data>
+   trace <interval> 
+   clear <address> | <number>
+    list 
+  breakx <address> [ <mask> ]
+  watchx <address> [ <mask> ]
+  breakr <address> [ <mask> ]
+  watchr <address> [ <mask> ]
+  breakw <address> [ <mask> ]
+  watchw <address> [ <mask> ]
+    base 8 | 16
+   width 8 | 16 | 32
+```
 
+# RISC-V GNU Toolchain
 
+To compile C programs to run on the RISC-V Coprocessor, you need to build the [RISC-V GNU toolchain](https://github.com/riscv-collab/riscv-gnu-toolchain) with some options specific to the RISC-V architecture used by PiTubeDirect:
+
+Create a directory for the RISC-V GCC binaries:
+```
+sudo mkdir /opt/riscv
+sudo chown $USER:$USER /opt/riscv
+```
+Clone the main RISC-V GNU repository:
+```
+git clone https://github.com/riscv/riscv-gnu-toolchain
+cd riscv-gnu-toolchain
+```
+Install the prerequisites needed by the build:
+```
+sudo apt-get install autoconf automake autotools-dev curl python3 python3-pip libmpc-dev libmpfr-dev libgmp-dev gawk build-essential bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build git cmake libglib2.0-dev
+```
+(these are the dependencies for Ubuntu, see the [README](https://github.com/riscv-collab/riscv-gnu-toolchain#prerequisites) for other operating systems)
+```
+Configure the target toolchain to match PiTubeDirect's Co Processor:
+```
+./configure --target=riscv32-unknown-elf --prefix=/opt/riscv --with-arch=rv32ima --with-abi=ilp32 
+```
+And run the build:
+```
+make
+```
+The build can take a very long time (hours on an older machine)
+
+When it's complete, you should have the following binaries available:
+```
+$ ls -l /opt/riscv/bin/
+total 493664
+-rwxr-xr-x 1 dmb dmb   5677944 Jul 29 12:16 riscv32-unknown-elf-addr2line
+-rwxr-xr-x 2 dmb dmb   5918048 Jul 29 12:16 riscv32-unknown-elf-ar
+-rwxr-xr-x 2 dmb dmb   8469368 Jul 29 12:16 riscv32-unknown-elf-as
+-rwxr-xr-x 2 dmb dmb   7014016 Jul 29 13:17 riscv32-unknown-elf-c++
+-rwxr-xr-x 1 dmb dmb   5624176 Jul 29 12:16 riscv32-unknown-elf-c++filt
+-rwxr-xr-x 1 dmb dmb   7007296 Jul 29 13:17 riscv32-unknown-elf-cpp
+-rwxr-xr-x 1 dmb dmb    282992 Jul 29 12:16 riscv32-unknown-elf-elfedit
+-rwxr-xr-x 2 dmb dmb   7014016 Jul 29 13:17 riscv32-unknown-elf-g++
+-rwxr-xr-x 2 dmb dmb   6991176 Jul 29 13:17 riscv32-unknown-elf-gcc
+-rwxr-xr-x 2 dmb dmb   6991176 Jul 29 13:17 riscv32-unknown-elf-gcc-12.2.0
+-rwxr-xr-x 1 dmb dmb    167384 Jul 29 13:17 riscv32-unknown-elf-gcc-ar
+-rwxr-xr-x 1 dmb dmb    167272 Jul 29 13:17 riscv32-unknown-elf-gcc-nm
+-rwxr-xr-x 1 dmb dmb    167288 Jul 29 13:17 riscv32-unknown-elf-gcc-ranlib
+-rwxr-xr-x 1 dmb dmb   4810480 Jul 29 13:17 riscv32-unknown-elf-gcov
+-rwxr-xr-x 1 dmb dmb   3459136 Jul 29 13:17 riscv32-unknown-elf-gcov-dump
+-rwxr-xr-x 1 dmb dmb   3727552 Jul 29 13:17 riscv32-unknown-elf-gcov-tool
+-rwxr-xr-x 1 dmb dmb 151378264 Jul 29 13:39 riscv32-unknown-elf-gdb
+-rwxr-xr-x 1 dmb dmb      4627 Jul 29 13:39 riscv32-unknown-elf-gdb-add-index
+-rwxr-xr-x 1 dmb dmb   6373608 Jul 29 12:16 riscv32-unknown-elf-gprof
+-rwxr-xr-x 4 dmb dmb   9062016 Jul 29 12:16 riscv32-unknown-elf-ld
+-rwxr-xr-x 4 dmb dmb   9062016 Jul 29 12:16 riscv32-unknown-elf-ld.bfd
+-rwxr-xr-x 1 dmb dmb 196518032 Jul 29 13:17 riscv32-unknown-elf-lto-dump
+-rwxr-xr-x 2 dmb dmb   5746992 Jul 29 12:16 riscv32-unknown-elf-nm
+-rwxr-xr-x 2 dmb dmb   6573960 Jul 29 12:16 riscv32-unknown-elf-objcopy
+-rwxr-xr-x 2 dmb dmb   9496320 Jul 29 12:16 riscv32-unknown-elf-objdump
+-rwxr-xr-x 2 dmb dmb   5918072 Jul 29 12:16 riscv32-unknown-elf-ranlib
+-rwxr-xr-x 2 dmb dmb   4591992 Jul 29 12:16 riscv32-unknown-elf-readelf
+-rwxr-xr-x 1 dmb dmb   9295384 Jul 29 13:39 riscv32-unknown-elf-run
+-rwxr-xr-x 1 dmb dmb   5667760 Jul 29 12:16 riscv32-unknown-elf-size
+-rwxr-xr-x 1 dmb dmb   5685432 Jul 29 12:16 riscv32-unknown-elf-strings
+-rwxr-xr-x 2 dmb dmb   6573960 Jul 29 12:16 riscv32-unknown-elf-strip
+```
+To makes these commands available, add /opt/riscv/bin to your path:
+```
+export PATH=/opt/riscv/bin:$PATH
+```
+# Building Sample Application
+
+TODO:
 
 # RISC-V BBC Basic
 
+TODO:
 
 
 
