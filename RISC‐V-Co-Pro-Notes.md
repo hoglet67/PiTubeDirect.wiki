@@ -397,7 +397,7 @@ Install the prerequisites needed by the build:
 sudo apt-get install autoconf automake autotools-dev curl python3 python3-pip libmpc-dev libmpfr-dev libgmp-dev gawk build-essential bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build git cmake libglib2.0-dev
 ```
 (these are the dependencies for Ubuntu, see the [README](https://github.com/riscv-collab/riscv-gnu-toolchain#prerequisites) for other operating systems)
-```
+
 Configure the target toolchain to match PiTubeDirect's Co Processor:
 ```
 ./configure --target=riscv32-unknown-elf --prefix=/opt/riscv --with-arch=rv32ima --with-abi=ilp32 
