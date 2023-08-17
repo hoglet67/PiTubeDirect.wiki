@@ -10,6 +10,8 @@
 
 [PDP-11 Co Pro Notes](PDP-11-Co-Pro-Notes)
 
+[RISC-V Co Pro Notes](RISC-V-Co-Pro-Notes)
+
 [[Development Diary]]
 
 [[Pi VDU Driver]]
