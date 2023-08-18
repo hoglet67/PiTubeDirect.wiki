@@ -36,6 +36,21 @@ There is currently no support for floating point at the instruction level, but t
 
 The rational for excluding floating point from the core is to allow the PiTubeDirect RISC-V Co Processor to be compatible with a future hardware RISC-V Co Processor implemented in the FPGA-based Matchbox Co Processor platform. This hardware is very resource limited, and hardware floating point is definitely out of scope. This decision could be revisited in the future.
 
+At the moment, there is 16MB of RAM available to the RISC-V Co Processor. This is fixed, but could be increased if necessary.
+
+The current memory map is:
+```
+&00000000-&00F7FFFF : User RAM
+&00F80000-&00FBFFFF : Spare, can used for a language (256KB)
+&00FC0000-&00FFFFDF : Tube ROM (256KB, 5K used)
+&00FFFFE0-&00FFFFFF : Tube Registers
+```
+OSBYTE &83 returns the start of user RAM as &00000000.
+
+OSBYTE &84 returns the end of user RAM as &00F80000.
+
+The default stack is starts just below &00F80000.
+
 # RISC-V Tube ROM
 
 The RISC-V Tube ROM provides:
@@ -47,8 +62,6 @@ The RISC-V Tube ROM provides:
 
 Much of this is derived from Jonathan Harston's various Tube ROMs, most notably the [PDP11 Tube ROM](https://mdfs.net/Docs/Books/PDP11CoPro/Technical).
 
-## Build-in Commands
-
 The following commands are built in to the RISC-V Tube ROM
 ```
 *HELP
@@ -57,7 +70,7 @@ The following commands are built in to the RISC-V Tube ROM
 *PI <decimal>
 ```
 
-## RISC-V MOS API
+# RISC-V MOS API
 
 The MOS API makes use of the RISC-V ecall (environment call) instruction, with the following conventions:
 - a0..a6 contain the API parameters
@@ -463,7 +476,68 @@ TODO:
 
 # RISC-V BBC Basic
 
-TODO:
+An experimental port of Richard Russell's BBC Basic is available here:
 
+TODO: Add link
+
+This disc image is bootable, and will load RVBASIC to correct address, then *GO to the start address. It also contains a few example programs: SPHERE, CLOCKSP and TSTEST. The latter is Tom Seddon's file system test suite, which needs to be run from ADFS.
+
+The memory map when BBC Basic is running is:
+```
+&00000000-&0000FFFF : Basic String Buffer (64KB)
+&00010000-&00010BFF : Basic Miscellaneous Buffers 3KB)
+&00010C00           : default PAGE
+&00780000           : default HIMEM (about half of available memory)
+&00F00000           : maximum HIMEM
+&00F00000-&00F3FFFF : C language heap (256KB, grows upwards)
+&00F40000-&00F7FFFF : RISC-V stack (256KB, grows downwards)
+&00F80000-&00FBFFFF : BBC Basic (256KB, 140KB used)
+&00FC0000-&00FFFFDF : Tube ROM (256KB, 5K used)
+&00FFFFE0-&00FFFFFF : Tube Registers
+```
+
+To rebuild BBC Basic from source, there are two dependencies:
+* the RISC-V GNU toolchain (see above)
+* Stephen Harris's [mmbutils](https://sweh.spuddy.org/Beeb/mmb_utils.html) (to build the .ssd disk image)
+
+These tools need to be available on your PATH.
+
+To build the disk image from source:
+```
+git clone https://github.com/hoglet67/BBCSDL.git
+cd BBCSDL/console/riscv
+make
+```
+This should result in:
+```
+riscv32-unknown-elf-as -I ../../include -march=rv32im_zicsr -mabi=ilp32 crt0.s -o crt0.o
+riscv32-unknown-elf-gcc --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/riscv_wrapper.c -o riscv_wrapper.o
+riscv32-unknown-elf-gcc --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/bbmain.c -o bbmain.o
+riscv32-unknown-elf-gcc --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/bbexec.c -o bbexec.o
+riscv32-unknown-elf-gcc -Wno-array-bounds --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/bbeval.c -o bbeval.o
+riscv32-unknown-elf-as -I ../../include -march=rv32im_zicsr -mabi=ilp32 ../../../BBCSDL/src/bbdata_riscv.s -o bbdata.o
+riscv32-unknown-elf-gcc --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/bbasmb_riscv.c -o bbasmb.o
+riscv32-unknown-elf-gcc crt0.o riscv_wrapper.o bbmain.o bbexec.o bbeval.o bbdata.o bbasmb.o --specs=nano.specs -u _printf_float -lm -nostartfiles -Tbbcbasic.ld  -Os -o bbcbasic
+/opt/riscv/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: bbcbasic has a LOAD segment with RWX permissions
+riscv32-unknown-elf-objcopy -O binary bbcbasic RVBASIC
+rm -f rvbasic.ssd
+beeb blank_ssd rvbasic.ssd
+Blank rvbasic.ssd created
+beeb title rvbasic.ssd "RISC-V BASIC"
+rvbasic.ssd updated
+beeb putfile rvbasic.ssd RVBASIC
+beeb putfile rvbasic.ssd examples/*
+beeb opt4 rvbasic.ssd 3
+beeb info rvbasic.ssd
+Disk title: RISC-V BASIC (1)  Disk size: &320 - 200K
+Boot Option: 3 (EXEC)   File count: 5
+
+Filename:  Lck Lo.add Ex.add Length Sct
+$.TSTEST       000000 000000 0029D8 244
+$.SPHERE       000000 000000 00014F 242
+$.CLOCKSP      000000 000000 000BE0 236
+$.!BOOT        000000 000000 000020 235
+$.RVBASIC      000000 000000 023284 002
+```
 
 
