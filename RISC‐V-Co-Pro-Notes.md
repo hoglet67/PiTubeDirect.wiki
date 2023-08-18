@@ -11,7 +11,7 @@
 
 The indigo release of PiTubeDirect (under development) includes an experimental RISC-V Co Processor.
 
-More specifically, there is:
+This includes:
 * the RISC-V Co Processor itself (Co Pro number 23, based on the [Mini RV32ima](https://github.com/cnlohr/mini-rv32ima) emulator)
 * the [RISC-V Tube ROM](https://github.com/hoglet67/PiTubeDirect/blob/indigo-dev-riscv/src/riscv/tuberom_riscv.s), written in assembler, that provides a MOS API
 * a low level RISC-V debugger (break points, single step disassembler, etc. accessed via the Pi serial port)
