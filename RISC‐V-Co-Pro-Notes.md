@@ -28,7 +28,7 @@ The RISC-V Co Processor has been assigned Co Pro number 23, so can be selected u
 *FX 151,230,23
 <control break>
 ```
-This coprocessor uses the [Mini RV32ima](https://github.com/cnlohr/mini-rv32ima) emulator, which emulates the rv32ima flavour of RISC-V. This includes the 32-bit integer core, plus the multiple/divide and atomic operation extensions.
+This RISC-V Co Processor uses the [Mini RV32ima](https://github.com/cnlohr/mini-rv32ima) emulator, which emulates the rv32ima flavour of RISC-V. This includes the 32-bit integer core, plus the multiple/divide and atomic operation extensions.
 
 There is currently no support for floating point at the instruction level, but there are two ways that floating point can be added:
 - using a undefined instruction handler and a software emulation
