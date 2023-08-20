@@ -495,6 +495,16 @@ The memory map when BBC Basic is running is:
 &00FC0000-&00FFFFDF : Tube ROM (256KB, 5K used)
 &00FFFFE0-&00FFFFFF : Tube Registers
 ```
+RISC-V BBC Basic includes a build-in assembker.
+
+For the RISC-V instruction set, see [RISC-V Reference](https://github.com/jameslzhu/riscv-card/blob/master/riscv-card.pdf) by James Zhu
+
+The following instructions are available:
+- all RV32I Base Integer instructions
+- all RV32M Multiple Extension
+- all Pseudo Instructions, except load/store global
+
+https://github.com/jameslzhu/riscv-card/blob/master/riscv-card.pdf
 
 To rebuild BBC Basic from source, there are two dependencies:
 * the RISC-V GNU toolchain (see above)
