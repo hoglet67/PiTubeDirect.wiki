@@ -493,7 +493,7 @@ It's not possible to use *RUN with DFS-based filesystems, because they only prov
 
 ## RVBASIC program format
 
-Richard Russell's BBC BASICs use a different line structure when storing BASIC programs in memory compared to Acorn's 6502 BBC BASICs:
+Richard Russell's BBC BASICs use a different line structure when storing BASIC programs in memory compared to Acorn's 6502 BBC BASICs.
 
 The line structure with Richard Russell's BBC BASICs is:
 ```
@@ -509,6 +509,8 @@ The line structure with Acorn's BBC BASIC is:
 <0D><Line Number MSB><Line Number LSB><Line Length>
 <0D><FF?
 ```
+See: https://beebwiki.mdfs.net/Program_format for more details.
+
 In practice, this means that attempting to LOAD an Acorn 6502 BASIC program into RISC-V BASIC will result in a Bad Program error.
 
 To work around this, you must first write the 6502 BASIC program out as a plain text file, using *SPOOL. On the 6502 BASIC:
