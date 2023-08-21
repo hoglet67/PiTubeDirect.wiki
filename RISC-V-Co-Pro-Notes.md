@@ -480,7 +480,54 @@ An experimental port of Richard Russell's BBC Basic is available here:
 
 TODO: Add link
 
+## Running RVBASIC
+
 This disc image is bootable, and will load RVBASIC to correct address, then *GO to the start address. It also contains a few example programs: SPHERE, CLOCKSP and TSTEST. The latter is Tom Seddon's file system test suite, which needs to be run from ADFS.
+
+The !BOOT script executes the following commands to start RVBASIC:
+```
+*LOAD RVBASIC F80000
+*GO F80000
+```
+It's not possible to use *RUN with DFS-based filesystems, because they only provide 18-bits of addressing, and 24 is needed to load at F80000.
+
+## RVBASIC program format
+
+Richard Russell's BBC BASICs use a different line structure when storing BASIC programs in memory compared to Acorn's 6502 BBC BASICs:
+
+The line structure with Richard Russell's BBC BASICs is:
+```
+<Line Length><Line Number LSB><Line Number MSB><0D>
+...
+<Line Length><Line Number LSB><Line Number MSB><0D>
+<00> <FF> <FF>
+```
+The line structure with Acorn's BBC BASIC is:
+```
+<0D><Line Number MSB><Line Number LSB><Line Length>
+...
+<0D><Line Number MSB><Line Number LSB><Line Length>
+<0D><FF?
+```
+In practice, this means that attempting to LOAD an Acorn 6502 BASIC program into RISC-V BASIC will result in a Bad Program error.
+
+To work around this, you must first write the 6502 BASIC program out as a plain text file, using *SPOOL. On the 6502 BASIC:
+```
+LOAD "MYPROG"
+*SPOOL MYPROGR
+LIST
+*SPOOL
+```
+Then on the RISCV BASIC:
+```
+*EXEC MYPROGR
+```
+In fact, you will find that LOAD also works with plain text files:
+```
+LOAD "MYPROGR"
+```
+
+## RVBASIC Memory Map
 
 The memory map when BBC Basic is running is:
 ```
@@ -495,16 +542,19 @@ The memory map when BBC Basic is running is:
 &00FC0000-&00FFFFDF : Tube ROM (256KB, 5K used)
 &00FFFFE0-&00FFFFFF : Tube Registers
 ```
+
+## RVBASIC Assembler
+
 RISC-V BBC Basic includes a build-in assembker.
 
-For the RISC-V instruction set, see [RISC-V Reference](https://github.com/jameslzhu/riscv-card/blob/master/riscv-card.pdf) by James Zhu
+For details on the the RISC-V instruction set, see the [RISC-V Reference](https://github.com/jameslzhu/riscv-card/blob/master/riscv-card.pdf) by James Zhu
 
 The following instructions are available:
 - all RV32I Base Integer instructions
 - all RV32M Multiple Extension
 - all Pseudo Instructions, except load/store global
 
-https://github.com/jameslzhu/riscv-card/blob/master/riscv-card.pdf
+## Rebuilding RVBASIC from source
 
 To rebuild BBC Basic from source, there are two dependencies:
 * the RISC-V GNU toolchain (see above)
@@ -549,5 +599,5 @@ $.CLOCKSP      000000 000000 000BE0 236
 $.!BOOT        000000 000000 000020 235
 $.RVBASIC      000000 000000 023284 002
 ```
-
+The result is a bootable single sided disk image (rvbasic.ssd)
 
