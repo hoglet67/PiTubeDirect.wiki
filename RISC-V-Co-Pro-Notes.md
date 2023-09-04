@@ -102,7 +102,7 @@ The API function numbers are as follows:
     OS_HANDLERS    14
     OS_ERROR       15
 ```
-The API parameters and result registers are specific to the function. The API is based on JHG's [PDP11 MOS API](https://mdfs.net/Docs/Books/PDP11CoPro/Technical).
+The API parameters and result registers are specific to the function. The API is based on JGH's [PDP11 MOS API](https://mdfs.net/Docs/Books/PDP11CoPro/Technical).
 
 Here is a current API documentation extracted from the RISC-V Tube ROM source code:
 ```
