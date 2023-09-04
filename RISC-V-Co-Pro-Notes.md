@@ -477,8 +477,7 @@ TODO:
 # RISC-V BBC Basic
 
 An experimental port of Richard Russell's BBC Basic is available here:
-
-TODO: Add link
+https://github.com/hoglet67/BBCSDL/releases
 
 ## Running RVBASIC
 
