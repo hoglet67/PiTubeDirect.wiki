@@ -79,7 +79,7 @@ The MOS API makes use of the RISC-V ecall (environment call) instruction, with t
 
 Here is an example of calling OSWRCH:
 ```
-    li      a7, 4
+    li      a7, 0xAC0004
     li      a0, 'X'
     ecall
 ```
