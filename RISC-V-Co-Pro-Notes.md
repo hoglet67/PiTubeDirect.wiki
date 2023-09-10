@@ -85,22 +85,22 @@ Here is an example of calling OSWRCH:
 ```
 The API function numbers are as follows:
 ```
-    OS_QUIT         0
-    OS_CLI          1
-    OS_BYTE         2
-    OS_WORD         3
-    OS_WRCH         4
-    OS_NEWL         5
-    OS_RDCH         6
-    OS_FILE         7
-    OS_ARGS         8
-    OS_BGET         9
-    OS_BPUT        10
-    OS_GBPB        11
-    OS_FIND        12
-    OS_SYS_CTRL    13
-    OS_HANDLERS    14
-    OS_ERROR       15
+    OS_QUIT        0xAC0000
+    OS_CLI         0xAC0001
+    OS_BYTE        0xAC0002
+    OS_WORD        0xAC0003
+    OS_WRCH        0xAC0004
+    OS_NEWL        0xAC0005
+    OS_RDCH        0xAC0006
+    OS_FILE        0xAC0007
+    OS_ARGS        0xAC0008
+    OS_BGET        0xAC0009
+    OS_BPUT        0xAC000A
+    OS_GBPB        0xAC000B
+    OS_FIND        0xAC000C
+    OS_SYS_CTRL    0xAC000D
+    OS_HANDLERS    0xAC000E
+    OS_ERROR       0xAC000F
 ```
 The API parameters and result registers are specific to the function. The API is based on JGH's [PDP11 MOS API](https://mdfs.net/Docs/Books/PDP11CoPro/Technical).
 
@@ -195,15 +195,17 @@ Here is a current API documentation extracted from the RISC-V Tube ROM source co
 # On entry:
 #     a0: function (see AUG)
 #     a1: pointer to filename, terminated by zero
-#     a2: pointer to 16-byte block containing:
-#            load  address (4 bytes)
-#            exec  address (4 bytes)
-#            start address (4 bytes)
-#            end   address (4 bytes)
+#     a2: load  address
+#     a3: exec  address
+#     a4: start address
+#     a5: end   address
 # On exit:
 #     a0: result
 #     a1: preserved
-#     a2: preserved, block updated with response data
+#     a2: updated with response data
+#     a3: updated with response data
+#     a4: updated with response data
+#     a5: updated with response data
 #     t0-t3: undefined, all other registers preserved
 # --------------------------------------------------------------
 
@@ -249,15 +251,17 @@ Here is a current API documentation extracted from the RISC-V Tube ROM source co
 # --------------------------------------------------------------
 # On entry:
 #     a0: function (see AUG)
-#     a1: pointer to 13-byte block containing:
-#            file handle                 (1 byte)
-#            start address of data       (4 bytes)
-#            number of bytes to transfer (4 bytes)
-#            sequential file pointer     (4 bytes)
+#     a1: file handle (8 bits)
+#     a2: start address of data (32 bits)
+#     a3: number of bytes to transfer (32 bits)
+#     a4: sequential file pointer (32 bits)
+#
 # On exit:
-#     a0: preserved
-#     a1: preserved, block updated with response data
-#     a2: result (0 = ok; 1 = fail, same a C on 6502 API)
+#     a0: bits 0-7 are the 8-bit result, bit 31 indicates EOF
+#     a1: preserved
+#     a2: updated with response data
+#     a3: updated with response data
+#     a4: updated with response data
 #     t0-t3: undefined, all other registers preserved
 # --------------------------------------------------------------
 
@@ -276,9 +280,6 @@ Here is a current API documentation extracted from the RISC-V Tube ROM source co
 # --------------------------------------------------------------
 # ECall 13 - OS SYSTEM CONTROL - Miscellaneous
 # --------------------------------------------------------------
-#
-# TODO: this call is not implemented yet
-#
 # On entry:
 #     a0: function
 # On exit:
@@ -295,22 +296,20 @@ Here is a current API documentation extracted from the RISC-V Tube ROM source co
 #                          or EMT dispatch table entries.
 # --------------------------------------------------------------
 #
-# TODO: this call is only partly implemented
-#
-# a0 >= 0: Reads or writes EMT dispatch address
+# a0 >= 0: Reads or writes ECALL dispatch address
 #
 # On entry:
-#     a0: EMT number
-#     a1: address of EMT routine, or zero to read
+#     a0: ECALL number (0..15)
+#     a1: address of ECALL routine, or zero to read
 # On exit:
 #     a0: preserved
-#     a1: previous EMT dispatch address
+#     a1: previous ECALL dispatch address
 #
 # a0 < 0: Reads or writes environment handler:
 #
 # On entry:
 #     a0: Environment handler number
-#     a1: address of environment hander or zero to read
+#     a1: address of environment handler or zero to read
 #     a2: address of environment data block or zero to read
 # On exit:
 #     a0: preserved
@@ -318,35 +317,36 @@ Here is a current API documentation extracted from the RISC-V Tube ROM source co
 #     a2: previous environment data address
 #
 # Environment handler numbers are:
-#     a0     a1                   a2
-#     &FFFF  Exit handler         version
-#     &FFFE  Escape handler       Escape flag (one byte)
-#     &FFFD  Error handler        Error buffer (256 bytes)
-#     &FFFC  Event handler        unused
-#     &FFFB  Unknown IRQ handler  (used during data transfer)
-#     &FFFA  (used during EMT)    EMT dispatch table (512 bytes)
-#
-# Internal handlers:
-#     &FFF9  LPTR                 ADDRHI
-#     &FFF8  MEMBOT               MEMTOP
-#     &FFFA  ADDR                 TRANS
-#     &FFFB  PROG                 MISC+ESCFLG
+#     a0     a1 = handler         a2 = data
+#     -1     Exit                 version
+#     -2     Escape               Escape flag (one byte)
+#     -3     Error                Error buffer (256 bytes)
+#     -4     Event                unused
+#     -5     Unknown IRQ          (used during data transfer)
+#     -6     Unknown ECALL        Ecall dispatch table (64 bytes)
+#     -7     Uncaught EXCEPTION   unused
 #
 # The Exit handler is entered with a0=return value.
 #
 # The Escape handler is entered with a0=new escape state in
 # b6, must preserve all registers other than a0 and return
-# with RTS PC.
+# with RET.
 #
 # The Error handler is entered with a0=>error block. Note that
 # this may not be the address of the error buffer, the error
 # buffer is used for dynamically generated error messages.
 #
 # The Event handler is entered with a0,a1,a2 holding the event
-# parameters, must preserve all registers, and return with RTS PC.
+# parameters, must preserve all registers, and return with RET.
 #
 # The Unknown IRQ handler must preserve all registers, and
-# return with RTI.
+# return with RET.
+#
+# The Unknown CALL handler is entered a7=unknown ecall number
+# and a0..a7 with the call parameters. It should return with RET.
+#
+# The Uncaught Exception handler must preserve all registers, and
+# return with RET.
 # --------------------------------------------------------------
 
 # --------------------------------------------------------------
@@ -557,6 +557,31 @@ The following instructions are available:
 - all RV32I Base Integer instructions
 - all RV32M Multiple Extension
 - all Pseudo Instructions, except load/store global
+
+Here's a small example program that prints the characters 32 to 126 using OSWRCH:
+```
+>LIST
+   10 DIM code% 256
+   20 FOR I%=0 TO 2 STEP 2
+   30 P%=code%
+   40 [OPT I%
+   50 align
+   60 .test
+   70 li a0, 32
+   80 .loop
+   90 li a7, &AC0004
+  100 ecall
+  110 addi a0, a0, 1
+  120 li t0, 127
+  130 bne a0, t0, loop
+  140 ret
+  150 ]
+  160 NEXT
+  170 CALL test
+  180 PRINT
+>RUN
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+```
 
 ## Rebuilding RVBASIC from source
 
