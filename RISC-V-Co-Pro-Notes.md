@@ -598,8 +598,7 @@ cd BBCSDL/console/riscv
 make
 ```
 This should result in:
-```
-riscv32-unknown-elf-as -I ../../include -march=rv32im_zicsr -mabi=ilp32 crt0.s -o crt0.o
+`riscv32-unknown-elf-as -I ../../include -march=rv32im_zicsr -mabi=ilp32 crt0.s -o crt0.o
 riscv32-unknown-elf-gcc --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/riscv_wrapper.c -o riscv_wrapper.o
 riscv32-unknown-elf-gcc --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/bbmain.c -o bbmain.o
 riscv32-unknown-elf-gcc --specs=nano.specs -u _printf_float -Wall -I ../../include -march=rv32im_zicsr -mabi=ilp32 -c -Os ../../src/bbexec.c -o bbexec.o
@@ -622,11 +621,11 @@ Disk title: RISC-V BASIC (1)  Disk size: &320 - 200K
 Boot Option: 3 (EXEC)   File count: 5
 
 Filename:  Lck Lo.add Ex.add Length Sct
-$.TSTEST       000000 000000 0029D8 244
-$.SPHERE       000000 000000 00014F 242
-$.CLOCKSP      000000 000000 000BE0 236
-$.!BOOT        000000 000000 000020 235
-$.RVBASIC      000000 000000 023294 002
+$.TSTEST       000000 000000 0029D8 246
+$.SPHERE       000000 000000 00014F 244
+$.CLOCKSP      000000 000000 000BE0 238
+$.!BOOT        000000 000000 000020 237
+$.RVBASIC      000000 000000 0234CC 002
 ```
 The result is a bootable single sided disk image (rvbasic.ssd)
 
