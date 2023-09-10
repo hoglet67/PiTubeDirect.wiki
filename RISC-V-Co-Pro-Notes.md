@@ -543,6 +543,9 @@ The memory map when BBC Basic is running is:
 &00FC0000-&00FFFFDF : Tube ROM (256KB, 5K used)
 &00FFFFE0-&00FFFFFF : Tube Registers
 ```
+Here's the same info slightly more graphically (thanks to Charles, see #177):
+[[images/rvbasic_memory_map.svg]]
+
 
 ## RVBASIC Assembler
 
