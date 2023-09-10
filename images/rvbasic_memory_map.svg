@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.00in 0.00in 7.60in 7.05in" width="7.60in" height="7.05in">
+<defs>
+    <style type="text/css">
+        text {
+            font-family: Optima, Rachana, Sawasdee, sans-serif;
+        }
+    </style>
+</defs>
+<g transform="matrix(1.000000 0.000000 0.000000 1.000000 100.800000 12.000000)">
+  <rect x="-1.050in" y="-0.125in" width="7.600in" height="7.050in" fill="#FFF"/>
+  <rect x="0in" y="0in" width="3.250in" height="0.300in" fill="#FFF" stroke="#487748" stroke-width="0.028in"/>
+  <rect x="0in" y="0.300in" width="3.250in" height="0.900in" fill="#FFF" stroke="#487748" stroke-width="0.028in"/>
+  <rect x="0in" y="1.200in" width="3.250in" height="1.000in" fill="#FFF" stroke="#487748" stroke-width="0.028in"/>
+  <rect x="0in" y="2.200in" width="3.250in" height="1in" fill="#FFF" stroke="#487748" stroke-width="0.028in"/>
+  <rect x="0in" y="3.200in" width="3.250in" height="1in" fill="#FFF" stroke="#487748" stroke-width="0.028in"/>
+  <rect x="0in" y="4.200in" width="3.250in" height="1in" fill="#FFF"/>
+  <rect x="0in" y="5.200in" width="3.250in" height="1in" fill="#FFF"/>
+  <rect x="0in" y="6.200in" width="3.250in" height="0.300in" fill="#FFF" stroke="#487748" stroke-width="0.028in"/>
+  <rect x="0in" y="6.500in" width="3.250in" height="0.300in" fill="#FFF" stroke="#487748" stroke-width="0.028in"/>
+  <g>
+    <text x="-0.050in" y="0.300in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;FFFFE0</text>
+    <text x="0.050in" y="0.150in" fill="#487748" style="dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">Tube Registers</text>
+    <text x="-0.050in" y="0.050in" fill="#487748" style="text-anchor: end; dominant-baseline: hanging; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;FFFFFF</text>
+    <text x="-0.050in" y="1.200in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;FC0000</text>
+    <text x="0.050in" y="0.750in" fill="#487748" style="dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">Tube ROM (256KB, 5K used)</text>
+    <text x="-0.050in" y="2.200in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;F80000</text>
+    <text x="0.050in" y="1.700in" fill="#487748" style="dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">BBC Basic (256KB, 140KB used)</text>
+    <text x="-0.050in" y="3.200in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;F40000</text>
+    <text x="0.050in" y="2.700in" fill="#487748" style="dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">RISC-V stack (256KB, grows downwards)</text>
+    <text x="-0.050in" y="4.200in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;F00000</text>
+    <text x="0.050in" y="3.700in" fill="#487748" style="dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">C language heap (256KB, grows upwards)</text>
+    <path fill="none" stroke="#487748" stroke-width="0.028in" stroke-linecap="square" d="M 0 403.20 L 0 499.20 M 312 499.20 L 312 403.20 L 0 403.20"/>
+    <path fill="none" stroke="#487748" stroke-width="0.028in" stroke-linecap="square" d="M 0 499.20 L 39 499.20 M 312 499.20 L 273 499.20"/>
+    <text x="3.300in" y="5.150in" fill="#487748" style="font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;00780000 = default HIMEM</text>
+    <text x="3.300in" y="4.250in" fill="#487748" style="dominant-baseline: hanging; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;00F00000 = maximum HIMEM</text>
+    <text x="1.625in" y="5.150in" fill="#487748" style="text-anchor: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">BASIC Program/Workspace</text>
+    <text x="-0.050in" y="5.200in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;780000</text>
+    <path fill="none" stroke="#487748" stroke-width="0.028in" stroke-linecap="square" d="M 0 499.20 L 0 595.20 L 312 595.20 L 312 499.20"/>
+    <text x="3.300in" y="6.150in" fill="#487748" style="font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;00010C00 = default PAGE</text>
+    <text x="-0.050in" y="6.200in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;10C00</text>
+    <text x="-0.050in" y="6.500in" fill="#487748" style="text-anchor: end; dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;10000</text>
+    <text x="0.050in" y="6.350in" fill="#487748" style="dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">Basic Miscellaneous Buffers (3KB)</text>
+    <text x="-0.050in" y="6.750in" fill="#487748" style="text-anchor: end; font-family: Optima, Rachana, Sawasdee, sans-serif;">&amp;0</text>
+    <text x="0.050in" y="6.650in" fill="#487748" style="dominant-baseline: middle; font-family: Optima, Rachana, Sawasdee, sans-serif;">Basic String Buffer (64KB)</text>
+  </g>
+</g>
+
+</svg>
