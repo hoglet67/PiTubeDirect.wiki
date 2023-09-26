@@ -555,8 +555,8 @@ For details on the the RISC-V instruction set, see the [RISC-V Reference](https:
 
 The following instructions are available:
 - all RV32I Base Integer instructions
-- all RV32M Multiple Extension
-- all Pseudo Instructions, except load/store global
+- all RV32M Multiply Extension instructions
+- all pseudo instructions
 
 Here's a small example program that prints the characters 32 to 126 using OSWRCH:
 ```
