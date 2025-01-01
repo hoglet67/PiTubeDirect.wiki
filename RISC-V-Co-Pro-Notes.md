@@ -488,7 +488,7 @@ The !BOOT script executes the following commands to start RVBASIC:
 *LOAD RVBASIC F80000
 *GO F80000
 ```
-It's not possible to use *RUN with DFS-based filesystems, because they only provide 18-bits of addressing, and 24 is needed to load at F80000.
+It's not possible to use *RUN with DFS-based filesystems, because they only provide 18 bits of addressing, and 24 bits are needed to load at F80000.
 
 ## RVBASIC program format
 
