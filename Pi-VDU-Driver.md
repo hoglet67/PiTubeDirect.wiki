@@ -488,10 +488,6 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
    * VDU 14 - Enable page mode
    * VDU 15 - Disable page mode
 
-* VDU 23,7 (Scroll rectangle) is not yet implemented
-
-* VDU 23,8 (Clear block) is not yet implemented
-
 * VDU 23,16 (Cursor direction control) is not implemented 
 
 * Chararacter size and spacing is implemented in a non-standard way:
@@ -499,21 +495,13 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
 
 * Plot codes 208-215 (font plotting) are not implemented
 
-* Plot codes 184-191 (copy/move/swap block) is incomplete, only the block copy (185/189) is implemented and cliping is incomplete
-
-* Draw arc is buggy:
-   * it doesn't currently handle screen modes with non-square pixels
-   * it sometimes omits the final points
-
-* Fill arc/segment is buggy:
-   * it sometimes misses bits of a very thin shapes
+* Plot codes 184-191 (copy/move/swap block) is incomplete, only the block copy (185/189) is implemented and clipping is incomplete
 
 * The following graphics related SWIs are not yet implemented:
    * OS_ChangedBox
    * OS_CheckModeValid
    * OS_ClaimScreenMemory
    * OS_Confirm
-   * OS_Mouse
    * OS_Pointer
    * OS_PrettyPrint
    * OS_PrintChar
@@ -525,7 +513,4 @@ https://www.riscosopen.org/wiki/documentation/show/VDU%20Variables
 * The 6502 VDU driver doesn't currently support the POS, VPOS and POINT functions. The values returned will be for the host display, not the Pi display.
 
 * Possible issues on the Pi 4 with using VSYNC interrupt (I need to confirm this)
-
-* Rapid VDU 19 palette changes seem to corrupt the palette and eventually crash the Pi
-
 
