@@ -238,6 +238,8 @@ The following VDU codes are currently supported:
 * 22 - Select screen mode
 * 23,1 - Enable/Disable cursor
 * 23,2-5 - Define ECF pattern
+* 23,7 - Scroll Rectangle
+* 23,8 - Clear Block
 * 23,9 - Set flash mark (on) time
 * 23,10 - Set flash space (off) time
 * 23,11 - Set default ECF Patterns
