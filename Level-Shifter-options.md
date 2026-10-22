@@ -24,7 +24,7 @@ Mark also sells blank PCBs.
 
 ### Re-purpose John Kortink's Tube Silencer and some Jumper Cables
 
-Update: I wouldn't recommend this option in 2026, as there are better/cheaper options covered above.
+Update: I wouldn't recommend this option in 2026, as there are better/cheaper/more robust options covered above.
 
 [[images/Tube-Silencer-with-Pi-Zero.jpg]]
 
@@ -32,7 +32,7 @@ The Tube Silencer is made by John Kortink, and can be purchased [here](http://ww
 
 ### Breadboard a Level Shifter
 
-Update: I wouldn't recommend this option in 2026, as there are better/cheaper options covered above.
+Update: I wouldn't recommend this option in 2026, as there are better/cheaper/more robust options covered above.
 
 [[images/Breadboard-Level-Shifter-V1.jpg]]
 
